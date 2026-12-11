@@ -70,6 +70,7 @@ they are built (R17h, built before R17g, took 2.0.37). The final release, which 
 | R23e: the transport group (first part, the move) | 2.0.65 | #601 | the two models moved into `material_models/transport/` with their tests, entries and reports, the old names kept through 2.0.x; every model now stands in its group; see Version 2.0.65 |
 | R23e: the transport group (second part, the Studies) | 2.0.69 | | each model's Study `reference_simulation` with its macOS arm64 lock, by the networks' method; see Version 2.0.69 |
 | R24a: bundled packages (first part, the declarations) | 2.0.73 | | the distributions, each Study's requirements, the example bundles (six of nine miss what their Studies require) and the rule that the core imports no add-on; see Version 2.0.73 |
+| R24b: bundled packages (second part, the packages and the jobs) | 2.0.75 | | one wheel a distribution, each bundle's folder, its completed form installed in a clean environment with its Studies held to their locks, one CI job a bundle; see Version 2.0.75 |
 | R24b, R24c: the packages and jobs; the data packs and the license | next free 2.0.k | | not built (R24c waits for the author and counsel) |
 | R25: shims and aliases removed | 2.1.0 | | not built |
 
