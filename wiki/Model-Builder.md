@@ -328,6 +328,17 @@ since Version 1.0.4.
 
 ![The GUI at 1280 by 800](../media/docs/wiki/images/gui_window.png)
 
+Since Version 2.0.82 (the GUI plan's stages G1 and G2) the window is **AIMM4LIFE**'s: a title bar with
+the product's name and the three M's (multiscale, multiphysics, microstructure, each lit when the open model has such
+nodes), a menu bar from which every command is reached, the ribbon's tabs (Home, Definitions, Geometry, Materials,
+Physics, Multiphysics, Multiscale, Mesh, Simulation, Results, Assistant), a command search (Ctrl+K) and a status bar.
+*Run* is *Compute*, the *Studies* button is *Material Models*, *Data* is *Materials* and *Ask AIMMS* is *Ask
+AIMM4LIFE*; the paragraphs below keep the names of the versions they describe. The menu *Material Models* lists the
+models by class, category and model, and makes a study from a model's example by a choice alone. The commands, menus
+and tabs are data of the model server (`describe_gui_shell`).
+
+![The AIMM4LIFE window at 1280 by 800](../media/docs/wiki/images/gui_window_aimm4life.png)
+
 Since version 1.0.40 the window takes **voice commands**: *🎤 Command* in the ribbon's AI group, or Ctrl+Shift+Space
 (⌘+Shift+Space on macOS), listens; the words are transcribed on this machine (as *Speak*'s) and done: "check", "run",
 "cancel", "resume", "undo", "redo", "make results", "animate", "export as Python", "open the app", "open document
