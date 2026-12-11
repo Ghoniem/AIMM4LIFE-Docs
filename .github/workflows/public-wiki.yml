@@ -50,7 +50,7 @@ jobs:
               url = match[1]
               if url.startswith("../media/"):
                   path = url[3:]
-                  if path.lower().endswith(".mp4"):
+                  if path.lower().endswith((".mp4", ".pdf")):
                       return f"](https://github.com/{repo}/blob/{revision}/{path})"
                   return f"](https://raw.githubusercontent.com/{repo}/{revision}/{path})"
               name, sep, anchor = url.removeprefix("wiki/").partition("#")

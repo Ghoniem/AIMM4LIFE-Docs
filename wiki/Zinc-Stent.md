@@ -230,7 +230,7 @@ out = d.create_output(cfg); result = d.run(cfg, out); out.finish(d.gather(cfg, r
   closed cell reaches D = 4.51 mm at 0.225 MPa; the helical band its limit at 0.078 MPa; the diamond lattice D = 4.50 mm
   at 1.83 MPa. The crowns' peak plastic strain is not converged under refinement (25 % between the finest meshes against
   the 5 % criterion): the plastic strains are lower bounds. Hoop strains and limit pressures converge.
-- **Report:** `docs/Papers/zinc_stent_network/zinc_stent_network_report.pdf`.
+- **Report:** [`docs/Papers/zinc_stent_network/zinc_stent_network_report.pdf`](../media/docs/Papers/zinc_stent_network/zinc_stent_network_report.pdf).
 
 ## The fiber laws (step 3)
 

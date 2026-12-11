@@ -1,6 +1,7 @@
 **AIMM4LIFE** (AI-assisted Material Models for product LIFE prediction)
 
 - [Home](Home.md)
+- [Documents](Documents.md)
 
 <details><summary><b>Animations</b></summary>
 
@@ -182,84 +183,84 @@
 <details><summary><b>Case Studies</b></summary>
 
 - [All papers and reports](Case-Studies.md)
-- Graph state dynamics: the engine
-- Stochastic dynamics
-- A graph-based cluster dynamics framework for irradiated materials
-- Spatially resolved cluster dynamics of zirconium
+- [Graph state dynamics: the engine](../media/docs/Papers/graph_state_dynamics_paper/graph_state_dynamics.pdf)
+- [Stochastic dynamics](../media/docs/Papers/stochastic_dynamics/stochastic_dynamics.pdf)
+- [A graph-based cluster dynamics framework for irradiated materials](../media/docs/Papers/eurofer97_cluster_dynamics/generalized_CD.pdf)
+- [Spatially resolved cluster dynamics of zirconium](../media/docs/Papers/spatial_cluster_dynamics/SC_manuscript/SC_manuscript.pdf)
   <details><summary>6 more</summary>
 
-  - Self consistent SRCD
-  - GW Phase4 D1M1 Presentation
-  - GW Phase4 D1M2 Presentation
-  - Parallel optimization
-  - D1M1 main GP
-  - GW Phase4 D1M1 NG
+  - [Self consistent SRCD](../media/docs/Papers/spatial_cluster_dynamics/self_consistent_SRCD/self_consistent_SRCD.pdf)
+  - [GW Phase4 D1M1 Presentation](../media/docs/Papers/spatial_cluster_dynamics/Presentations/GW_Phase4_D1M1_Presentation.pdf)
+  - [GW Phase4 D1M2 Presentation](../media/docs/Papers/spatial_cluster_dynamics/Presentations/GW_Phase4_D1M2_Presentation.pdf)
+  - [Parallel optimization](../media/docs/Papers/spatial_cluster_dynamics/Reports/Optimization/parallel_optimization.pdf)
+  - [D1M1 main GP](../media/docs/Papers/spatial_cluster_dynamics/Reports/Phase4_D1M1/D1M1_main_GP.pdf)
+  - [GW Phase4 D1M1 NG](../media/docs/Papers/spatial_cluster_dynamics/Reports/Phase4_D1M1/GW_Phase4_D1M1_NG.pdf)
   </details>
 
-- Crystal plasticity and dislocation dynamics (AIMMS-DD)
+- [Crystal plasticity and dislocation dynamics (AIMMS-DD)](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/crystal_plasticity_dislocation_dynamics.pdf)
   <details><summary>34 more</summary>
 
-  - Anisotropic dislocation dynamics
-  - Basic plan completion
-  - Compiled solver and junctions
-  - Dipole bypass
-  - Dipole convergence
-  - Dipole endpoint diagnosis
-  - ENNDS DD features and provenance
-  - ENNDS dislocation dynamics
-  - Eshelby inclusions and defect clusters
-  - F8 acceptance record
-  - Force distance cutoff comparison
-  - Half space image superposition
-  - Junction multinode validation
-  - Junction plan completion
-  - Junction strength
-  - Kokkos execution space
-  - Kokkos march operations
-  - Kokkos spectral far field
-  - Micropillar image stress
-  - Multinode splitting C++
-  - Multipole and pillar loading completion
-  - Multipole boundary elements
-  - Multipole far field
-  - Multipole refinements
-  - OpenMP 10,000 thread comparison
-  - Pillar boundary loading
-  - Python solver retirement
-  - Repeated source progress
-  - Step size study
-  - Strain rate matching
-  - Surface nucleation avalanches
-  - Zirconium cells and pillars
-  - Zirconium CRSS against temperature
-  - Zirconium screw cell flow stress
+  - [Anisotropic dislocation dynamics](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/anisotropic_dislocation_dynamics.pdf)
+  - [Basic plan completion](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/basic_plan_completion.pdf)
+  - [Compiled solver and junctions](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/compiled_solver_and_junctions.pdf)
+  - [Dipole bypass](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/dipole_bypass.pdf)
+  - [Dipole convergence](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/dipole_convergence.pdf)
+  - [Dipole endpoint diagnosis](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/dipole_endpoint_diagnosis.pdf)
+  - [ENNDS DD features and provenance](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/ennds_dd_features_and_provenance.pdf)
+  - [ENNDS dislocation dynamics](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/ennds_dislocation_dynamics.pdf)
+  - [Eshelby inclusions and defect clusters](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/eshelby_inclusions_and_defect_clusters.pdf)
+  - [F8 acceptance record](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/f8_acceptance_record.pdf)
+  - [Force distance cutoff comparison](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/force_distance_cutoff_comparison.pdf)
+  - [Half space image superposition](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/half_space_image_superposition.pdf)
+  - [Junction multinode validation](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/junction_multinode_validation.pdf)
+  - [Junction plan completion](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/junction_plan_completion.pdf)
+  - [Junction strength](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/junction_strength.pdf)
+  - [Kokkos execution space](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/kokkos_execution_space.pdf)
+  - [Kokkos march operations](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/kokkos_march_operations.pdf)
+  - [Kokkos spectral far field](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/kokkos_spectral_far_field.pdf)
+  - [Micropillar image stress](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/micropillar_image_stress.pdf)
+  - [Multinode splitting C++](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/multinode_splitting_cpp.pdf)
+  - [Multipole and pillar loading completion](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/multipole_and_pillar_loading_completion.pdf)
+  - [Multipole boundary elements](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/multipole_boundary_elements.pdf)
+  - [Multipole far field](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/multipole_far_field.pdf)
+  - [Multipole refinements](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/multipole_refinements.pdf)
+  - [OpenMP 10,000 thread comparison](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/openmp_10000_thread_comparison.pdf)
+  - [Pillar boundary loading](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/pillar_boundary_loading.pdf)
+  - [Python solver retirement](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/python_solver_retirement.pdf)
+  - [Repeated source progress](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/repeated_source_progress.pdf)
+  - [Step size study](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/step_size_study.pdf)
+  - [Strain rate matching](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/strain_rate_matching.pdf)
+  - [Surface nucleation avalanches](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/surface_nucleation_avalanches.pdf)
+  - [Zirconium cells and pillars](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/zirconium_cells_and_pillars.pdf)
+  - [Zirconium CRSS against temperature](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/zirconium_crss_against_temperature.pdf)
+  - [Zirconium screw cell flow stress](../media/docs/Papers/crystal_plasticity_dislocation_dynamics/zirconium_screw_cell_flow_stress.pdf)
   </details>
 
-- Dislocation-density viscoplasticity of EUROFER 97
-- Polycrystal elastoviscoplastic crystal plasticity
-- Grain growth and recrystallization
-- Boundary-network vertex dynamics
+- [Dislocation-density viscoplasticity of EUROFER 97](../media/docs/Papers/dislocation_density_viscoplasticity/dislocation_density_viscoplasticity.pdf)
+- [Polycrystal elastoviscoplastic crystal plasticity](../media/docs/Papers/polycrystal_elastoviscoplastic_crystal_plasticity/polycrystal_elastoviscoplastic_crystal_plasticity.pdf)
+- [Grain growth and recrystallization](../media/docs/Papers/polycrystal_grain_dynamics/grain_growth_and_recrystallization_report.pdf)
+- [Boundary-network vertex dynamics](../media/docs/Papers/polycrystal_boundary_network_vertex_dynamics/two_dimensional_vertex_dynamics.pdf)
   <details><summary>2 more</summary>
 
-  - Anisotropy junction mobility and pinning
-  - Grain boundary benchmarks
+  - [Anisotropy junction mobility and pinning](../media/docs/Papers/polycrystal_boundary_network_vertex_dynamics/anisotropy_junction_mobility_and_pinning.pdf)
+  - [Grain boundary benchmarks](../media/docs/Papers/polycrystal_boundary_network_vertex_dynamics/grain_boundary_benchmarks.pdf)
   </details>
 
-- Stochastic lattice grain growth
-- Crack networks in brittle solids
-- Printed lattices: the ligament network
-- Woven carbon composites: the damage network
+- [Stochastic lattice grain growth](../media/docs/Papers/polycrystal_stochastic_lattice_dynamics/stochastic_lattice_grain_growth.pdf)
+- [Crack networks in brittle solids](../media/docs/Papers/brittle_solid_crack_network_variational/brittle_solid_crack_network_variational.pdf)
+- [Printed lattices: the ligament network](../media/docs/Papers/printed_lattice_ligament_network/printed_lattice_report.pdf)
+- [Woven carbon composites: the damage network](../media/docs/Papers/woven_carbon_composite_damage_network/woven_carbon_composite_damage_network.pdf)
   <details><summary>1 more</summary>
 
-  - Woven network report
+  - [Woven network report](../media/docs/Papers/woven_carbon_composite_damage_network/woven_network_report.pdf)
   </details>
 
-- Z-pinch heat flux model
-- The coupled microstructure chain
-- The obstacle strength of irradiation loops
-- External interfaces
-- Release 0.5.0
-- The model builder
+- [Z-pinch heat flux model](../media/docs/Papers/z_pinch_heat_flux_model/z_pinch_heat_flux_model.pdf)
+- [The coupled microstructure chain](../media/docs/Papers/coupled_microstructure_chain/coupled_microstructure_chain.pdf)
+- [The obstacle strength of irradiation loops](../media/docs/Papers/loop_obstacle_strength/loop_obstacle_strength.pdf)
+- [External interfaces](../media/docs/Papers/external_interfaces/external_interfaces.pdf)
+- [Release 0.5.0](../media/docs/Papers/release_0.5.0/release_0.5.0.pdf)
+- [The model builder](../media/docs/Papers/model_builder/model_builder_report.pdf)
 
 </details>
 
