@@ -1,0 +1,106 @@
+<p align="center"><img src="https://raw.githubusercontent.com/Ghoniem/AIMM4LIFE-Docs/main/media/docs/wiki/images/aimms_logo.png" alt="AIMMS logo" width="220"></p>
+
+# AIMM4LIFE: AI-assisted Material Models for product LIFE prediction
+
+AIMM4LIFE (the trademark of Digital Materials Solutions, Inc.; AIMMS inside the code) gives a user a multi-physics-based material model (e.g. a stress–strain relationship, a damage law, a swelling or creep law, a microstructure state, an erosion rate, a constitutive model for coupled mechanical-thermal fields as a function of the damage state, a fatigue life, a description of fatigue-creep damage at high temperatures, etc.). It then seamlessly hands that model to a finite-element code for the simulation of a large structure. Since release 1.0.0 a large language model assembles, runs and validates the model from a request in plain words, through the [AI interface](AI-Interface.md), and delivers it as a gated model card with its ABAQUS UMAT and COMSOL External Material. The models are also run, coupled and composed directly, through model documents, Python and a GUI.
+
+**Current version:** 2.0.73
+
+AIMMS was created from the materials part of ENNDS, frozen at tag `aimms-freeze` (commit `eaae7e1e`, ENNDS v9.10.0, engine 4.0.0). The non-materials fields of ENNDS (epidemiology, chemical reactions, genealogy, financial markets) stayed in ENNDS. The specification is the development plan, `docs/AIMMS_Architecture/AIMMS_Development_Plan.pdf`.
+
+**Run a model:** since 1.13.0 the folder `simulations/` holds one Python program and one notebook per material model
+(every driver model since 1.13.1; the others follow by stage), and since 1.13.1 `simulations/reports/` a report of each
+one's reference case: `python simulations/python/<class>/<model>.py` runs the model's quick
+case, `--scale reference` its reference run, and section 5 of the notebook holds its controls
+(`simulations/README.md`). Since 1.13.6 the desktop model builder's Studies pane runs the same reference
+simulation of any model, chosen by class and model, with its controls in a form, and writes a report of the run into
+the project's `results/` ([Model builder](Model-Builder.md)).
+
+The zirconium mechanical properties model extends the dislocation-density approach to thermal creep in alpha zirconium and its alloys.
+
+## What AIMMS is made of
+
+| Layer | Directory | What it holds | Status |
+|---|---|---|---|
+| AI interface | `ai_interface/` | LLM orchestrator, tool manifest, providers, model-card schema and store, validation gates | phase 6: 0.5.22 to 1.0.0 ([AI interface](AI-Interface.md)) |
+| Model builder | `model_builder/`, `aimms/` | `.aimms` model documents, `physics.yaml` contracts, the `aimms.builder.Model` API (`aimms.Model` until 2.0.2), the `aimms` command, projects, results | MB-1 in 0.3.1, MB-2 in 0.4.7, MB-3 in 0.5.10 and 0.5.12, MB-4 (the GUI) in 0.5.18 to 0.5.21 |
+| Interfaces | `interfaces/internal/`, `interfaces/external/` | `MaterialState`, typed ports, adapters and the coupling schedule; exports to finite-element hosts | internal in 0.4.0; external in 0.5.0; the UMAT from a card in 0.5.25 |
+| Material models | `material_models/<class>/<model>/` | twelve material classes, each with a `vocabulary/` and its models | since 0.2.0 |
+| Multiphysics | `aimms/multiphysics/`, `aimms/physics/<provider>/services.py` | the coupling nodes (`couplings.yaml`, one per adapter) and the adapters (`interfaces.internal.adapters` a shim); the declared services between physics modules | since 2.0.19 (stage R18) |
+| Physics modules | `aimms/physics/<module>/` | the nine modules, each with its declaration: `heat_transport`, `fluid_flow`, `solid_mechanics`, `microstructure_evolution`, `mass_transport`, `thermodynamics`, `kinetics`, `damage_mechanics`, `radiation_transport` | packages since 2.0.1; filled by stages R9 to R17, 2.0.10 to 2.0.18 |
+| Materials | `aimms/materials/`, `data/materials/` | material data under each material's name with one access (`aimms.materials.data`, `aimms-db`, the MCP server), the database's code, material laws (the material-point headers in `laws/material_point_update/`) | since 2.0.4 (R3), 2.0.29 (R3b), 2.0.6 (R5, first part) |
+| Results | `aimms/results/` | animations, datasets, host exports, plots and reports, scene exports and render tiers, the material reports, the appearance library | since 2.0.7 (stage R6); appearances since 2.0.30 |
+| Discretization | `aimms/discretization/` | meshes, the Gmsh session and the solid modeler's meshing, mesh files, the registry and the stored meshes (Gmsh imported only here); the meshing `meshing/` (mesh sequence, presets, the mesher in process or as a separate process, `MeshedComponent`, 2.0.40) | since 2.0.30 (stage R17b) |
+| Geometry | `aimms/geometry/` | representations, fields, generators, the solid modeler on OCP with the parametric design table, the geometry library's solids, the sketcher `sketching/` (2.0.31) | since 2.0.30 (stage R17b) |
+| Methods | `aimms/methods/` | the methods that name no physics: graph operators, sparse linear algebra, nonlinear solvers (with the geometric constraint solver), automatic differentiation, time integration, stochastic methods, the finite-element core with the MFEM solvers | since 2.0.8 and 2.0.9 (stages R7, R8) |
+| Solvers | `solvers/` | what has not yet moved to `aimms/methods/` or a physics module; the moved paths are shims through 2.0.x | since 0.3.0 |
+| Platform | `aimms/platform/` | the layer map and rules, provenance, the graceful stop and checkpoints, the projects folder, the compiled-solver bridge (since 2.0.9) | since 2.0.1 to 2.0.3 |
+| Engine | `aimms/engine/` (`aimms.engine`; `graph_state_dynamics` is its shim) | the field-neutral state-transition framework of ENNDS, with the graph conservation core `graph_conservation/` (header-only C++) since 1.0.35 (version `4.0.0+aimms.5` since 2.0.2) | inherited |
+| Backend | `backend/` | the third-party library manifest, the engine-sync tool, the projects folder | since 0.1.0 |
+| Validation | `validation/` | engine benchmarks, the tests and locked references of every model, the validation reports | inherited, extended |
+
+The old paths (`geometry/`, `model_builder/results/`, `interfaces/internal/adapters/`, the moved `solvers/` folders) are shims through 2.0.x. See [Architecture](Architecture.md) for the dependency rules and [AIMMS layers](AIMMS-Layers.md) for each directory; [AIMMS 2](AIMMS-2.md) is the plan that reorganizes them.
+
+## The engine
+
+`aimms/engine/` (the package `aimms.engine`; the ENNDS name `graph_state_dynamics` is its shim since 1.0.0) is the ENNDS engine, kept identical with ENNDS through engine synchronization. It evolves systems described by **states** (vertices) and **admissible transitions** between them (edges), each with a rate kernel. A model is the tuple G = (V, E, K, C, O): states, transitions (a directed hypergraph), rate kernels, conservation laws and observables. Transitions are of four kinds: inflow, conversion, interaction and outflow. The engine never names a cluster, a defect or a dislocation; it says state, transition, kernel and conservation law.
+
+> Declare the network once; choose its mathematical formulation and its numerical solver afterward.
+
+| Label | Retained information | Status |
+|---|---|---|
+| MF-DET | mean populations c_i(t) | implemented |
+| SP-DET | fields c_i(x, t) on a finite-element mesh | implemented |
+| PR-STOCH | the distribution P(N, t), sampled as trajectories | implemented |
+| SP-STOCH | the same, with transport events between cells | planned |
+| PT-DET | each entity with its geometry | in models (discrete DD, the vertex model, the woven composite); planned in the engine |
+| HYB | a partition of the above | deterministic–stochastic and discrete–continuum along an index axis ([Hybrid execution](Hybrid-Execution.md)) |
+
+Since 0.3.0 the solvers themselves live in `solvers/`; the engine keeps its old solver modules as alias shims so that it stays identical with ENNDS.
+
+## Where to go
+
+| To | Read |
+|---|---|
+| install and run | [Installation](Installation.md), [Quick start](Quick-Start.md), [Running a simulation](Running-a-Simulation.md), [Frequently asked questions](Frequently-Asked-Questions.md) |
+| understand the structure | [Architecture](Architecture.md), [AIMMS layers](AIMMS-Layers.md), [Observation and provenance](Observation-and-Provenance.md), Engine synchronization, [Third-party libraries](Third-Party-Libraries.md) |
+| use the engine | [The state-transition network](The-State-Transition-Network.md), [Declaring a network](Declaring-a-Network.md), [Rate kernels and rate laws](Rate-Kernels-and-Rate-Laws.md), [Auxiliary variables](Auxiliary-Variables.md), the formulations ([mean field](Mean-Field-Formulation.md), [stochastic](Stochastic-Formulation.md), [hybrid](Hybrid-Execution.md), [discrete time](Discrete-Time-Formulation.md), [spatial](Spatial-Formulation.md)) |
+| read the theory | [Continuum–network duality](Continuum‐Graph-Network-Duality.md), [Conservation laws](Conservation-Laws.md), [From the master equation to the mean field](From-the-Master-Equation-to-the-Mean-Field.md), [Rate laws](Rate-Laws.md), [Reaction–diffusion theory](Reaction-Diffusion-Theory.md), [Discrete-time maps](Discrete-Time-Maps.md), [Size-space reduction](Size-Space-Reduction.md) |
+| choose a solver | [Solvers](Solvers.md), [Stiff integration](Stiff-Integration.md), [Jacobians](Jacobians.md), [Stochastic simulation](Stochastic-Simulation.md), [Finite elements](Finite-Elements.md), [Boundary elements](Boundary-Elements.md), [Nonlinear and linear solvers](Nonlinear-and-Linear-Solvers.md), [Operator splitting](Operator-Splitting.md), [Event-driven march](Event-Driven-March.md), [Constitutive integration](Constitutive-Integration.md), [Compiled kernels](Compiled-Kernels.md) |
+| work with meshes and fields | [Geometry](Geometry.md) |
+| find a material model | [All material models](Material-Models.md); [Radiation damage](Radiation-Damage.md), [Dislocation dynamics](Dislocation-Dynamics.md), [Mechanical properties](Mechanical-Properties.md), [Polycrystal grain dynamics](Polycrystal-Grain-Dynamics.md), [Crack networks](Crack-Networks.md), [Woven composite damage network](Woven-Composite-Damage-Network.md), [Plasma–material interaction](Plasma-Material-Interaction.md), [Fusion materials database](Fusion-Materials-Database.md), Planned material classes (among them the [hypersonic leading edge](Hypersonic-Leading-Edge.md)) |
+| couple models and build studies | [Internal interfaces](Internal-Interfaces.md), [External interfaces](External-Interfaces.md), [Model builder](Model-Builder.md), [Model optimizer](Model-Optimizer.md) |
+| ask in plain words | [AI interface](AI-Interface.md) |
+| check the validation | [Validation and reports](Validation-and-Reports.md), Locked references, [Benchmarks and exact solutions](Benchmarks-and-Exact-Solutions.md), [Results summary](Results-Summary.md) |
+| work on the code | [Adding a material model](Adding-a-Material-Model.md), [Migrating an existing code](Migrating-an-Existing-Code.md), [Writing a compiled kernel](Writing-a-Compiled-Kernel.md), Naming rules, Release procedure, Code reference |
+| see what is planned | Roadmap, Planned material classes, [Hypersonic leading edge](Hypersonic-Leading-Edge.md) |
+| look something up | [Glossary](Glossary.md), [Publications](Publications.md), [License and permission](License-and-Permission.md) |
+
+## Getting started
+
+```bash
+git clone https://github.com/Ghoniem/AIMMS.git
+cd AIMMS
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt   # pinned; tested on Python 3.14
+.venv/Scripts/python -m pip install -e .                  # AIMMS, the engine, and the aimms command
+.venv/Scripts/aimms new-project first --from continua/polycrystal_plasticity/examples/smoke.aimms
+.venv/Scripts/aimms run ~/AIMMS_projects/first/first.aimms
+```
+
+On Linux and macOS use `.venv/bin/`. Runs are written to your projects folder (`AIMMS_PROJECTS`, default `~/AIMMS_projects`), never into the repository. See [Installation](Installation.md) and [Running a simulation](Running-a-Simulation.md).
+
+## Where to read more
+
+- README: what each release added, the layout and the phases.
+- CHANGELOG: every change, newest first.
+- docs/AIMMS_Architecture: the development plan.
+- docs/ENNDS Architecture: the ENNDS architecture document of the inherited engine.
+- docs/Papers: one folder per material model, with its paper, figures and sources.
+- validation: benchmarks, tests and the validation reports.
+
+## License
+
+AIMMS Restricted License (the ENNDS Restricted License adapted to AIMMS). No use without written permission; see LICENSE, PERMISSION_REQUEST.md and [License and permission](License-and-Permission.md).
+
+**Citation:** N. M. Ghoniem, *AIMMS: AI-assisted Material Models — Strategy, Architecture, and Development Plan*, Digital Materials Solutions, Inc. (DMS), 2026 (CITATION.cff, which also cites ENNDS 4.0.0).

@@ -1,0 +1,480 @@
+# Model builder
+
+The model builder turns a run that used to live in a notebook into a **model document**: a YAML file (`.aimms`)
+that says which material model runs, with which settings, in which study, and that AIMMS checks, runs and records.
+It follows the model-builder plan (`docs/development_plans/model_builder/AIMMS_Model_Builder_Plan.pdf`): MB-1, released
+in Version 0.3.1, made single-model documents; MB-2, in Version 0.4.7, adds couplings
+between models, geometry, selections and conditions, the results pipeline, undo and diff, and a notebook panel; MB-3a,
+in Version 0.5.10, serves the model builder's operations over MCP (the AI interface's tools), with
+jobs, JSON Patch edits with version locking, and host exports of a material point; MB-3b, in
+coupled sweeps; MB-4a, in Version 0.5.18, is the first GUI, in the browser, and MB-4b, in
+selection picking, `aimms[gui]`). Its operations are the [AI interface](AI-Interface.md)'s tools (phase 6, 1.0.0).
+MB-5, in Version 1.0.5, closes the plan: apps (a finished document behind a small form), the
+assistant (the AI interface's edits proposed as a diff to accept or reject) and reports; its optional desktop
+packaging, a window of its own over the GUI, came in Version 1.0.6.
+
+The design and implementation are written up in the model builder report,
+`docs/Papers/model_builder/model_builder_report.pdf`.
+
+## A document
+
+```yaml
+aimms_document: 2
+name: eurofer97_773K
+parameters:
+  T: {value: 773.15, unit: K}
+components:
+  - id: point
+    kind: material_point
+    physics:
+      - id: cd
+        model: microstructure/mean_field_cluster_dynamics/eurofer97
+        options: {PHYSICS: {cascade: fusion}, SOLVER: {timeout_s: 3600 s}}
+studies:
+  - id: smoke
+    preset: smoke
+    steps: [{physics: [cd], type: time_dependent}]
+    sweep: {parameter: T, values: [673.15, 773.15], unit: K}
+```
+
+- **Options** are grouped by the dictionaries of the model's driver (`PHYSICS`, `SOLVER`, ...), the same names as
+  in its notebook. An option not written takes the driver's default through the preset (`smoke`, `reference`, ...).
+- **Quantities** carry the engine's units (`"3600 s"`, `{value: 773.15, unit: K}`), and must be in the unit the model
+  declares: units are compared, never converted.
+- **Parameters** may be expressions of other parameters (`"T + dT"`), in a small language of arithmetic and
+  elementary functions; nothing else is evaluated.
+- **Studies** have one or more steps (MB-3b), run in order, with an optional sweep of one parameter or an ensemble of
+  seeds. A step that lists several physics is a coupled step (below); a step may end at a quantity its model declares
+  (`until`, for example `dose / dose_rate` for cluster dynamics). Documents of format 1 are migrated on load.
+
+## Version 3 of the document
+
+Since Version 2.0.46 (AIMMS 2, stage R22) a document may be written in version 3
+(`aimms_document: 3`, `model_builder/document/interface_nodes.py`, schema `model_builder/schemas/interface_document.json`):
+
+- a **physics** node is a physics interface: a physics module and one of its declared interfaces
+  (`module: heat_transport, interface: heat_transport_in_solids`), or an application
+  (`module: application, application: <class>/<model>, interface: <model>`);
+- a **component** states its representation (`rate_system`, `line`, `plane`, `solid`, `shell`, `graph`, `particles`,
+  `grid`, `boundary_surface`, ...) and holds typed **discretizations** (`mesh`, `graph`, `grid`, `boundary_elements`);
+- a **simulation** (version 2's study) holds its **solver configuration**: the solver, the strategy, the time
+  integration and the run mode of each coupling (`"<from> -> <to>"`); a **coupling** names its kind and adapter;
+- **definitions** (parameters, functions, shared selections), **materials**, **scales** and **scale links** (the links
+  of `aimms/multiscale/scale_links.yaml`).
+
+Every version 2 document migrates to version 3 without loss (`io.to_interface_document`) and is lowered back
+(`io.to_compile_form`); version 2 stays the compile form through 2.0.x, so the two forms of every tracked document
+compile to the same jobs byte for byte. A module interface (not an application) enters documents in stage R23. An
+option a model renamed keeps its old name through 2.0.x (`option_aliases` of `physics.yaml`). Each physics interface's
+contract is generated from its module's `declaration.yaml`, each application's from its `physics.yaml`.
+
+## Couplings
+
+A component may hold several physics and the couplings between them (`multiphysics`), run through the
+[internal interfaces](Internal-Interfaces.md) of 0.4.0. Each coupling names an output and an input port, the adapter
+when the payloads differ, and its run mode: `synchronous` (`scheme: staggered` or `iterated` with a `tolerance`) or
+`asynchronous` (`max_lag`, in coupling steps). A physics may publish a recorded result instead of running
+(`recorded`), or run and publish one port from a record (`recorded_outputs`); each physics of a chain may take its
+own `preset`. `model_builder/examples/eurofer97_dd_material_point_chain.aimms` is the chain cluster dynamics ->
+discrete DD -> material point; run from the document it equals the same chain run through the ports, bit for bit.
+
+```yaml
+  multiphysics:
+  - {from: cluster_dynamics.loop_distribution, to: dislocation_dynamics.initial_loops,
+     adapter: size_distribution_to_discrete_loops, mode: synchronous, scheme: staggered}
+studies:
+- id: chain
+  steps: [{physics: [cluster_dynamics, dislocation_dynamics, material_point], type: time_dependent}]
+```
+
+The check binds every coupling (ports, payloads, adapters, the rules of feedback loops), reads adapter settings in
+the units the adapter declares, and names any physics left out of every coupling.
+
+## Geometry, selections and conditions
+
+A component of kind `mesh` takes a mesh of the library (`{type: library_mesh, name: zircaloy/cube_200nm}`); one of
+kind `network` a generated network (`{type: generator, name: voronoi, settings: {grains: 60}}`). Selections name
+sets of entities: `all`, `labels` of the mesh (checked against its region tags and physical groups), the `exterior`,
+or a set the model defines (`named`). Conditions are the loads, histories and boundary conditions a model declares:
+`strain_controlled_cycles` of the material point, `irradiation` and `anneal` of zircaloy, `anneal` of the grain
+networks. Each model's `physics.yaml` says which features and conditions it takes, which
+selections each acts on, and which driver option each setting sets; so a document's geometry and conditions become
+the same options a user could set by hand, and the physics does not change. An option set both ways is refused.
+
+## Results
+
+```yaml
+results:
+  datasets: [{id: runs, study: seeds}]
+  plots:
+  - {id: strain, dataset: runs, x: index, y: taylor.applied_strain, per: seed}
+  exports:
+  - {id: table, type: csv, dataset: runs, observables: [taylor.applied_strain]}
+```
+
+A dataset is the latest completed run of each point of a study; runs of another computation (an edited physics,
+condition or parameter) are stale and left out, while adding a plot leaves them current. Observables are addressed
+`<physics>.<observable>`, as `physics.yaml` declares them. `m.results.make()` renders the plots headless with
+matplotlib (a PNG and the JSON of each plotted series) and writes the exports (CSV, HDF5, and VTU or VTKHDF for
+fields on nodes) into `<projects>/<project>/results/<UTC>_<commit>[-dirty]_<document>/`, with provenance. Results are
+recomputed from run records and never change them.
+
+**Scene exports (1.7.1).** A model that declares `scene_exports:` in its `physics.yaml` (the scene adapter, a module
+under the model's folder, and the animation whose kept states it reads) can have a run's kept states exported as a
+USD scene stage for the rendered animations: `make_scene_export(run_directory, project, model)` of
+`aimms/results/scene_exports.py` (since 2.0.7; `model_builder/results/` before, an alias through 2.0.x), beside `make_animation`, writes
+`<projects>/<project>/results/<UTC>_<commit>[-dirty]_<document>_scene/` with the stage in `scene/`, the adapter's
+measurements of every state and the provenance (the hash of every file of the run it read, the run's commit, the
+stage's hash). Brittle fracture is the first model (Version 1.7.1, [Geometry-IO](Geometry-IO.md)). It is
+a function for now; the session's operation and the GUI form come with the plan's stage V8.
+Since 1.7.2, `make_scene_export(..., volumes=True)` also writes the adapter's volumes (its optional
+`scene_volumes`, `display_volumes` and `volume_diagnostics`) with the compiled sparse-volume writer, and records the
+libraries' versions; `project` is the project folder itself (the visualization plan's are
+`<projects>/visualization/<model>/`).
+
+Since 1.7.5 a grain map of a state (`VoxelLabels`) is written with volumes as an Int32 grid of its labels too
+(`label_volumes`), beside the surface of its boundaries.
+
+**Rendered animations (1.7.3).** `make_rendered_animation(scene_directory, project, tier="preview" | "final")` of
+`aimms/results/rendered_animations.py` (since 2.0.7) renders a scene export into a movie: the preview with OpenUSD Storm
+(`usdrecord`, found by `OPENUSD_ENV`), the final movie with Blender Cycles (`AIMMS_BLENDER`), both through one render
+view of the stage's cameras and as their own processes. The frames follow the animation standard (30 s at 30 fps;
+frame k shows state floor(k n / F); a turning view 0.4 degrees a frame), the caption (the state's time and index, the
+exaggeration factors, the renderer and its settings) is burned in, and the results directory
+`<project>/results/<UTC>_<commit>_<document>_<tier>_render/` holds the movie, its still, the EXR frames (final tier) and
+the provenance (renderer, version, device, samples, seed, the scene's hash). The movie is read back and every frame
+decoded to the state it shows; a movie off the plan is refused. A model's look is its adapter's `render_look` and
+`render_caption` (Version 1.7.3). A function for now; the GUI form and the AI tool are stage V8.
+
+**Value clips and discrete DD (1.7.4).** `make_scene_export(..., clip_states=n)` (or the adapter's `CLIP_STATES`)
+writes a long series in value clips, and an adapter's `stage_metadata(run_directory)` adds its own entries to the root
+layer. Discrete DD is the second model with a scene export (`dislocation_network`, clips of 50 states) and a rendered
+movie (Version 1.7.4).
+
+## Host exports
+
+An export may carry a material point to a finite-element host instead of reading a dataset (MB-3a). It names the
+physics, and needs no run: the law's parameters are the driver's, under the document's options and conditions.
+
+```yaml
+results:
+  exports:
+  - {id: abi, type: c_abi_model, physics: law}
+  - {id: comsol, type: comsol_external_material, physics: law, settings: {temperature: 823.15}}
+  - {id: table, type: tabulated_law, physics: law, settings: {temperatures: [773.0, 873.0], rates: [1.0e-05, 0.01]}}
+```
+
+`c_abi_model` writes the C ABI's model file with the built library; `comsol_external_material` the External
+Material's parameter array and state size with its library; `tabulated_law` the flow stress on the grid as ABAQUS,
+ANSYS and COMSOL tables ([external interfaces](External-Interfaces.md)). The example
+`model_builder/examples/eurofer97_material_point_host_exports.aimms` exports the locked parameter set: its exports
+reproduce the locked references of release 0.5.0.
+
+## Undo, redo and diff
+
+Every edit through the API is journaled and undoable: `m.undo()`, `m.redo()`. `m.diff(other)` lists the changes to
+another document by path, and `m.stale_studies(other)` names the studies whose runs the changes invalidate.
+
+## In a notebook
+
+With the extra `widgets` (`pip install aimms[widgets]`), `ModelPanel(m)` (`model_builder.widgets`) shows the model
+tree, a settings form for the selected physics or condition, generated from `physics.yaml` alone, and buttons for
+check, undo, redo, run and results. A change in a form goes through the API, so it is journaled and undoable.
+
+## `physics.yaml`
+
+Beside every model with a driver, `physics.yaml` states what a user may set: every option of the driver with its
+default, its type, its choices, its unit (`x-unit`) and whether it is advanced (`x-advanced`); the kinds of
+component and study the model runs on; its presets; and its observables, with the file and key of each in a run
+directory. Since MB-2 it also declares the geometry features, selections and conditions the model takes
+(above); since MB-3a every model with a driver declares them, or says in `no_conditions` what sets them instead, and
+every unit is made of symbols the model builder defines (`UNIT_SYMBOLS`). The notebook panel's forms and the MCP
+server's `describe_model` are generated from it, and so are the GUI's (MB-4). A test keeps it equal to the driver: every
+option declared, with the driver's default, and every preset admitted.
+
+### A solid model as a geometry feature (release 1.4.5)
+
+A component's geometry feature has one of three kinds: `library_mesh`, `generator` and, since 1.4.5, `solid_model`,
+a part made by a feature sequence of [`geometry/solid_modeling`](Geometry-Solid-Modeling.md). Its `name` is the part's
+(free text) and its settings hold the sequence: `sequence` (the sequence document inline) or `file` (its YAML or
+JSON file, absolute or relative to the projects folder), exactly one of them, with the optional `result` (the
+feature whose body is the part; the last by default) and `linear_deflection` (the viewer's). A component takes one
+solid model, on a mesh or a network component, and not beside a library mesh. The document's version stays 2.
+
+- **Check and compilation** read the sequence and check it against `model_builder/schemas/geometry_sequence.json`
+  without loading a kernel; every problem names its node
+  (`components.<id>.geometry[<k>].settings.sequence.features[2].distance: ...`).
+- **What a model receives** is what its `physics.yaml` maps under `geometry.solid_model`: `sets` (options the
+  feature fixes) and `settings`, any of `file`, `sequence`, `hash`, `name`, `result` and `length_unit`, each to an
+  option of the model (at least one of `file` and `sequence`). No driver is changed. No model declares it in 1.4.5;
+  a model without the declaration refuses the feature ("takes no solid model").
+- **Provenance**: every run of a physics whose component holds a solid model has `solid_models` in its
+  `provenance.json` (the feature's name, the sequence's name, hash and length unit, the body's feature, the file's
+  path), whether or not the model maps the hash.
+- **The viewer** (`view_geometry`) draws the part: the kernel's triangles as polydata, one choice per named face
+  group (`selection: {entity: "boundary", labels: [<name>]}`). This is the only place where the model builder builds
+  a part. Until the named faces of a part are mesh labels (stage C5 of the solid modeling plan) the document's check
+  refuses such a selection, with the reason; the node's settings have no generated form in the GUI yet.
+- In Python: `model.geometry("solid_model", "bracket", sequence=sequence)` or `file="my_project/inputs/bracket.yaml"`.
+
+See Version 1.4.5.
+
+## From a document to runs
+
+1. **Resolve**: evaluate parameters; read each quantity in the declared unit; expand sweeps and ensembles.
+2. **Check**: identifiers, models, component kinds, study types, presets, options against `physics.yaml`;
+   couplings, geometry, selections, conditions and results nodes. Every problem is reported with its node and
+   setting, before anything runs.
+3. **Compile**: one job per study point; one coupled job per coupled study.
+4. **Run**: each job calls the model's driver in a worker process, as the notebook does, with its output under
+   `<projects>/<project>/runs/<UTC>_<commit>[-dirty]_<tag>/`, which also holds `resolved.aimms` (the
+   frozen, fully resolved document), `status.json` and the document's hash in `provenance.json`.
+
+## The GUI
+
+Since Version 0.5.18 (MB-4a) the model builder has a GUI in the browser, `gui/`: build it once with
+`cd gui && npm ci && npm run build` (Node.js 24) and open the address `aimms serve` prints. The tree shows the
+document's nodes; each opens a form generated from the document's schema, a physics' options from its model's
+`physics.yaml` (with units, and the advanced options on request), a condition's settings from the options its model
+maps them to. Check, Run (with the job's progress and Cancel), Undo, Redo and Make results are the server's
+operations; the plots are drawn from the series the results pipeline writes. A document built in the GUI is the
+document the Python API builds.
+
+Since Version 2.0.46 the tree follows version 3: Definitions (Parameters), Materials, each
+component with its representation and its Discretization, Simulations with their solver configuration, and Results;
+*add physics…* under a component lists the physics interfaces valid for its representation (the server's
+`list_physics_interfaces`) and adds the application chosen (module interfaces are listed until stage R23).
+
+The sketch toolbar's **Grid** checkbox shows or hides a grid anchored to the sketch origin. Its divisions adjust as
+you zoom, and the toolbar shows their spacing in the sketch's length unit. The choice is remembered on this machine;
+showing or hiding the grid changes no sketch entities or constraints.
+
+Since Version 2.0.53, **Snap to grid** controls placement independently of grid visibility; **Spacing**
+sets an explicit interval (blank means automatic). **Object snaps** finds existing points, centers, midpoints and
+the origin. **Tangents** previews exact contacts on circles, arcs, ellipses and splines. Circular contacts create
+persistent tangent relations; ellipse/spline contacts are labeled placement only. Hold **Alt** to bypass snapping.
+The **trim**, **extend** and **split** tools operate by clicking a segment, with finite line/arc/circle boundaries;
+trim can also turn a circle into an arc. The **rectangle** tool makes a closed horizontal/vertical loop. Select
+geometry and use **Operations** for the existing dimensions, fillets, chamfers, offsets, mirrors and patterns.
+**Relations and dimensions** permits explicit removal of records that block a protected edit. Undo/redo includes
+these edits. Grid placement creates no fixed constraint or driving dimension.
+
+Since Version 2.0.47 (AIMMS 2, stage R17g) a component has a **geometry node** and a **mesh node**
+(version 3's `Geometry` and a `mesh` discretization with its `sequence`; in version 2 one `solid_model` geometry feature
+with the settings `sketches`, `selections`, `suppressed` and `table`, and a mesh entry with `sequence` or
+`sequence_file`). *geometry node* (or *+ geometry node*) under a component opens the geometry panel: the feature list
+with each feature's type, status (built, failed with its error, not built after a failure, suppressed) and its
+actions (move up and down, suppress and restore, edit as JSON, remove), *Rebuild*, a form for a new feature generated
+from its type's schema (a row is a name, or JSON such as `{"row": "t", "factor": 3}`), the sketches (added from a sketch
+file, which the sketch canvas writes), the named selections, the mesh node's operations (a form per type), *Build the
+mesh* and *Export* (STEP with the names, Gmsh 4.1, VTK; a file of the projects folder only). The mesh is drawn on the
+solid, colored by region or by quality (each element's smallest scaled Jacobian), and every view has its opacity and a
+cut plane. Since 2.0.51 the mesh's element edges are visible over its colored faces, including a mesh with a single
+region. CAD views show geometric edges without exposing their tessellation. The document compiles to the same meshed component as the same sequences in Python
+(`model_builder/compile/meshed_components.py`).
+
+*View component* (since Version 0.5.21) draws the selected component in 3D (vtk.js): a library
+mesh's boundary, or the network its model draws (the printed lattice). A click proposes the selections at that spot,
+and *Add selection* writes the one chosen into the document. *Resume* continues a cancelled march where it
+stopped: since 1.0.56 the zircaloy B1 march (before, the zirconium march, retired then). A contract's `resume` names the
+option that takes the interrupted run, and with `checkpoint` the glob of its checkpoint files, of which the pipeline
+passes the latest (`CHECKPOINT.resume_from`, `checkpoints/checkpoint_*.arrows`); a checkpoint is written atomically
+(`interfaces/internal/arrow_ipc.py`), so a cancelled job never leaves a truncated one. The resumed march equals the
+uninterrupted one bit for bit (`validation/tests/model_builder/test_resume.py`). *Export as Python* shows the code that rebuilds the document (0.5.20).
+
+### Mouse and keyboard
+
+Since Version 2.0.37 (AIMMS 2, stage R17h) the 3D view and the sketch canvas work with the mouse as
+standard CAD software does. The mapping is a preset chosen under *Mouse* below the view (kept in the browser's
+storage, never in a model document); each was checked against its program's published documentation:
+
+| Preset | Rotate | Pan | Zoom | Select | Menu |
+| --- | --- | --- | --- | --- | --- |
+| SolidWorks (default) | middle drag | Ctrl + middle drag | wheel, Shift + middle drag | left click | right click |
+| COMSOL | left drag | right drag | wheel, Ctrl + wheel, middle drag | left click | right click |
+| Onshape | right drag | middle drag, Ctrl + right drag | wheel | left click | right click |
+| Fusion 360 | Shift + middle drag | middle drag | wheel | left click | right click |
+
+The view rotates about the point under the cursor (else the drawing's centre), zooms about the cursor and never past
+the near plane. In every preset: **F** fits (also *Fit*, and SolidWorks's middle double-click), **Ctrl+1 to Ctrl+7**
+give the front, back, left, right, top, bottom and isometric views (in a browser some of them may be the browser's own
+tab shortcuts; the buttons below the view do the same), **Esc** clears the selection, *Perspective* or *Orthographic*
+switches the projection, and the triad shows the axes.
+
+A part (a component with a `solid_model` feature) is picked at four levels, chosen under *Select*: any, body, face,
+edge, vertex; the entity under the cursor is highlighted, a click selects it, Ctrl or Shift adds, Esc clears. The names
+shown are the kernel's (`"<feature>.<local name>"`). In the SolidWorks preset a click shows a **context toolbar** of
+what can be done with the selection; a right click shows the full **menu**: *Measure* (areas, lengths, positions,
+volume, radii, distances and angles, the kernel's), *Add as selection* (a named face or edge becomes a selection of the
+component) and *Sketch on* a planar named face.
+
+The **sketch canvas** (*New sketch* or *Open sketch* in the Geometry group, or *Sketch on* a face) looks normal to the
+sketch's plane: rotation is locked, pan and zoom follow the preset. Its tools are point, line, arc, circle, ellipse,
+spline and construction; a line drawn near a point, a midpoint, the horizontal or the vertical, or perpendicular or
+tangent to the curve it starts from gets that constraint from the server (no point is moved to snap it). The menu of a
+selection offers trim or extend, split, fillet, chamfer, offset, mirror, linear and circular patterns, construction on
+or off, delete, the constraints that apply and *Dimension*: the kind of a dimension follows where it is placed (above or
+below two points or a line: horizontal; beside: vertical; elsewhere: aligned; inside a circle: radius; outside:
+diameter). A driving dimension names a row of the parametric design table (*Table*: an existing row of its unit, or a
+new row written to the file); a reference dimension, shown in parentheses, is measured. A click on a driving
+dimension edits its row and solves again. Entities are black when fully constrained and blue when not; the redundant
+or conflicting constraints the solver names are listed. *Undo* and *Redo* (Ctrl+Z, Ctrl+Y) take back a change of the
+sketch or of a row's value; *Save* writes the sketch document (`aimms_sketch: 1`) into the projects folder.
+
+Since Version 1.0.3 the window follows COMSOL's scheme: the regions are boxes with title bars
+(*Model Builder*, *Settings*, *Graphics*, the messages), the ribbon's groups are tinted boxes with their names under
+them (Project, Model, Run, Results), and the main command of each group is the stronger button. Its colors are darker
+since Version 1.0.4.
+
+![The GUI at 1280 by 800](../media/docs/wiki/images/gui_window.png)
+
+Since version 1.0.40 the window takes **voice commands**: *🎤 Command* in the ribbon's AI group, or Ctrl+Shift+Space
+(⌘+Shift+Space on macOS), listens; the words are transcribed on this machine (as *Speak*'s) and done: "check", "run",
+"cancel", "resume", "undo", "redo", "make results", "animate", "export as Python", "open the app", "open document
+*name*", "new project *name* [from example *x*]", "open/close the dialogue", "ask AIMMS *request*", "reset the
+layout", "show messages / march progress / run settings", "close the figures / the viewer", "studies", "run study
+*name*", "cancel study" and "what can I say". Words that are no command go into Ask AIMMS's box unsent; only "ask
+AIMMS ..." or Send calls the language model. *Spoken replies* (off by default) say the outcome and the end of a job or
+a study with a voice of this machine only. The **Studies** group selects a material model first (a drop-down grouped by class, `/studies/<class>/<model>`;
+since 1.13.6) and lists its studies: those its contract declares and its **reference simulation** of the catalog
+(the case, the scale, the back end and every control with the reference case's value; *Run study* runs the entry's
+own program with only the changed values and writes a report, `report.html`, into the project's
+`results/<UTC>_<commit>_<model>_report/`, linked when the job ends). The model's declared studies are listed with a form
+generated from each study's options (units shown), *Run study* and *Cancel study*; a study's state is in the jobs
+line, and when it completes its figures are in the Graphics box and its run directory in Messages. The **Data** group
+(1.0.63) opens the materials database: the data sets (fusion, fission, biodegradable metals) and their materials in the
+Settings box, a material's fitted properties and its data records (microstructure, creep tests, compilations); a record
+opens in the Graphics box as a table, 200 rows a page, with a plot of two of its numeric columns (logarithmic axes and
+grouping by a column of text optional). The AI group shows
+where the API key was found (masked), or "no API key: aimms-keys set", and whether voice works.
+
+Since Version 1.0.11 the *Messages* box has the tabs *March progress* (a live audit of each run's
+march) and *Run settings* (a run's provenance), and *Ask AIMMS* and the *Assistant* take a request by voice (*Speak*).
+
+Since Version 1.0.10 the dialogue draws the figures its tools wrote (the database's plots) and opens
+every file at a click; the *Assistant* hands a request that is not an edit of the document to the dialogue.
+
+Since Version 1.0.9 every region is a box with a title bar: the splitters between docked boxes move by
+a drag, and the button on a title bar floats the box as a window (moved by its title bar, sized by its corner) or
+docks it again, after COMSOL's desktop; the layout is kept for the next visit. *Ask AIMMS* opens the dialogue with the
+[AI interface](AI-Interface.md).
+
+**A model's predictions in Ask AIMMS** (since 1.19.14): a property asked of a material is answered from its report; a
+request that names a model ("what does the mean-field model predict for the creep of EUROFER 97 at 550 C and 200
+MPa?") runs that model's study (for the mean-field model `mechanical_properties`: tension, creep, fatigue,
+creep-fatigue and their interaction, any or all) with the conditions asked, and the answer shows its figures and its
+numbers as the model's predictions, with its parameter set and stated limits.
+
+## Apps, the assistant and reports
+
+Since Version 1.0.5 (MB-5):
+
+- **An app** is a document with an `app` node: the parameters a user may set, the study it runs and the outputs it
+  shows. An input's bounds come only with the place they are stated. *Open the app* (the ribbon's App group) shows its
+  form; *Run the app* runs a copy of the document with only those inputs set (`<project>/app_runs/`), and its plots,
+  tables and report follow when the job ends. A value the app does not allow is refused with the reason.
+
+  ```yaml
+  app:
+    title: The cyclic law of EUROFER 97 after irradiation
+    study: chain
+    inputs:
+    - {parameter: T, label: temperature, minimum: 773.0, maximum: 873.0,
+       bounds_source: "the law's model card, validity.temperature_K"}
+    - {parameter: dose, label: dose}
+    outputs: [peak_stress, peak_stress_table, law_report]
+  ```
+
+- **The assistant**, beside the messages, takes a request in plain words. A language model makes the change on a copy
+  of the document (it can read, edit and check only that copy), and the change opens in the settings pane as a diff
+  with *Accept* and *Reject*. The document changes only on *Accept*, as one journaled edit at the revision the proposal was made
+  against.
+- **A report** (`results.reports`) gathers the document, the runs of its datasets, its plots and its exports into one
+  page, written as Markdown and as self-contained HTML beside the results.
+
+## The desktop application
+
+Since Version 1.0.6 the model builder also runs in a desktop window (`gui/desktop/`, Tauri 2): the
+window starts the model server of a registered Python and repository, opens the GUI on it, and stops it when closed.
+The GUI and the server are those of the browser, unchanged.
+
+```bash
+python model_builder/tools/register_desktop.py      # once: this interpreter, this repository and this PATH
+cd gui/desktop && cargo tauri build --bundles app    # AIMMS.app; msi on Windows, deb on Linux
+```
+
+## The model server: MCP, HTTP and WebSocket
+
+`aimms serve --mcp` serves the model builder's operations to an MCP client, such as Claude Code, over stdio (MB-3a):
+
+| Tool | What it does |
+|---|---|
+| `list_models`, `describe_model`, `list_examples` | the material models, each one's contract (options, conditions, geometry, observables), and the example documents |
+| `new_project`, `read_document` | a project in the projects folder from an example; a document's data, text and revision |
+| `edit_document`, `undo_edit`, `redo_edit`, `diff_documents` | an edit as a JSON Patch at the revision read (an older revision is refused), undo, redo, the difference of two documents |
+| `check_document` | every check of the compiler, with the node and setting at fault |
+| `start_run`, `list_jobs`, `job_status`, `cancel_job` | the studies run as a job in the background, followed and cancelled |
+| `read_results`, `make_results` | the observables of the completed runs, from the runs' own files; plots and exports, host exports included |
+| `list_animations`, `make_animation` | (1.0.12) the animations a document's models declare and the states each run kept; a movie of a run, drawn by its model to AIMMS's standard (Version 1.0.12) |
+| `preview_lattice`, `preview_woven` | (1.0.12) a printed lattice, or a woven layup, drawn without loading: a still, a turn and a flythrough |
+| `mesh_lattice` | (1.0.12) a printed lattice meshed in tetrahedra by Gmsh, with named boundaries, for a finite-element code |
+| `describe_app`, `run_app`, `app_results` | an app's form, its run from a copy with the user's inputs, and its outputs (MB-5) |
+| `propose_edit`, `accept_proposal`, `reject_proposal` | the assistant's edit of a document as a diff, applied only when the user accepts it (MB-5) |
+
+Jobs run in processes of their own, with their records in `<project>/jobs/`; each run names its job in `status.json`,
+and a cancelled run is read by no dataset. Two clients of one document (a notebook and the server) cannot overwrite
+each other: an edit or a save at an older revision is refused. In Python, `model_builder.server.operations.Session`
+offers the same calls, and `aimms serve [--host] [--port]` serves them over HTTP (`POST /api/operations/<name>`, with
+the token it prints) and a job's progress over a WebSocket (`/api/jobs/progress`), for the browser GUI (MB-3b). For
+Claude Code, one entry in the MCP servers list:
+
+```json
+{"mcpServers": {"aimms-model-builder": {"command": "<repo>/.venv/bin/python",
+                "args": ["-m", "model_builder.server.mcp_server"]}}}
+```
+
+## Projects
+
+Projects live on the user's side, outside the repository, as in COMSOL. The projects folder `<projects>` is
+`AIMMS_PROJECTS`, or `~/AIMMS_projects` by default (`backend/user_projects.py`). A project is
+`<projects>/<project>/` with its document `<project>.aimms`, `inputs/`, `runs/` (each run with its provenance) and
+`docs/` (the project's own documents). A driver or notebook run outside a project writes to
+`<projects>/scratch/<model>/runs/`, and a study script to `<projects>/scratch/<model>/studies/`. Nothing a run
+writes goes into the repository.
+
+The run stage computes no physics: the smoke run of every model from its example document is the driver's own run,
+file by file (the MB-1 acceptance test).
+
+## From Python and the shell
+
+```python
+from aimms.builder import Model
+m = Model("eurofer97_773K")
+m.parameters["T"] = "773.15 K"
+point = m.components.material_point("point")
+cd = point.physics.add("microstructure/mean_field_cluster_dynamics/eurofer97", id="cd")
+cd.options["PHYSICS.cascade"] = "fusion"
+study = m.studies.add("smoke", physics=cd, type="time_dependent", preset="smoke")
+m.check()
+runs = study.run()
+m.save()                 # <projects>/eurofer97_773K/eurofer97_773K.aimms
+print(m.to_python())     # the code that rebuilds this document
+```
+
+```bash
+aimms new-project my_run --from microstructure/mean_field_cluster_dynamics/eurofer97/examples/smoke.aimms
+aimms check ~/AIMMS_projects/my_run/my_run.aimms
+aimms run ~/AIMMS_projects/my_run/my_run.aimms
+```
+
+`aimms new-project <name> [--from <model>/examples/<example>.aimms] [--root DIR]` creates the project in the
+projects folder (or in `DIR`). A project is not part of the AIMMS repository; one you want to keep under version
+control becomes a git repository of its own.
+
+### Maximize a floating sketch window
+
+Float **Graphics**, then click **Maximize** in its title bar (or double click the title). The pane fills
+the application window and the sketch drawing area grows with it, keeping circles round and pointer
+coordinates unchanged. Maximize also follows changes to the application window size. **Restore**
+returns to the previous floating size and position; **Dock** returns it to the main layout.
+The maximized state is remembered for the next visit.
