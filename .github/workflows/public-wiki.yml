@@ -1,0 +1,71 @@
+name: Publish documentation wiki
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'wiki/**'
+      - 'README.md'
+      - '.github/workflows/public-wiki.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: public-wiki
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish pages to the public wiki
+        if: ${{ hashFiles('wiki/*.md') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          wiki="$RUNNER_TEMP/public-wiki"
+          git clone --depth=1 "https://github.com/$GITHUB_REPOSITORY.wiki.git" "$wiki"
+          export WIKI_DEST="$wiki"
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          revision = os.environ["GITHUB_SHA"]
+          dest = Path(os.environ["WIKI_DEST"])
+          sources = sorted(Path("wiki").glob("*.md"))
+          pages = {p.name for p in sources}
+          manifest = dest / ".published-pages"
+          if manifest.exists():
+              for old in manifest.read_text().splitlines():
+                  if Path(old).name == old and old.endswith(".md") and old not in pages:
+                      (dest / old).unlink(missing_ok=True)
+
+          def rewrite(match):
+              url = match[1]
+              if url.startswith("../media/"):
+                  path = url[3:]
+                  if path.lower().endswith(".mp4"):
+                      return f"](https://github.com/{repo}/blob/{revision}/{path})"
+                  return f"](https://raw.githubusercontent.com/{repo}/{revision}/{path})"
+              name, sep, anchor = url.removeprefix("wiki/").partition("#")
+              if name in pages:
+                  return "](" + name[:-3] + sep + anchor + ")"
+              return match[0]
+
+          for source in [Path("README.md"), *sources]:
+              target = "Home.md" if source.name == "README.md" else source.name
+              content = re.sub(r"\]\(([^()\s]+)\)", rewrite, source.read_text())
+              (dest / target).write_text(content)
+          manifest.write_text("\n".join(sorted(pages)) + "\n")
+          PY
+          git -C "$wiki" add --all
+          if ! git -C "$wiki" diff --cached --quiet; then
+            git -C "$wiki" -c user.name="AIMM4LIFE documentation" -c user.email="noreply@github.com" commit -m "Publish public documentation"
+            git -C "$wiki" push origin HEAD
+          fi
