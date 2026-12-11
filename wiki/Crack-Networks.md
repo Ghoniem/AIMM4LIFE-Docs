@@ -11,7 +11,7 @@ The fracture class: cracks and, in the plan, voids, as networks that grow, join 
 
 ## Compressed-disk fragmentation study
 
-The opt-in `fragmentation/crack_network` study includes seeded flaw populations, exact face reconstruction and stick-percolation statistics. The four-flaw regression records a topology mismatch after the second growth increment. [Fragmentation theory and benchmark](Theory-Crack-Networks.md#fragmentation-of-a-compressed-disk)
+The opt-in `fragmentation/crack_network` study includes seeded flaw populations, exact face reconstruction and stick-percolation statistics. Since 2.0.80 an ensemble of realizations runs from a design file (paused with `--pause`, restarted by the same command, a movie of each run with `--movies`), with power-law statistics of the fragments; the march can use a piecewise-linear dislocation density, cut closed loops out as holes (islands) and fit the tip on four computed points (B-FR13 met at 16 elements a crack). The four-flaw regression records a topology mismatch after the second growth increment. [Fragmentation theory and benchmark](Theory-Crack-Networks.md#fragmentation-of-a-compressed-disk)
 
 ## The vocabulary
 
