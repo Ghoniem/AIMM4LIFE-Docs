@@ -71,8 +71,9 @@ they are built (R17h, built before R17g, took 2.0.37). The final release, which 
 | R23e: the transport group (second part, the Studies) | 2.0.69 | | each model's Study `reference_simulation` with its macOS arm64 lock, by the networks' method; see Version 2.0.69 |
 | R24a: bundled packages (first part, the declarations) | 2.0.73 | | the distributions, each Study's requirements, the example bundles (six of nine miss what their Studies require) and the rule that the core imports no add-on; see Version 2.0.73 |
 | R24b: bundled packages (second part, the packages and the jobs) | 2.0.75 | | one wheel a distribution, each bundle's folder, its completed form installed in a clean environment with its Studies held to their locks, one CI job a bundle; see Version 2.0.75 |
-| R24b, R24c: the packages and jobs; the data packs and the license | next free 2.0.k | | not built (R24c waits for the author and counsel) |
-| R25: shims and aliases removed | 2.1.0 | | not built |
+| R24c: the data packs and the license | next free 2.0.k | | not built (waits for the author and counsel) |
+| R25a: the old names' importers rewritten | 2.0.77 | | every import of an old module name rewritten to the module it is (158 in 99 files); see Version 2.0.77 |
+| R25b to R25e: the Python shims, the C++ forwarders, the allowance lists, release 2.1.0 | next free 2.0.k; 2.1.0 the last | | not built |
 
 **The author's decisions of 2026-12-06** (the plan's `sec:decisions`):
 
