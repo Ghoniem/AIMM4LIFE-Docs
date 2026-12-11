@@ -1,7 +1,7 @@
 # Printed lattices: networks of elastoplastic ligaments
 
 `material_models/networks/printed_lattice_ligament_network/` is the first model of the printed-materials
-class (Track A of `material_models/printed_materials/PLAN.md`). It takes a printed lattice from a cell type and its
+class (Track A of `material_models/classes/printed_materials/PLAN.md`). It takes a printed lattice from a cell type and its
 distribution functions, or from the centerlines of an STL file, makes it a network of elastoplastic ligaments, loads
 it in tension or compression with failure and load redistribution, heats it through a thermal network on the same
 stations, and shows the deformed and damaged state on the actual 3D geometry. The source paper is R. Harb,

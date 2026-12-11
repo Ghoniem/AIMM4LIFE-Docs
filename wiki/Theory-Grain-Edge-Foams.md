@@ -153,7 +153,7 @@ The ligament kernels and the march are verified by the printed lattice's tests (
 - A `grown_continuum` network is a Laguerre tessellation fitted to the grains' centroids and volumes, not their exact shapes.
 - Every 316L parameter is assumed, not measured on printed or foamed material.
 - Brittle ligament and node failure (Weibull capacities, node cracking and splitting) exist in the solver but are not options of the foam driver.
-- Not yet built: the class's acceptance cases (Hashin-Shtrikman bounds and a dilute-limit analytic case as locked references), a notebook, and a tracked reference run (`material_models/porous_materials/PLAN.md`).
+- Not yet built: the class's acceptance cases (Hashin-Shtrikman bounds and a dilute-limit analytic case as locked references), a notebook, and a tracked reference run (`material_models/classes/porous_materials/PLAN.md`).
 
 ## References
 

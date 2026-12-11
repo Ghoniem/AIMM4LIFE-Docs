@@ -1,7 +1,7 @@
 # Porous materials: foams from the edges of a polycrystal
 
 `material_models/networks/grain_edge_foam_ligament_network/` is the first model of the porous-materials class
-(`material_models/porous_materials/PLAN.md`, pulled forward from phase 7 by the author's decision of 2026-10-24). It
+(`material_models/classes/porous_materials/PLAN.md`, pulled forward from phase 7 by the author's decision of 2026-10-24). It
 makes an open-cell foam from the triple lines of a grain structure (the struts) and its quadruple points (the nodes),
 and loads the foam as a network of elastoplastic ligaments with failure. A foam made by a thermal process (grains
 grown, or a boundary network relaxed by surface tension) is a porous material; lattices made by design (CAD and 3D

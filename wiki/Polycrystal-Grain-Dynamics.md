@@ -253,7 +253,7 @@ grain-growth report shows four, Section 6.8.
 
 ## Read more
 
-- `material_models/polycrystal_grain_dynamics/README.md`, the class `PLAN.md`, and each model's `README.md`, `APPLICATION.md` and `PLAN.md`
+- `material_models/classes/polycrystal_grain_dynamics/README.md`, the class `PLAN.md`, and each model's `README.md`, `APPLICATION.md` and `PLAN.md`
 - The plan: `docs/development_plans/grain_growth_and_recrystallization/grain_growth_and_recrystallization_plan.pdf`
 - [Event-driven march](Event-Driven-March.md); [Stochastic simulation](Stochastic-Simulation.md); [Geometry](Geometry.md)
 
