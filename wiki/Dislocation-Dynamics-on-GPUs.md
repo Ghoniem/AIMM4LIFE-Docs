@@ -130,7 +130,7 @@ AIMMS-DD names only the first four. See [Third-Party Libraries](Third-Party-Libr
    installed Kokkos or builds one. The search covers `KOKKOS_DIR` or `Kokkos_ROOT`, the per-user cache
    `~/.aimms/libraries` (`AIMMS_CACHE`), the legacy `~/.gsd/libraries` and a `Libraries/` folder. If none holds it,
    the bridge downloads the pinned release, checks its SHA-256 and builds a static library into
-   `kokkos-4.7.01-<sorted backends>[-<toolchain>]`. By hand: `python -m solvers.compiled_solver_bridge build-library
+   `kokkos-4.7.01-<sorted backends>[-<toolchain>]`. By hand: `python -m aimms.platform.compiled_solver_bridge build-library
    kokkos --backends serial,threads`. In `model/CMakeLists.txt`, `aimms_find_or_fetch(kokkos REQUIRED)` runs only
    when backends are named. Kokkos 4.7 or later is required.
 3. **The compiler** comes from `default_toolchain(KOKKOS_BACKENDS)`. That is Clang on every machine (clang-cl on

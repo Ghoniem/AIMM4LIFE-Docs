@@ -52,7 +52,7 @@ $\mathbf{r} = Q - P$, $\mathbf{n}$ the outward normal at $Q$, $c = I$ inside and
 | Surfaces | `BoundarySurface`; `box_surface`, `cylinder_surface`, `sphere_surface`, and `surface_of_mesh` (the oriented boundary of any tetrahedral mesh, so a Gmsh body of `geometry.mesh` can be used by its surface; `FiniteElementMesh.boundary_surface()` gives the same) |
 
 ```python
-from solvers.deterministic.pde.boundary_elements import (
+from aimms.physics.solid_mechanics.boundary_elements import (
     BoundaryConditions, BoundaryElementMethod, BoundaryElementSolver, BoundaryProblem, cylinder_surface, build)
 
 build()                                                   # once per machine and interpreter

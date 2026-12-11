@@ -6,8 +6,8 @@ document's section "The Appearance Library" (`sec:appearance-library`)
 A rendering names a part's look instead of a color, as a CAD program names its appearances:
 
 ```python
-from geometry.appearance import part_appearances
-from geometry.appearance.pyvista_rendering import add_mesh_with_appearance, apply_environment
+from aimms.results.appearance import part_appearances
+from aimms.results.appearance.pyvista_rendering import add_mesh_with_appearance, apply_environment
 
 looks = part_appearances({"shell": "tungsten", "pipe": "eurofer_97", "pool": "lithium"})
 # {"shell": "tungsten/satin", "pipe": "steel/satin", "pool": "lithium/liquid"}
@@ -35,7 +35,7 @@ raster opacity for renderers without transmission, and whether a part may tint i
   each metal's published optical constants (refractiveindex.info, CC0; Johnson and Christy, Weaver et al., McPeak et
   al., Querry, Mathewson and Myers, Karlsson and Ribbing), integrated against the CIE 1931 2 degree observer and
   illuminant D65 (the CIE's files, CC BY-SA 4.0) and converted to sRGB as CSS Color Level 4 defines it.
-  `python -m geometry.appearance.metal_colors write` writes `data/metal_colors.yaml`.
+  `python -m aimms.results.appearance.metal_colors write` writes `data/metal_colors.yaml`.
 - **Finishes and non-metal colors** (roughness, anisotropy, paints, plastics, ceramics, composites) are appearance
   choices, status `chosen`.
 - **Lighting**: one CC0 studio image (Poly Haven's high-contrast Studio Small 03, 1k), fetched on demand and checked
@@ -69,7 +69,7 @@ its old colors, the same `add_mesh` arguments).
 
 ## The gallery sheet
 
-`python -m geometry.appearance.appearance_gallery` draws every appearance on a sphere (and each brushed finish on a
+`python -m aimms.results.appearance.appearance_gallery` draws every appearance on a sphere (and each brushed finish on a
 cylinder) under the studio image with tone mapping, in both shading modes, into
 `<projects>/visualization/appearance_library/results/`.
 

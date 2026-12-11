@@ -83,7 +83,7 @@ and they raise).
 
 ## Using it
 
-**Command line** (after `pip install -e .`, or `python -m material_models.database.property_fits.cli`):
+**Command line** (after `pip install -e .`, or `python -m aimms.materials.data.property_fits.cli`):
 
 ```
 aimms-db list
@@ -103,7 +103,7 @@ workbook and compare the fits with the locked reference. Ordinary queries use th
 **Python:**
 
 ```python
-from material_models.database.property_fits.tools import tools
+from aimms.materials.data.property_fits.tools import tools
 tools.evaluate("eurofer97", "yield_strength", {"T": 500})
 tools.report("eurofer97", "yield_strength", {"T": 500}, path="<output directory>", format="pdf")
 ```

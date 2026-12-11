@@ -1,6 +1,6 @@
 # Third-party libraries
 
-> **Since 2.0.9 (AIMMS 2, stage R8, the plan's `sec:migration-r8-built`)** the finite-element core is `aimms/methods/finite_elements/core/` (C++ on MFEM 4.8, option `AIMMS_BUILD_FINITE_ELEMENT_CORE`, module `finite_element_core_kernels`), and the eight MFEM solvers live beside it in `aimms/methods/finite_elements/`: `elasticity_and_diffusion` (the former `solvers/deterministic/pde/finite_elements`), `elastoplastic` (with `continuum_solid/`), `thermo_viscoplastic`, `heat_conduction` (with the coupled graph and the receding-surface kernel), `stokes_flow`, `dissolution_phase_field`, `layered_shell` and `allen_cahn` (the MFEM march of `phase_field`). The build bridge is `aimms/platform/compiled_solver_bridge/` (`python -m aimms.platform.compiled_solver_bridge build-library <name>`). The old `solvers.*` paths named on this page, `python -m solvers.compiled_solver_bridge ...` among them, are shims through 2.0.x (the same objects; forwarding headers at the old C++ paths); new code names the new paths. See Version 2.0.9.
+> **Since 2.0.9 (AIMMS 2, stage R8, the plan's `sec:migration-r8-built`)** the finite-element core is `aimms/methods/finite_elements/core/` (C++ on MFEM 4.8, option `AIMMS_BUILD_FINITE_ELEMENT_CORE`, module `finite_element_core_kernels`), and the eight MFEM solvers live beside it in `aimms/methods/finite_elements/`: `elasticity_and_diffusion` (the former `solvers/deterministic/pde/finite_elements`), `elastoplastic` (with `continuum_solid/`), `thermo_viscoplastic`, `heat_conduction` (with the coupled graph and the receding-surface kernel), `stokes_flow`, `dissolution_phase_field`, `layered_shell` and `allen_cahn` (the MFEM march of `phase_field`). The build bridge is `aimms/platform/compiled_solver_bridge/` (`python -m aimms.platform.compiled_solver_bridge build-library <name>`). The old `solvers.*` paths named on this page, `python -m aimms.platform.compiled_solver_bridge ...` among them, are shims through 2.0.x (the same objects; forwarding headers at the old C++ paths); new code names the new paths. See Version 2.0.9.
 
 `backend/libraries/` is the single home of every third-party library AIMMS imports, links or runs. It holds the **recipe**, never the library: no source or binary of a third-party library is committed. Compiled libraries are built from their pinned archives into a per-user cache; header-only ones are found on the machine or downloaded with their SHA-256 checked; Python packages are pinned in `requirements.txt`; external programs exchange files with AIMMS. It was set up in release 0.3.0.
 
@@ -78,7 +78,7 @@ The same in CMake (`FindOrFetch.cmake`) and in Python (`manifest.search_prefixes
 3. **The per-user cache** `$AIMMS_CACHE/libraries` (default `~/.aimms/libraries`), then the **legacy cache** `$GSD_CACHE/libraries` (default `~/.gsd/libraries`), where the builds made before AIMMS 0.3.0 are and keep being found.
 4. **A `Libraries/` folder** found by walking up from the project's source directory (for example `D:/GitHub/Libraries`), nearest first.
 5. **The system**: `find_package`'s own search (`CMAKE_PREFIX_PATH`, vcpkg, conda, Homebrew, `/usr`, Program Files).
-6. **Not found**: a header-only library (Eigen, pybind11, Boost) is downloaded with `FetchContent` from the pinned URL with `URL_HASH SHA256=<pin>`; a compiled one (SUNDIALS, MFEM, Kokkos) stops the configure with the command that builds it, `python -m solvers.compiled_solver_bridge build-library <name>`.
+6. **Not found**: a header-only library (Eigen, pybind11, Boost) is downloaded with `FetchContent` from the pinned URL with `URL_HASH SHA256=<pin>`; a compiled one (SUNDIALS, MFEM, Kokkos) stops the configure with the command that builds it, `python -m aimms.platform.compiled_solver_bridge build-library <name>`.
 
 In steps 2 to 4 a library is the folder `<name>-<version>[-<variant>]` or one of its `local_names` (for example `boost_1_85_0`), each also with its `win_install/`, `mac_install/` and `install/` sub-folders. Python's `Path.home()` and CMake agree on the home directory (`USERPROFILE` on Windows).
 
@@ -94,7 +94,7 @@ Special cases, ported verbatim from the projects that had them: `aimms_find_or_f
 | `~/.aimms/builds/` | builds of the solver library's own modules (for example `solvers_stochastic_gillespie`, `solvers_ode_cvode`) |
 | `~/.gsd/libraries/` | the legacy ENNDS cache, still searched |
 
-`AIMMS_CACHE` moves the AIMMS cache; when only the legacy `GSD_CACHE` is set, new builds go there, as before 0.3.0. A new build goes to `AIMMS_LIBRARIES_DIR` if set. Build trees go to a short folder under the system temporary directory (Windows path limits); only the install goes into the cache. An upgrade goes to a new `<name>-<version>` folder; the old one stays until removed by hand. `python -m solvers.compiled_solver_bridge status` shows what is found where.
+`AIMMS_CACHE` moves the AIMMS cache; when only the legacy `GSD_CACHE` is set, new builds go there, as before 0.3.0. A new build goes to `AIMMS_LIBRARIES_DIR` if set. Build trees go to a short folder under the system temporary directory (Windows path limits); only the install goes into the cache. An upgrade goes to a new `<name>-<version>` folder; the old one stays until removed by hand. `python -m aimms.platform.compiled_solver_bridge status` shows what is found where.
 
 ## Every CMakeLists.txt
 
@@ -126,7 +126,7 @@ The top-level `CMakeLists.txt` sets `AIMMS_ROOT` and includes `FindOrFetch.cmake
 1. Edit its entry in `manifest.yaml` (version, URL with `{version}`, components, notes). Download the archive into a scratch folder, never into the repository, and record its SHA-256 (`python -c "from backend.libraries.manifest import sha256_of; print(sha256_of('<archive>'))"`). An entry without an archive (system, pip wheel, external program) has `sha256: null` and a `sha256_reason`.
 2. Regenerate the pins and the notice: `python backend/libraries/generate_cmake_pins.py` and `python backend/libraries/generate_notice.py`.
 3. Put the upstream license text in `licenses/<name>.txt` (header: name and version, `SPDX-License-Identifier`, use in AIMMS, upstream URL; then the text).
-4. For a compiled library, rebuild into the cache with `python -m solvers.compiled_solver_bridge build-library <name>`.
+4. For a compiled library, rebuild into the cache with `python -m aimms.platform.compiled_solver_bridge build-library <name>`.
 5. Run `validation/tests/backend/` and the tests of every component the entry lists. A version change of a library behind a locked reference (SUNDIALS behind the zirconium immobile-operator lock, for example) must keep that reference or take a new lock by the migration rules; never loosen a tolerance.
 
 ## Licensing rule

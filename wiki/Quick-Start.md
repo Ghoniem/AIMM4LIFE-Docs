@@ -15,7 +15,7 @@ The first command makes the project `~/AIMMS_projects/first/` (or under `AIMMS_P
 
 ```python
 from aimms.builder import load
-from backend.user_projects import projects_root
+from aimms.platform.user_projects import projects_root
 
 m = load(projects_root() / "first" / "first.aimms")
 m.check()

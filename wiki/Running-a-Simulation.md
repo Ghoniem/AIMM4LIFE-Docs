@@ -4,7 +4,7 @@ A material model is run in one of two ways, and both call the same driver (`mode
 
 | Way | Use it for | Writes to |
 |---|---|---|
-| a **model document** (`.aimms`), run with `aimms run` or through `aimms.Model` | studies, sweeps, ensembles, coupled models, results and exports; a record of every edit | `<projects>/<project>/runs/` |
+| a **model document** (`.aimms`), run with `aimms run` or through `aimms.builder.Model` | studies, sweeps, ensembles, coupled models, results and exports; a record of every edit | `<projects>/<project>/runs/` |
 | the **driver from Python** or the model's notebook `simulations/run_simulation.ipynb` | one run of one model, scripting, development | `<projects>/scratch/<model>/runs/` |
 
 `<projects>` is the user's projects folder, outside the repository: `AIMMS_PROJECTS`, or `~/AIMMS_projects` by default (`backend/user_projects.py`). Nothing a run writes goes into the repository; `simulations/output/` is retired since 0.3.1.
@@ -152,7 +152,7 @@ To find runs:
 
 ```python
 from aimms.engine.observation import find_runs, latest_run
-from backend.user_projects import scratch_folder
+from aimms.platform.user_projects import scratch_folder
 
 latest_run(scratch_folder("polycrystal_plasticity"))
 ```

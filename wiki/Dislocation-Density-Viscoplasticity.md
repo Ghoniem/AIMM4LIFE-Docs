@@ -345,7 +345,7 @@ aimms new-project ddv_smoke --from microstructure/mean_field_dislocation_density
 aimms run ~/AIMMS_projects/ddv_smoke/ddv_smoke.aimms
 ```
 
-`examples/reference.aimms` is the `reference` preset. From Python the same document is `aimms.Model`; see [Model builder](Model-Builder.md).
+`examples/reference.aimms` is the `reference` preset. From Python the same document is `aimms.builder.Model`; see [Model builder](Model-Builder.md).
 
 **From the driver.**
 

@@ -1,6 +1,6 @@
 # Installation
 
-> **Since 2.0.9 (AIMMS 2, stage R8, the plan's `sec:migration-r8-built`)** the finite-element core is `aimms/methods/finite_elements/core/` (C++ on MFEM 4.8, option `AIMMS_BUILD_FINITE_ELEMENT_CORE`, module `finite_element_core_kernels`), and the eight MFEM solvers live beside it in `aimms/methods/finite_elements/`: `elasticity_and_diffusion` (the former `solvers/deterministic/pde/finite_elements`), `elastoplastic` (with `continuum_solid/`), `thermo_viscoplastic`, `heat_conduction` (with the coupled graph and the receding-surface kernel), `stokes_flow`, `dissolution_phase_field`, `layered_shell` and `allen_cahn` (the MFEM march of `phase_field`). The build bridge is `aimms/platform/compiled_solver_bridge/` (`python -m aimms.platform.compiled_solver_bridge build-library <name>`). The old `solvers.*` paths named on this page, `python -m solvers.compiled_solver_bridge ...` among them, are shims through 2.0.x (the same objects; forwarding headers at the old C++ paths); new code names the new paths. See Version 2.0.9.
+> **Since 2.0.9 (AIMMS 2, stage R8, the plan's `sec:migration-r8-built`)** the finite-element core is `aimms/methods/finite_elements/core/` (C++ on MFEM 4.8, option `AIMMS_BUILD_FINITE_ELEMENT_CORE`, module `finite_element_core_kernels`), and the eight MFEM solvers live beside it in `aimms/methods/finite_elements/`: `elasticity_and_diffusion` (the former `solvers/deterministic/pde/finite_elements`), `elastoplastic` (with `continuum_solid/`), `thermo_viscoplastic`, `heat_conduction` (with the coupled graph and the receding-surface kernel), `stokes_flow`, `dissolution_phase_field`, `layered_shell` and `allen_cahn` (the MFEM march of `phase_field`). The build bridge is `aimms/platform/compiled_solver_bridge/` (`python -m aimms.platform.compiled_solver_bridge build-library <name>`). The old `solvers.*` paths named on this page, `python -m aimms.platform.compiled_solver_bridge ...` among them, are shims through 2.0.x (the same objects; forwarding headers at the old C++ paths); new code names the new paths. See Version 2.0.9.
 
 ## Python environment
 
@@ -45,7 +45,7 @@ Runs never go into the repository. They go to the user's projects folder, `AIMMS
 
 - macOS: add `export AIMMS_PROJECTS="/path/to/AIMMS_projects"` to `~/.zshenv` (terminals, scripts, editors' terminals), and run `launchctl setenv AIMMS_PROJECTS "/path/to/AIMMS_projects"` for apps started from the Dock or Finder (the desktop app, VS Code, Jupyter); `launchctl setenv` lasts until logout, so put it in a login item or rerun it after a restart. Restart the apps afterwards.
 - Windows: `setx AIMMS_PROJECTS "D:\path\to\AIMMS_projects"` (a user variable), then open new terminals and restart the apps.
-- Check: `python -c "from backend.user_projects import projects_root; print(projects_root())"`.
+- Check: `python -c "from aimms.platform.user_projects import projects_root; print(projects_root())"`.
 
 To move an existing folder, copy its contents into the new one (projects and `scratch/` merge by name; nothing in two places has the same run directory), check the copy, then delete the old folder. Run and result records keep the paths they were written with (`provenance.json`, logs): records are never rewritten. Model documents name their inputs relative to their project, so projects open from the new place.
 
@@ -105,8 +105,8 @@ Tests that need a kernel skip when it is not built. See [Compiled kernels](Compi
 A missing header-only library (Eigen 3.4.0, pybind11 3.0.1, Boost 1.85.0) is downloaded with its SHA-256 checked; a missing compiled one (SUNDIALS 7.1.1, MFEM 4.8, Kokkos 4.7.01) is built once into the cache:
 
 ```bash
-.venv/Scripts/python -m solvers.compiled_solver_bridge status                    # what is found, and where a build would go
-.venv/Scripts/python -m solvers.compiled_solver_bridge build-library sundials
+.venv/Scripts/python -m aimms.platform.compiled_solver_bridge status                    # what is found, and where a build would go
+.venv/Scripts/python -m aimms.platform.compiled_solver_bridge build-library sundials
 ```
 
 Every `CMakeLists.txt` uses `aimms_find_or_fetch(<name>)` from `backend/libraries/FindOrFetch.cmake`. No GPL or LGPL library is linked into an AIMMS binary: Gmsh is used from Python only. See [Third-party libraries](Third-Party-Libraries.md) and backend/libraries/README.md.

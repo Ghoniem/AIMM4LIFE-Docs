@@ -38,7 +38,7 @@ An entity is a `(dim, tag)` pair or a list of pairs. A bare integer is taken as 
 `mesh` works this way: when the model has physical groups, Gmsh keeps only the elements of those groups, and their tags and names become the mesh's `regions` and `physical_names`. When it has none, every element is kept with region 0.
 
 ```python
-from geometry.solid_modeling import GmshSolidModel
+from aimms.discretization.solid_meshing import GmshSolidModel
 
 with GmshSolidModel("bracket") as cad:
     block = cad.box((0, 0, 0), (2, 1, 1))
@@ -177,7 +177,7 @@ features are records in NumPy, with no kernel; the kernel loads at `build`.
 a tuple of those.
 
 ```python
-from geometry.solid_modeling import Cut, Extrude, FeatureSequence, Fillet, Sketch
+from aimms.geometry.solid_modeling import Cut, Extrude, FeatureSequence, Fillet, Sketch
 
 sequence = FeatureSequence("bracket", [
     Sketch.rectangle("outline", 2.0, 1.0), Extrude("block", profile="outline", distance=1.0),
@@ -219,7 +219,7 @@ definition per feature type), which this package reads by its path; it imports n
 reading, checking and hashing a document loads no kernel.
 
 ```python
-from geometry.solid_modeling import Cut, Extrude, FeatureSequence, Sketch, read_sequence
+from aimms.geometry.solid_modeling import Cut, Extrude, FeatureSequence, Sketch, read_sequence
 
 sequence = FeatureSequence("bracket", [
     Sketch.rectangle("outline", 2.0, 1.0), Extrude("block", "outline", 1.0),
@@ -264,10 +264,11 @@ conversions live here), importing the module loads no kernel, and lengths are th
 
 ```python
 import numpy as np
-from geometry.solid_modeling import Cut, Extrude, FeatureSequence, Fillet, Sketch
-from geometry.solid_modeling.conversions import (to_embedded_network, to_level_set, to_mesh, to_polygon_data,
-                                                 to_step, to_stl, to_voxel_grid)
-from geometry.solid_modeling.curves import Helix
+from aimms.geometry.solid_modeling import Cut, Extrude, FeatureSequence, Fillet, Sketch
+from aimms.geometry.solid_modeling.conversions import (to_embedded_network, to_level_set, to_polygon_data, to_step,
+                                                       to_stl, to_voxel_grid)
+from aimms.discretization.solid_meshing import to_mesh
+from aimms.geometry.solid_modeling.curves import Helix
 
 part = FeatureSequence("bracket", [
     Sketch.rectangle("outline", 2.0, 1.0), Extrude("block", profile="outline", distance=1.0),
@@ -380,7 +381,7 @@ reads every dimension from it; a derived dimension is computed and has no row; e
 its record and hashes it.
 
 ```python
-from geometry.solid_modeling import read_parametric_design_table
+from aimms.geometry.solid_modeling import read_parametric_design_table
 
 table = read_parametric_design_table("parametric_design_tables/gallery/plain_coil.csv")
 table.length("wire_diameter")            # 0.15 (mm; a row in um or m is converted)

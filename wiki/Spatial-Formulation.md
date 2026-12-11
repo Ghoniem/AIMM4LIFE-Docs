@@ -40,11 +40,11 @@ Any other name raises `ValueError`.
 
 ```python
 import numpy as np
-from geometry.mesh import box_mesh
+from aimms.discretization.mesh import box_mesh
 from aimms.engine import (GraphStateNetwork, Parameter, ParameterTable, RateKernel,
                                   ReactionDiffusionEquations, StateFamily, Transition)
-from solvers.deterministic.nonlinear.quasi_steady import QuasiSteadyField
-from solvers.deterministic.operator_split import OperatorSplitMarch
+from aimms.methods.nonlinear.quasi_steady import QuasiSteadyField
+from aimms.methods.time_integration.operator_split import OperatorSplitMarch
 from solvers.deterministic.pde.quadratic_tetrahedra import QuadraticTetrahedralSpace
 
 mesh = box_mesh(lengths=(1.0, 0.25, 0.25), divisions=(16, 1, 1))

@@ -176,7 +176,7 @@ equation) and a basis (measured, reviewed, calibrated, computed, tabulated, deri
 of the materials (55 values, 33 gaps) and 54 law parameters (38 values, 16 gaps). The gaps (flow curves at several
 rates, creep rates, the alloys' elastic constants, aging, zinc's `c_sat`, the film parameters, the corrosion rate per
 environment) are entered as gaps and listed by the tool `list_gaps`; nothing is invented. Five tools and an MCP server
-(`python -m material_models.database.biodegradable_metals.mcp_server`) serve it.
+(`python -m aimms.materials.data.biodegradable_metals.mcp_server`) serve it.
 
 ## The stent geometry generator (step 1)
 
@@ -184,7 +184,7 @@ environment) are entered as gaps and listed by the tool `list_gaps`; nothing is 
 Overleaf commit, with what the plan adds:
 
 ```python
-from geometry.generators import stent as st
+from aimms.geometry.generators import stent as st
 s = st.ring_and_link(radius=1.5, n_rings=8, n_crowns=9, waveform="u_bend", connection="peak_to_valley", link_every=3)
 print(st.classify(s)["design_map_path"])          # sequential rings / open cell / periodic peak-to-valley
 segmented = st.segment_stent(s, section="rectangle")

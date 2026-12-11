@@ -1,6 +1,6 @@
 # Solvers
 
-> **Since 2.0.9 (AIMMS 2, stage R8, the plan's `sec:migration-r8-built`)** the finite-element core is `aimms/methods/finite_elements/core/` (C++ on MFEM 4.8, option `AIMMS_BUILD_FINITE_ELEMENT_CORE`, module `finite_element_core_kernels`), and the eight MFEM solvers live beside it in `aimms/methods/finite_elements/`: `elasticity_and_diffusion` (the former `solvers/deterministic/pde/finite_elements`), `elastoplastic` (with `continuum_solid/`), `thermo_viscoplastic`, `heat_conduction` (with the coupled graph and the receding-surface kernel), `stokes_flow`, `dissolution_phase_field`, `layered_shell` and `allen_cahn` (the MFEM march of `phase_field`). The build bridge is `aimms/platform/compiled_solver_bridge/` (`python -m aimms.platform.compiled_solver_bridge build-library <name>`). The old `solvers.*` paths named on this page, `python -m solvers.compiled_solver_bridge ...` among them, are shims through 2.0.x (the same objects; forwarding headers at the old C++ paths); new code names the new paths. See Version 2.0.9.
+> **Since 2.0.9 (AIMMS 2, stage R8, the plan's `sec:migration-r8-built`)** the finite-element core is `aimms/methods/finite_elements/core/` (C++ on MFEM 4.8, option `AIMMS_BUILD_FINITE_ELEMENT_CORE`, module `finite_element_core_kernels`), and the eight MFEM solvers live beside it in `aimms/methods/finite_elements/`: `elasticity_and_diffusion` (the former `solvers/deterministic/pde/finite_elements`), `elastoplastic` (with `continuum_solid/`), `thermo_viscoplastic`, `heat_conduction` (with the coupled graph and the receding-surface kernel), `stokes_flow`, `dissolution_phase_field`, `layered_shell` and `allen_cahn` (the MFEM march of `phase_field`). The build bridge is `aimms/platform/compiled_solver_bridge/` (`python -m aimms.platform.compiled_solver_bridge build-library <name>`). The old `solvers.*` paths named on this page, `python -m aimms.platform.compiled_solver_bridge ...` among them, are shims through 2.0.x (the same objects; forwarding headers at the old C++ paths); new code names the new paths. See Version 2.0.9.
 
 > **Since 2.0.8 (AIMMS 2, stage R7, the plan's `sec:migration-r7-built`)** the methods that name no physics live in `aimms/methods/`: the graph operators (`solvers/linear_algebra/graph_*`, `thermal_network`) in `aimms/methods/graph_operators/`, `sparse_assembly`, `null_space` and `constrained_linear_system` in `aimms/methods/sparse_linear_algebra/`, `network_equilibrium` and `quasi_steady` in `aimms/methods/nonlinear/`, the dual numbers and `jacobians` in `aimms/methods/automatic_differentiation/`, the shared C++ headers in `aimms/methods/include/aimms/`, and `bdf`, `batched_bdf`, `cvode`, `ida`, `rosenbrock`, `contact_march`, `map_iteration`, `operator_split` and `event_driven` in `aimms/methods/time_integration/` (with the time-integration interface, `interface.py`). The old `solvers.*` paths named on this page are shims through 2.0.x (the same objects); new code imports `aimms.methods`. See Version 2.0.8.
 
@@ -191,7 +191,7 @@ trajectory = stochastic.run(end_time=4.0, initial={"A": 1.0}, n_points=5)
 trajectory.manifest["solver"]                           # {'class': 'GillespieDirect', 'method': 'Gillespie direct', 'seed': 1}
 ```
 
-The same classes are importable from their AIMMS homes (`from solvers.deterministic.ode.bdf import StiffOdeIntegration`), which is how a material model imports them.
+The same classes are importable from their AIMMS homes (`from aimms.methods.time_integration.bdf import StiffOdeIntegration`), which is how a material model imports them.
 
 ## Notes on each solver
 
@@ -215,7 +215,7 @@ The same classes are importable from their AIMMS homes (`from solvers.determinis
 
 ## Building the C++ solvers
 
-- `python -m solvers.compiled_solver_bridge status` shows where SUNDIALS, MFEM and Kokkos are found; `build-library <name>` builds one into the per-user cache; `build <module:attribute>` builds a `CompiledProgram`. Library versions, URLs and SHA-256 come only from `backend/libraries/manifest.yaml` ([Third-party libraries](Third-Party-Libraries.md)).
+- `python -m aimms.platform.compiled_solver_bridge status` shows where SUNDIALS, MFEM and Kokkos are found; `build-library <name>` builds one into the per-user cache; `build <module:attribute>` builds a `CompiledProgram`. Library versions, URLs and SHA-256 come only from `backend/libraries/manifest.yaml` ([Third-party libraries](Third-Party-Libraries.md)).
 - `solvers/CMakeLists.txt` (added by the root `CMakeLists.txt`) defines `aimms::solver_contract` and adds `deterministic/ode/cvode` (`AIMMS_BUILD_CVODE`), `deterministic/pde/finite_elements` (`AIMMS_BUILD_MFEM`), `deterministic/pde/boundary_elements` (`AIMMS_BUILD_BEM`), and `stochastic/gillespie` and `stochastic/tau_leaping` (`AIMMS_BUILD_STOCHASTIC`). It configures with every option OFF, as CI does.
 - Each Python package that wraps C++ builds its own module on first use (`build()` in `pde/finite_elements` and `pde/boundary_elements`, `CompiledGillespieSolver.module()`, `build_runner()`), through the bridge into the per-user cache or a `build/` folder beside the package.
 

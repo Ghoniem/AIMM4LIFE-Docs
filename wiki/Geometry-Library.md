@@ -29,7 +29,7 @@ it: a feature dimension, or a fit to the display tessellation.
 ## Building and editing
 
 ```
-PYTHONPATH=. python -m geometry.library.solids.write_solid <name> [--table PATH] [--set ROW=VALUE ...] [--mesh]
+PYTHONPATH=. python -m aimms.discretization.library.write_solid <name> [--table PATH] [--set ROW=VALUE ...] [--mesh]
 ```
 
 builds the solid from its table and writes STEP files, a drawing, the table used with its hash, the volume record
@@ -37,7 +37,7 @@ and the provenance into `<projects>/geometry_library/<name>/results/<UTC time>_<
 generated is written into the repository. From Python:
 
 ```python
-from geometry.library.solids import solid_module
+from aimms.geometry.library.solids import solid_module
 nozzle = solid_module("converging_diverging_nozzle")
 table = nozzle.load_table().with_entries({"wall_thickness": 5.0})
 parts = nozzle.build(table)                    # {"fluid": Part, "wall": Part}

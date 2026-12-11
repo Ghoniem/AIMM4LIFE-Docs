@@ -1,6 +1,6 @@
 # Finite elements
 
-> **Since 2.0.9 (AIMMS 2, stage R8, the plan's `sec:migration-r8-built`)** the finite-element core is `aimms/methods/finite_elements/core/` (C++ on MFEM 4.8, option `AIMMS_BUILD_FINITE_ELEMENT_CORE`, module `finite_element_core_kernels`), and the eight MFEM solvers live beside it in `aimms/methods/finite_elements/`: `elasticity_and_diffusion` (the former `solvers/deterministic/pde/finite_elements`), `elastoplastic` (with `continuum_solid/`), `thermo_viscoplastic`, `heat_conduction` (with the coupled graph and the receding-surface kernel), `stokes_flow`, `dissolution_phase_field`, `layered_shell` and `allen_cahn` (the MFEM march of `phase_field`). The build bridge is `aimms/platform/compiled_solver_bridge/` (`python -m aimms.platform.compiled_solver_bridge build-library <name>`). The old `solvers.*` paths named on this page, `python -m solvers.compiled_solver_bridge ...` among them, are shims through 2.0.x (the same objects; forwarding headers at the old C++ paths); new code names the new paths. See Version 2.0.9.
+> **Since 2.0.9 (AIMMS 2, stage R8, the plan's `sec:migration-r8-built`)** the finite-element core is `aimms/methods/finite_elements/core/` (C++ on MFEM 4.8, option `AIMMS_BUILD_FINITE_ELEMENT_CORE`, module `finite_element_core_kernels`), and the eight MFEM solvers live beside it in `aimms/methods/finite_elements/`: `elasticity_and_diffusion` (the former `solvers/deterministic/pde/finite_elements`), `elastoplastic` (with `continuum_solid/`), `thermo_viscoplastic`, `heat_conduction` (with the coupled graph and the receding-surface kernel), `stokes_flow`, `dissolution_phase_field`, `layered_shell` and `allen_cahn` (the MFEM march of `phase_field`). The build bridge is `aimms/platform/compiled_solver_bridge/` (`python -m aimms.platform.compiled_solver_bridge build-library <name>`). The old `solvers.*` paths named on this page, `python -m aimms.platform.compiled_solver_bridge ...` among them, are shims through 2.0.x (the same objects; forwarding headers at the old C++ paths); new code names the new paths. See Version 2.0.9.
 
 AIMMS has two finite-element paths, kept side by side since 0.3.0 and placed behind one mesh object ([Geometry](Geometry.md)):
 
@@ -135,8 +135,8 @@ The formulation refuses networks with auxiliary variables.
 | Build | `CMakeLists.txt`, `compiled_kernels.py`, `finite_element_bindings.cpp` | the pybind11 module `finite_element_kernels`, built by `build()` through the compiled-solver bridge; MFEM 4.8 (pinned in `backend/libraries/manifest.yaml`) is found or built static into `~/.aimms/libraries/mfem-4.8/` once per machine |
 
 ```python
-from geometry.mesh import box_mesh
-from solvers.deterministic.pde.finite_elements import FiniteElementMesh, LinearElasticity, ScalarDiffusion, build
+from aimms.discretization.mesh import box_mesh
+from aimms.methods.finite_elements.elasticity_and_diffusion import FiniteElementMesh, LinearElasticity, ScalarDiffusion, build
 
 build()                                     # MFEM and the module, once per machine and interpreter
 mesh = FiniteElementMesh(box_mesh((1.0, 1.0, 1.0), (8, 8, 8)))

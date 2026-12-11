@@ -121,7 +121,7 @@ Measured on the disk growth (27 steps): before the work, 40 % of the time went t
 A march run with `OUTPUT.animation_states` can be exported as a scene stage for the rendered animations (visualization plan, stage V1; Version 1.7.1): the model's scene adapter is `postprocessing/scene_export.py`, declared in `physics.yaml` as the scene export `crack_network`.
 
 ```python
-from model_builder.results.scene_exports import make_scene_export
+from aimms.results.scene_exports import make_scene_export
 made = make_scene_export(run_directory, project_directory, "networks/brittle_fracture")
 print(made["stage"])          # <project>/results/<UTC>_<commit>_<name>_scene/scene/scene.usda
 ```

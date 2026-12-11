@@ -1,6 +1,6 @@
 # Compiled kernels
 
-> **Since 2.0.9 (AIMMS 2, stage R8, the plan's `sec:migration-r8-built`)** the finite-element core is `aimms/methods/finite_elements/core/` (C++ on MFEM 4.8, option `AIMMS_BUILD_FINITE_ELEMENT_CORE`, module `finite_element_core_kernels`), and the eight MFEM solvers live beside it in `aimms/methods/finite_elements/`: `elasticity_and_diffusion` (the former `solvers/deterministic/pde/finite_elements`), `elastoplastic` (with `continuum_solid/`), `thermo_viscoplastic`, `heat_conduction` (with the coupled graph and the receding-surface kernel), `stokes_flow`, `dissolution_phase_field`, `layered_shell` and `allen_cahn` (the MFEM march of `phase_field`). The build bridge is `aimms/platform/compiled_solver_bridge/` (`python -m aimms.platform.compiled_solver_bridge build-library <name>`). The old `solvers.*` paths named on this page, `python -m solvers.compiled_solver_bridge ...` among them, are shims through 2.0.x (the same objects; forwarding headers at the old C++ paths); new code names the new paths. See Version 2.0.9.
+> **Since 2.0.9 (AIMMS 2, stage R8, the plan's `sec:migration-r8-built`)** the finite-element core is `aimms/methods/finite_elements/core/` (C++ on MFEM 4.8, option `AIMMS_BUILD_FINITE_ELEMENT_CORE`, module `finite_element_core_kernels`), and the eight MFEM solvers live beside it in `aimms/methods/finite_elements/`: `elasticity_and_diffusion` (the former `solvers/deterministic/pde/finite_elements`), `elastoplastic` (with `continuum_solid/`), `thermo_viscoplastic`, `heat_conduction` (with the coupled graph and the receding-surface kernel), `stokes_flow`, `dissolution_phase_field`, `layered_shell` and `allen_cahn` (the MFEM march of `phase_field`). The build bridge is `aimms/platform/compiled_solver_bridge/` (`python -m aimms.platform.compiled_solver_bridge build-library <name>`). The old `solvers.*` paths named on this page, `python -m aimms.platform.compiled_solver_bridge ...` among them, are shims through 2.0.x (the same objects; forwarding headers at the old C++ paths); new code names the new paths. See Version 2.0.9.
 
 > **Since 2.0.8 (AIMMS 2, stage R7, the plan's `sec:migration-r7-built`)** the methods that name no physics live in `aimms/methods/`: the graph operators (`solvers/linear_algebra/graph_*`, `thermal_network`) in `aimms/methods/graph_operators/`, `sparse_assembly`, `null_space` and `constrained_linear_system` in `aimms/methods/sparse_linear_algebra/`, `network_equilibrium` and `quasi_steady` in `aimms/methods/nonlinear/`, the dual numbers and `jacobians` in `aimms/methods/automatic_differentiation/`, the shared C++ headers in `aimms/methods/include/aimms/`, and `bdf`, `batched_bdf`, `cvode`, `ida`, `rosenbrock`, `contact_march`, `map_iteration`, `operator_split` and `event_driven` in `aimms/methods/time_integration/` (with the time-integration interface, `interface.py`). The old `solvers.*` paths named on this page are shims through 2.0.x (the same objects); new code imports `aimms.methods`. See Version 2.0.8.
 
@@ -45,9 +45,9 @@ Each `CMakeLists.txt` finds the repository root by walking up to `backend/librar
 ## The command line
 
 ```text
-python -m solvers.compiled_solver_bridge status                          # where SUNDIALS, MFEM and Kokkos are found
-python -m solvers.compiled_solver_bridge build-library sundials|mfem|kokkos [--backends serial,threads] [--cuda] [--toolchain clang-cl]
-python -m solvers.compiled_solver_bridge build <module:attribute>       # an attribute that is a CompiledProgram
+python -m aimms.platform.compiled_solver_bridge status                          # where SUNDIALS, MFEM and Kokkos are found
+python -m aimms.platform.compiled_solver_bridge build-library sundials|mfem|kokkos [--backends serial,threads] [--cuda] [--toolchain clang-cl]
+python -m aimms.platform.compiled_solver_bridge build <module:attribute>       # an attribute that is a CompiledProgram
 ```
 
 ## CompiledProgram
@@ -74,7 +74,7 @@ CompiledProgram(name, source_dir, build_dir, executables, probe={}, cmake_option
 ```python
 import tempfile
 from pathlib import Path
-from solvers.compiled_solver_bridge import CompiledProgram, executable_path, stale_cache, user_cache
+from aimms.platform.compiled_solver_bridge import CompiledProgram, executable_path, stale_cache, user_cache
 
 scratch = Path(tempfile.mkdtemp())
 source, build = scratch / "model", scratch / "build"

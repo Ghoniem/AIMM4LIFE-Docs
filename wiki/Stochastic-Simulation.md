@@ -142,7 +142,7 @@ The ENNDS paths (`graph_state_dynamics/solver/stochastic_simulation/...`) are al
 **What the C++ solvers cover.** Mass-action channels with kernels constant in time, and for tau-leaping a numeric `tau` or the bound. A system they cannot compile is refused at `bind` (`AdmissibilityError`); the Python specification solves it, including `time_dependence="integrated"`, a callable `tau(t)` and `expected_path`.
 
 ```python
-from solvers.stochastic.gillespie import CompiledGillespieSolver
+from aimms.methods.stochastic.gillespie import CompiledGillespieSolver
 
 solver = CompiledGillespieSolver().configure({"seed": 7, "trajectories": 1000, "output_times": times})
 solver.bind(system, initial_densities, times[0]).advance(times[-1])

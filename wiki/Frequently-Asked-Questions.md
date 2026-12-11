@@ -8,7 +8,7 @@ Into your projects folder, outside the repository. `<projects>` is `AIMMS_PROJEC
 
 | Run | Directory |
 |---|---|
-| from a model document (`aimms run`, `aimms.Model`) | `<projects>/<project>/runs/<UTC time>_<commit>[-dirty]_<study>/` |
+| from a model document (`aimms run`, `aimms.builder.Model`) | `<projects>/<project>/runs/<UTC time>_<commit>[-dirty]_<study>/` |
 | from a driver or a notebook, outside a project | `<projects>/scratch/<model>/runs/<UTC time>_<commit>[-dirty]_<tag>/` |
 | a study script of a model, outside a project | `<projects>/scratch/<model>/studies/` |
 | `RunRecord.save()` with no argument | `runs/<UTC time>_<network>/` under the current directory |
@@ -74,7 +74,7 @@ Run the model's `simulation_driver.build()`. It discards a CMake cache that was 
 
 ### Where does SUNDIALS (or MFEM, Kokkos, Eigen) come from?
 
-From the lookup of `backend/libraries/`: an explicit hint (`SUNDIALS_DIR`, `SUNDIALS_ROOT`, `MFEM_DIR`, `Kokkos_DIR`, ...; for SUNDIALS also `CMAKE_PREFIX_PATH`, a conda environment and `VCPKG_ROOT`), `AIMMS_LIBRARIES_DIR`, the per-user cache `~/.aimms/libraries` (`AIMMS_CACHE` moves it), the earlier ENNDS cache `~/.gsd/libraries` (`GSD_CACHE`), a `Libraries/` folder above the repository, and the system. If none has it, the bridge downloads the pinned release, checks its SHA-256 against `backend/libraries/manifest.yaml`, and builds it once. `python -m solvers.compiled_solver_bridge status` prints what is found. See [Third-party libraries](Third-Party-Libraries.md).
+From the lookup of `backend/libraries/`: an explicit hint (`SUNDIALS_DIR`, `SUNDIALS_ROOT`, `MFEM_DIR`, `Kokkos_DIR`, ...; for SUNDIALS also `CMAKE_PREFIX_PATH`, a conda environment and `VCPKG_ROOT`), `AIMMS_LIBRARIES_DIR`, the per-user cache `~/.aimms/libraries` (`AIMMS_CACHE` moves it), the earlier ENNDS cache `~/.gsd/libraries` (`GSD_CACHE`), a `Libraries/` folder above the repository, and the system. If none has it, the bridge downloads the pinned release, checks its SHA-256 against `backend/libraries/manifest.yaml`, and builds it once. `python -m aimms.platform.compiled_solver_bridge status` prints what is found. See [Third-party libraries](Third-Party-Libraries.md).
 
 ## Tests
 

@@ -122,7 +122,7 @@ The woven-composite model keeps its own coupon `embedded_network.py` (promotion 
 **Solid modeling.** `geometry.solid_modeling.GmshSolidModel` (`geometry.cad.CadModel` until 1.4.0) is a context manager over one Gmsh model with the Open CASCADE kernel: `box`, `cylinder`, `sphere`; `fuse`, `cut`, `intersect`; `measure`, `bounding_box`, `boundary`, `faces_in_box`; `physical_group(dim, entities, name)`; `import_shapes` (STEP, IGES) and `export` (STEP, IGES, BREP); `mesh(element_size, order)` returns a `geometry.mesh.Mesh` whose regions and `physical_names` are the physical groups. `gmsh_has_open_cascade()` says whether the installed Gmsh has Open CASCADE.
 
 ```python
-from geometry.solid_modeling import GmshSolidModel
+from aimms.discretization.solid_meshing import GmshSolidModel
 
 with GmshSolidModel() as cad:
     body = cad.cut(cad.box((0, 0, 0), (1, 1, 1)), cad.sphere((0.5, 0.5, 0.5), 0.25))

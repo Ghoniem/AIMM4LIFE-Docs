@@ -73,7 +73,8 @@ they are built (R17h, built before R17g, took 2.0.37). The final release, which 
 | R24b: bundled packages (second part, the packages and the jobs) | 2.0.75 | | one wheel a distribution, each bundle's folder, its completed form installed in a clean environment with its Studies held to their locks, one CI job a bundle; see Version 2.0.75 |
 | R24c: the data packs and the license | next free 2.0.k | | not built (waits for the author and counsel) |
 | R25a: the old names' importers rewritten | 2.0.77 | | every import of an old module name rewritten to the module it is (158 in 99 files); see Version 2.0.77 |
-| R25b to R25e: the Python shims, the C++ forwarders, the allowance lists, release 2.1.0 | next free 2.0.k; 2.1.0 the last | | not built |
+| R25b: the Python shims removed | 2.0.78 | | the old module names frozen with the module each is, rewritten in every live file and their shims removed; see Version 2.0.78 |
+| R25c to R25e: the C++ forwarders, the allowance lists, release 2.1.0 | next free 2.0.k; 2.1.0 the last | | not built (2.1.0 may be released before R24c, by the author's decision of 2026-12-10) |
 
 **The author's decisions of 2026-12-06** (the plan's `sec:decisions`):
 
@@ -133,12 +134,12 @@ import between two models or between two physics modules, or a production import
 
 ## For your scripts since 2.0.2
 
-- `from aimms.builder import Model` (and `load`, `load_document`); `aimms.Model` still works with a deprecation warning
+- `from aimms.builder import Model` (and `load`, `load_document`); `aimms.Model` was a deprecated alias until 2.0.78, which removed it
   until 2.1.0.
 - Since 2.0.3: `from aimms.platform import user_projects, graceful_stop, checkpoint_files` (the `backend.` paths work
   through 2.0.x); a new model reads its parameter rows with `aimms.definitions.parameter_rows` and writes its run
   records with `aimms.platform.provenance`.
-- The engine no longer re-exports the solvers: `from solvers.deterministic.ode.bdf import StiffOdeIntegration`,
-  `from solvers.stochastic.gillespie import GillespieDirect`, `from solvers.deterministic.pde.quadratic_tetrahedra
-  import QuadraticTetrahedralSpace`, `from geometry.mesh import TetrahedralMesh, box_mesh`, `from geometry.io import
+- The engine no longer re-exports the solvers: `from aimms.methods.time_integration.bdf import StiffOdeIntegration`,
+  `from aimms.methods.stochastic.gillespie import GillespieDirect`, `from solvers.deterministic.pde.quadratic_tetrahedra
+  import QuadraticTetrahedralSpace`, `from aimms.discretization.mesh import TetrahedralMesh, box_mesh`, `from aimms.discretization.mesh_files import
   read_gmsh`. A `Simulation` given no solver needs the BDF imported first (or pass `solver=`).
