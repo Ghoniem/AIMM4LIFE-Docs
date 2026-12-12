@@ -130,9 +130,9 @@ data tier.
 
 `aimms/platform/architecture.py` gives every tracked path its layer of AIMMS 2 and reads every Python file's imports.
 `python backend/tools/architecture_inventory.py report` prints files and lines per layer and the findings by rule;
-`check` compares them with `tests/architecture/layer_allowance.json`, which may only shrink. A new upward import, an
+`check` compares them with `validation/tests/architecture/layer_allowance.json`, which may only shrink. A new upward import, an
 import between two models or between two physics modules, or a production import of a test fails
-`tests/architecture/test_layer_rules.py`.
+`validation/tests/architecture/test_layer_rules.py`.
 
 ## For your scripts since 2.0.2
 
