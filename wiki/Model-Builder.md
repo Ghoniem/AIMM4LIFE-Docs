@@ -341,7 +341,7 @@ and tabs are data of the model server (`describe_gui_shell`).
 
 Since Version 2.0.88 (stages G3, G4's first part and G4b): **Material Models** opens a browser in the
 Settings box (Browse by class, category and model; My Studies; Propose a New Model by emulating one). The **Graphics
-window** is docked, floating or full screen (`F11`), or in a window of its own for a second monitor (since 2.0.90: the same canvas moves there and back, with its camera and selection). The **Geometry menu** holds every feature of the geometry module:
+window** is docked, floating or full screen (`F11`), or in a window of its own for a second monitor (since 2.0.90: the same canvas moves there and back, with its camera and selection). Since 2.0.95 the Geometry menu has **Work Plane…** (a sketch on a coordinate plane offset by a design-table row, a named planar face or three picked vertices), the **Measure** sub-menu (Measure `M`, Distance, Angle, Mass… on the picked entities) and **Build Selected** (`F7`, up to the feature selected in the geometry panel's list); a hole's positions are chosen point by point from the rows. The **Geometry menu** holds every feature of the geometry module:
 each opens its dialog, every dimension chosen from the parametric design table's rows, with *Preview* and *Build All*
 (`F8`); the design table opens as a sheet; COMSOL's mouse map is the default. **From a Hand Sketch** reads a picture (a
 file, the clipboard, the camera or the dialog's drawing pad) through the AI interface into a proposed part: a
