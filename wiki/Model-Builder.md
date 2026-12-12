@@ -339,6 +339,15 @@ and tabs are data of the model server (`describe_gui_shell`).
 
 ![The AIMM4LIFE window at 1280 by 800](../media/docs/wiki/images/gui_window_aimm4life.png)
 
+Since Version 2.0.88 (stages G3, G4's first part and G4b): **Material Models** opens a browser in the
+Settings box (Browse by class, category and model; My Studies; Propose a New Model by emulating one). The **Graphics
+window** is docked, floating or full screen (`F11`). The **Geometry menu** holds every feature of the geometry module:
+each opens its dialog, every dimension chosen from the parametric design table's rows, with *Preview* and *Build All*
+(`F8`); the design table opens as a sheet; COMSOL's mouse map is the default. **From a Hand Sketch** reads a picture (a
+file, the clipboard, the camera or the dialog's drawing pad) through the AI interface into a proposed part: a
+parametric design table with a symbol and a default value in every row, and its features. You correct the rows, see
+the part, and accept it as the component's geometry node; a value the sketch does not show is asked, never guessed.
+
 Since version 1.0.40 the window takes **voice commands**: *🎤 Command* in the ribbon's AI group, or Ctrl+Shift+Space
 (⌘+Shift+Space on macOS), listens; the words are transcribed on this machine (as *Speak*'s) and done: "check", "run",
 "cancel", "resume", "undo", "redo", "make results", "animate", "export as Python", "open the app", "open document
