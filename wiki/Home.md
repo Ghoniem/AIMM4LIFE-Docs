@@ -2,7 +2,33 @@
 
 # AIMM4LIFE: AI-assisted Material Models for product LIFE prediction
 
-AIMM4LIFE (the trademark of Digital Materials Solutions, Inc.; AIMMS inside the code) gives a user a multi-physics-based material model (e.g. a stress–strain relationship, a damage law, a swelling or creep law, a microstructure state, an erosion rate, a constitutive model for coupled mechanical-thermal fields as a function of the damage state, a fatigue life, a description of fatigue-creep damage at high temperatures, etc.). It then seamlessly hands that model to a finite-element code for the simulation of a large structure. Since release 1.0.0 a large language model assembles, runs and validates the model from a request in plain words, through the [AI interface](AI-Interface.md), and delivers it as a gated model card with its ABAQUS UMAT and COMSOL External Material. The models are also run, coupled and composed directly, through model documents, Python and a GUI.
+**AIMM4LIFE™ helps engineers predict how a material changes in service and what those changes mean for the life of a component.** Two parts made from the same alloy can have different service lives. The way each was processed, the temperatures it reached, and the loads and environments it experienced all leave a record in its microstructure. AIMM4LIFE uses that evolving internal structure to predict how the material will respond to the next load, thermal cycle, or period of exposure.
+
+Developed by Digital Materials Solutions, Inc., AIMM4LIFE (AIMMS in the code) brings together **three M’s — Microstructure, Multiphysics, and Multiscale**.
+
+- **Microstructure** gives the material a memory. Models track features such as dislocations, grain boundaries, defect clusters, voids, and cracks that govern strength, deformation, and damage.
+- **Multiphysics** connects interacting processes. In a hot component under cyclic loading, for example, temperature gradients generate thermal stresses, creep relaxes those stresses during a hold, and the resulting stress history influences fatigue damage.
+- **Multiscale** connects mechanisms to engineering predictions. In irradiated steel, nanometer-sized defect clusters impede dislocation motion. Their sizes and number densities help determine the increase in yield strength, which in turn affects where a component begins to deform plastically.
+
+## One graph framework, three ways to represent a material
+
+AIMM4LIFE uses an **abstract graph** to describe what interacts with what. The model specifies the physical laws for those interactions separately from the numerical solver. A node can represent a physical junction, a region of space, or a species or cluster size. A connection can carry force, transfer heat or mass, or describe a reaction.
+
+| Representation | What the graph describes | Examples |
+| --- | --- | --- |
+| **Physical networks** | How actual connections transmit loads and how damage redistributes them | Ligaments in a metal foam, yarns in a woven composite, contacts between particles |
+| **Continua** | How neighboring regions exchange quantities when a continuous field is discretized | Heat conduction through a wall, diffusion of atoms, deformation of a polycrystal |
+| **States and reactions** | How populations change as reactions consume some species and produce others | Chemical reaction networks, vacancy–interstitial recombination, growth and dissolution of defect clusters |
+
+In a diffusion model, an atom moves from one location to another. In a cluster model, a cluster that captures one atom moves from size *n* to size *n* + 1 without changing location. The [same balance principles](Continuum‐Graph-Network-Duality.md) describe both changes. This lets researchers combine spatial transport and local reactions, check conservation, and choose a mean-field, stochastic, or spatially resolved treatment where the model supports it.
+
+## Where AIMM4LIFE fits in engineering design
+
+**SOLIDWORKS Simulation, Ansys Mechanical, Abaqus, and COMSOL Multiphysics** help engineers analyze how a part or system responds under specified conditions. **Ansys Granta** helps them manage materials data and compare candidates. **CALPHAD** is a computational thermodynamics methodology used to predict phase equilibria and properties from composition and temperature.
+
+**AIMM4LIFE builds the material model that connects these activities.** It predicts how the relationship between stress, strain, temperature, and damage evolves throughout service. Engineers can use the platform’s own solvers to study this evolution, trace a predicted change in performance back to a physical mechanism, or supply a supported material model to [Abaqus as a UMAT or COMSOL as an External Material](External-Interfaces.md).
+
+Users can start with a plain-language request through the [AI interface](AI-Interface.md), build a [model document](Model-Builder.md), or work directly in Python or the graphical interface. The AI helps select and run models. The physics calculations and documented materials data supply the numerical results. For supported workflows, a model card records the results, their sources, and the checks performed before delivery.
 
 **Current version:** 2.0.97
 
