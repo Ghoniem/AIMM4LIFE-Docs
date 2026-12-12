@@ -4,7 +4,7 @@
 
 AIMM4LIFE (the trademark of Digital Materials Solutions, Inc.; AIMMS inside the code) gives a user a multi-physics-based material model (e.g. a stress–strain relationship, a damage law, a swelling or creep law, a microstructure state, an erosion rate, a constitutive model for coupled mechanical-thermal fields as a function of the damage state, a fatigue life, a description of fatigue-creep damage at high temperatures, etc.). It then seamlessly hands that model to a finite-element code for the simulation of a large structure. Since release 1.0.0 a large language model assembles, runs and validates the model from a request in plain words, through the [AI interface](AI-Interface.md), and delivers it as a gated model card with its ABAQUS UMAT and COMSOL External Material. The models are also run, coupled and composed directly, through model documents, Python and a GUI.
 
-**Current version:** 2.0.91
+**Current version:** 2.0.92
 
 AIMMS was created from the materials part of ENNDS, frozen at tag `aimms-freeze` (commit `eaae7e1e`, ENNDS v9.10.0, engine 4.0.0). The non-materials fields of ENNDS (epidemiology, chemical reactions, genealogy, financial markets) stayed in ENNDS. The specification is the development plan, `docs/AIMMS_Architecture/AIMMS_Development_Plan.pdf`.
 
