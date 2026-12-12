@@ -41,7 +41,7 @@ no DOI.
 | *AIMMS Model Builder Plan* (MB-1 to MB-5) | `docs/development_plans/model_builder/AIMMS_Model_Builder_Plan.tex` and `.pdf` |
 | the grain-growth and recrystallization plan (Parts I and II) | `docs/development_plans/grain_growth_and_recrystallization/` |
 | N. M. Ghoniem, *Evolutionary Neural Network Dynamics of States (ENNDS): Strategy, Architecture, and Integration* (2026), the engine's specification, inherited from ENNDS | `docs/ENNDS_Architecture/GSD_Strategy_Architecture_and_Integration.pdf` (copied from ENNDS 10.14.4 on 2026-11-09, pull request #215) |
-| the AIMMS-DD architecture (written in ENNDS as the ENNDS-DD architecture) | `docs/development_plans/dislocation dynamics/Architecture/ENNDS_DD_Architecture.pdf` |
+| the AIMMS-DD architecture (written in ENNDS as the ENNDS-DD architecture) | `docs/development_plans/dislocation_dynamics/Architecture/ENNDS_DD_Architecture.pdf` |
 
 ## Papers and reports
 

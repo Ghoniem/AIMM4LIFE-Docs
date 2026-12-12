@@ -81,7 +81,7 @@ Consequences:
 - Elements that would fail one after another, each redistributing load to the next, are failed in rounds. The count per increment is an avalanche size at that resolution.
 - The result depends on `n_steps`.
 
-An exact critical load multiplier on linear branches, and an event record per burst (element, kind, strain, stress drop, burst size), are planned (`docs/development_plans/woven composites/WOVEN_COMPOSITE_DAMAGE_NETWORK_PLAN.md`, Sections 3 and F4).
+An exact critical load multiplier on linear branches, and an event record per burst (element, kind, strain, stress drop, burst size), are planned (`docs/development_plans/woven_composites/WOVEN_COMPOSITE_DAMAGE_NETWORK_PLAN.md`, Sections 3 and F4).
 
 ## Unconverged post-peak solves
 
@@ -146,7 +146,7 @@ In `validation/tests/networks/woven_carbon_composite_damage_network/`:
 
 ## Read more
 
-- `solvers/deterministic/event_driven/README.md` and `PLAN.md`; `APPLICATION.md` in the model folder ("Known limitations"); `docs/development_plans/woven composites/WOVEN_COMPOSITE_DAMAGE_NETWORK_PLAN.md`; the paper in `docs/Papers/woven_carbon_composite_damage_network/`.
+- `solvers/deterministic/event_driven/README.md` and `PLAN.md`; `APPLICATION.md` in the model folder ("Known limitations"); `docs/development_plans/woven_composites/WOVEN_COMPOSITE_DAMAGE_NETWORK_PLAN.md`; the paper in `docs/Papers/woven_carbon_composite_damage_network/`.
 - [Nonlinear-and-Linear-Solvers](Nonlinear-and-Linear-Solvers.md), [Validation-and-Reports](Validation-and-Reports.md).
 - J. Nocedal and S. J. Wright, *Numerical Optimization*, Springer (2006).
 - D. C. Liu and J. Nocedal, "On the limited memory BFGS method for large scale optimization," *Mathematical Programming* 45 (1989) 503–528.

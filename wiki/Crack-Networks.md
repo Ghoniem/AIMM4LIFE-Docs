@@ -205,5 +205,5 @@ recorded. Without the setting (None, the default) nothing changes. See Version 2
 ## Read more
 
 - `brittle_fracture/APPLICATION.md`, `README.md` and `PLAN.md`; `ductile_fracture/PLAN.md`; `vocabulary/README.md`
-- `docs/development_plans/crack networks/CRACK_NETWORK_PLAN.md`, the ENNDS plan of application D
+- `docs/development_plans/crack_networks/CRACK_NETWORK_PLAN.md`, the ENNDS plan of application D
 - [Event-driven march](Event-Driven-March.md); [Boundary elements](Boundary-Elements.md); [Mechanical properties](Mechanical-Properties.md) (where the other ENNDS mechanics applications went)
