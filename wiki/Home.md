@@ -30,7 +30,7 @@ In a diffusion model, an atom moves from one location to another. In a cluster m
 
 Users can start with a plain-language request through the [AI interface](AI-Interface.md), build a [model document](Model-Builder.md), or work directly in Python or the graphical interface. The AI helps select and run models. The physics calculations and documented materials data supply the numerical results. For supported workflows, a model card records the results, their sources, and the checks performed before delivery.
 
-**Current version:** 2.0.98
+**Current version:** 2.0.99
 
 AIMMS was created from the materials part of ENNDS, frozen at tag `aimms-freeze` (commit `eaae7e1e`, ENNDS v9.10.0, engine 4.0.0). The non-materials fields of ENNDS (epidemiology, chemical reactions, genealogy, financial markets) stayed in ENNDS. The specification is the development plan, `docs/AIMMS_Architecture/AIMMS_Development_Plan.pdf`.
 

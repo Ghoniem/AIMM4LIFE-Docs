@@ -64,7 +64,7 @@ prism (63,325.52 and 79,934.91 cm^3), and of the 15 pairs of parts no two have a
 assembly are written as STEP files (mm). Named faces: `plasma_facing_surface` and each first wall channel's rounds.
 
 ```python
-from material_models.continua.fusion_blanket.model import section_parameters, section_solid_model
+from material_models.classes.fusion_structures import section_parameters, section_solid_model
 
 table = section_parameters.load_design("reference_design")            # or "ground_rules_design"
 parts = section_solid_model.build_parts(table)                        # part -> geometry.solid_modeling.Part
@@ -102,7 +102,8 @@ Volumes in liters, solids in parentheses:
 | box (mm) | 2693.236 to 3500, +-676.092, +-3500 | 2546.119 to 3500, +-676.092, +-3500 |
 
 ```python
-from material_models.continua.fusion_blanket.model import inboard_segment_solid_model, section_parameters
+from material_models.continua.fusion_blanket.model import inboard_segment_solid_model
+from material_models.classes.fusion_structures import section_parameters
 
 built = inboard_segment_solid_model.build_segment(section_parameters.load_design("reference_design"))
 built.parts["steel_structure"].measure(3)          # every part is built once, in one state of the kernel
@@ -158,7 +159,8 @@ Volumes in liters, solids in parentheses:
 | breeding channels, first and second blanket (cm) | 7.7 and 30.1 | 13.7 and 24.1 |
 
 ```python
-from material_models.continua.fusion_blanket.model import outboard_segment_solid_model, section_parameters
+from material_models.continua.fusion_blanket.model import outboard_segment_solid_model
+from material_models.classes.fusion_structures import section_parameters
 
 built = outboard_segment_solid_model.build_outboard_segment(section_parameters.load_design("reference_design"))
 built.parts["first_blanket_steel_structure"].measure(3)     # every part is built once, in one state of the kernel
@@ -222,7 +224,8 @@ the inboard segment's parts carry the prefix `inboard_`).
   the side walls of both segments in by half of it, a change of the builders of stages B1 to B3).
 
 ```python
-from material_models.continua.fusion_blanket.model import section_parameters, sector_assembly_solid_model
+from material_models.classes.fusion_structures import section_parameters
+from material_models.continua.fusion_blanket.model import sector_assembly_solid_model
 built = sector_assembly_solid_model.build_sector(section_parameters.load_design("reference_design"))
 built.common_volumes()                       # 300 pairs: the boxes apart, or intersected in the build's state: all 0.0
 built.outside_volume("structural_ring")      # the part outside the sector's wedge: 0.0
@@ -257,7 +260,8 @@ within 2e-3 of its solid's, the faces two regions share exactly the interface gr
 boundary's areas within 2e-3, no inverted element. In the four meshes of run `20261116_163959_86e58e55_defeatured_meshes` (25 minutes, macOS arm64) every region's volume is its solid's within 6.8e-4 (the section's steel; the segments within 3.6e-4), the faces two regions share are exactly their interface's triangles in every mesh, the interfaces' areas agree within 2.6e-4 and the boundary's within 4.9e-4, and no element is inverted; the thermal meshes have 1.68 and 2.07 million nodes (the sections of the reference and the Ground Rules design) and 1.73 and 2.30 million (the segments).
 
 ```python
-from material_models.continua.fusion_blanket.model import defeatured_meshes, section_parameters
+from material_models.continua.fusion_blanket.model import defeatured_meshes
+from material_models.classes.fusion_structures import section_parameters
 built = defeatured_meshes.build_defeatured_solid(section_parameters.load_design("reference_design"), "section")
 thermal = defeatured_meshes.thermal_mesh(built)               # a region per part, named faces, interfaces
 structural, node_map = defeatured_meshes.structural_mesh(thermal, defeatured_meshes.STRUCTURAL_PARTS["section"])

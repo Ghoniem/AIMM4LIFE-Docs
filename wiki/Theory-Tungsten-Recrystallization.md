@@ -152,7 +152,7 @@ The observables are the fraction, `half_time_hours` and `avrami`. The Avrami exp
 
 **Closed form.** The production path is the closed form (`model/tungsten_kinetics.py`, class `TungstenAnneal`), written in Python with no compiled code. Cahn's integral is evaluated by Gauss quadrature on $`[0,R]`$ in `vocabulary/recrystallization_kinetics.py` (`cahn_extended_fraction`). $`R_{50}`$ and the pinned half times are found by Brent's method (`scipy.optimize.brentq`).
 
-**Network check.** `network_fraction` runs the stage-4 network (`recrystallization_kinetics_network/model/kjma_network.py`) in its boundary-nucleation mode, with a stored-energy history:
+**Network check.** `network_fraction` runs the stage-4 network (`material_models/classes/polycrystal_grain_dynamics/kjma_network.py`, the class's since 2.0.98) in its boundary-nucleation mode, with a stored-energy history:
 
 - the history is $`e_s(t)`$ sampled at 4000 knots spaced logarithmically in time, linear between knots;
 - the network is integrated by the engine's `StiffOdeIntegration` with rtol $10^{-10}$ and atol $10^{-14}$;

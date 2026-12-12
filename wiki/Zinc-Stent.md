@@ -52,7 +52,7 @@ Revision 2 below is built and stays the base.
 
 ZanoMed's seven requirements are gates fixed before any run (`tab:pediatric-gates`; data in
 `material_models/networks/zinc_stent_network/requirements/`, code in
-`ai_interface/validation_gates/pediatric_scaffold_requirements.py`): a gate with no record, a gap among its inputs or an
+`material_models/networks/zinc_stent_network/model/pediatric_scaffold_requirements.py`): a gate with no record, a gap among its inputs or an
 unresolved criterion is "cannot certify" (`eq:pediatric-certify-rule`), so all seven are "cannot certify" until the later
 steps run. Every requirement is traced to a step and a benchmark by a test that reads the plan's tables. The register of
 ZanoMed's inputs (P01 to P27: 7 supplied, 13 awaited, 2 held out, 5 open) names what each gate rests on; the partner's data

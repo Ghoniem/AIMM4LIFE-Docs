@@ -20,7 +20,7 @@ The moments describe Avrami's *extended* population: the nuclei counted as if no
 M_k=\sum_i R_i^{\,k},\qquad k=0,\dots,d
 ```
 
-so $`M_0`$ is the number of nuclei per unit area (2D) or volume (3D). The initial state is $`X_d=1`$, $`X_r=0`$, $`M_0=N_0`$ for site saturation and $0$ otherwise, $`M_k=0`$ for $k\ge1$, $R=0$, and $`\rho=\rho_0`$ with recovery (`initial_state` in `model/kjma_network.py`).
+so $`M_0`$ is the number of nuclei per unit area (2D) or volume (3D). The initial state is $`X_d=1`$, $`X_r=0`$, $`M_0=N_0`$ for site saturation and $0$ otherwise, $`M_k=0`$ for $k\ge1$, $R=0$, and $`\rho=\rho_0`$ with recovery (`initial_state` in `material_models/classes/polycrystal_grain_dynamics/kjma_network.py`).
 
 One conservation law is declared, `volume`, with weights $(1,1)$ on $`X_d`$ and $`X_r`$.
 
