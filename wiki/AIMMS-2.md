@@ -75,7 +75,8 @@ they are built (R17h, built before R17g, took 2.0.37). The final release, which 
 | R25a: the old names' importers rewritten | 2.0.77 | | every import of an old module name rewritten to the module it is (158 in 99 files); see Version 2.0.77 |
 | R25b: the Python shims removed | 2.0.78 | | the old module names frozen with the module each is, rewritten in every live file and their shims removed; see Version 2.0.78 |
 | The former classes' documents moved | 2.0.79 | | each former class's README and PLAN in `material_models/classes/<class>/`, so that `material_models/` holds the five groups and `classes`; see Version 2.0.79 |
-| R25c to R25e: the C++ forwarders, the allowance lists, release 2.1.0 | next free 2.0.k; 2.1.0 the last | | not built (2.1.0 may be released before R24c, by the author's decision of 2026-12-10) |
+| R25c: the C++ forwarders removed | 2.0.83 | | the 236 forwarding headers and sources and the forwarding CMake files removed, every CMake file and include naming the moved path; see Version 2.0.83 |
+| R25d and R25e: the allowance lists, release 2.1.0 | next free 2.0.k; 2.1.0 the last | | not built (2.1.0 may be released before R24c, by the author's decision of 2026-12-10) |
 
 **The author's decisions of 2026-12-06** (the plan's `sec:decisions`):
 
