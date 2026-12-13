@@ -2,7 +2,7 @@
 
 # AIMM4LIFE: AI-assisted Material Models for product LIFE prediction
 
-> **[▶ Watch AIMM4LIFE™ simulation animations](https://drive.google.com/drive/folders/1mHDQFAgjwGWFyT_T2TgZ0xOwhiPWDtEq?usp=drive_link)** · Google Drive
+> **[▶ Watch AIMM4LIFE™ simulation animations](https://drive.google.com/drive/folders/1mHDQFAgjwGWFyT_T2TgZ0xOwhiPWDtEq?usp=drive_link)** &emsp; <a href="https://drive.google.com/file/d/12RywmrYZhEqfu0iaFx_rjXsUj_9x-2yb/view?usp=drive_link" title="Manual"><img src="https://github.githubassets.com/images/icons/emoji/unicode/1f4da.png" width="48" height="48" align="middle" alt=""> <strong>Manual</strong></a>
 
 **AIMM4LIFE™ helps engineers predict how a material changes in service and what those changes mean for the life of a component.** Two parts made from the same alloy can have different service lives. The way each was processed, the temperatures it reached, and the loads and environments it experienced all leave a record in its microstructure. AIMM4LIFE uses that evolving internal structure to predict how the material will respond to the next load, thermal cycle, or period of exposure.
 
@@ -34,7 +34,7 @@ In a diffusion model, an atom moves from one location to another. In a cluster m
 
 Users can start with a plain-language request through the [AI interface](AI-Interface.md), build a [model document](Model-Builder.md), or work directly in Python or the graphical interface. The AI helps select and run models. The physics calculations and documented materials data supply the numerical results. For supported workflows, a model card records the results, their sources, and the checks performed before delivery.
 
-**Current version:** 2.1.1
+**Current version:** 2.1.2
 
 AIMMS was created from the materials part of ENNDS, frozen at tag `aimms-freeze` (commit `eaae7e1e`, ENNDS v9.10.0, engine 4.0.0). The non-materials fields of ENNDS (epidemiology, chemical reactions, genealogy, financial markets) stayed in ENNDS. The architecture specification is the AIMMS 2 plan ([AIMMS 2](AIMMS-2.md), `docs/development_plans/layered_architecture/`), whose stages R0 to R25 are built (all but R24c, the data packs and the license); the development plan of the 1.x architecture, `docs/AIMMS_Architecture/AIMMS_Development_Plan.pdf`, is kept as its record.
 
