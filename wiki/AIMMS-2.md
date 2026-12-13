@@ -143,5 +143,5 @@ import between two models or between two physics modules, or a production import
   records with `aimms.platform.provenance`.
 - The engine no longer re-exports the solvers: `from aimms.methods.time_integration.bdf import StiffOdeIntegration`,
   `from aimms.methods.stochastic.gillespie import GillespieDirect`, `from solvers.deterministic.pde.quadratic_tetrahedra
-  import QuadraticTetrahedralSpace`, `from aimms.discretization.mesh import TetrahedralMesh, box_mesh`, `from aimms.discretization.mesh_files import
+  import QuadraticTetrahedralSpace`, `from aimms.geometry.representations.tetrahedral_mesh import TetrahedralMesh, box_mesh`, `from aimms.discretization.mesh_files import
   read_gmsh`. A `Simulation` given no solver needs the BDF imported first (or pass `solver=`).

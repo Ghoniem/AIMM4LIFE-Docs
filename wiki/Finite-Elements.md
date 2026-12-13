@@ -135,7 +135,7 @@ The formulation refuses networks with auxiliary variables.
 | Build | `CMakeLists.txt`, `compiled_kernels.py`, `finite_element_bindings.cpp` | the pybind11 module `finite_element_kernels`, built by `build()` through the compiled-solver bridge; MFEM 4.8 (pinned in `backend/libraries/manifest.yaml`) is found or built static into `~/.aimms/libraries/mfem-4.8/` once per machine |
 
 ```python
-from aimms.discretization.mesh import box_mesh
+from aimms.geometry.representations.tetrahedral_mesh import box_mesh
 from aimms.methods.finite_elements.elasticity_and_diffusion import FiniteElementMesh, LinearElasticity, ScalarDiffusion, build
 
 build()                                     # MFEM and the module, once per machine and interpreter

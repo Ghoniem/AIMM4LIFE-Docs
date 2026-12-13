@@ -40,7 +40,7 @@ Any other name raises `ValueError`.
 
 ```python
 import numpy as np
-from aimms.discretization.mesh import box_mesh
+from aimms.geometry.representations.tetrahedral_mesh import box_mesh
 from aimms.engine import (GraphStateNetwork, Parameter, ParameterTable, RateKernel,
                                   ReactionDiffusionEquations, StateFamily, Transition)
 from aimms.methods.nonlinear.quasi_steady import QuasiSteadyField

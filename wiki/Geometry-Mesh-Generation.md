@@ -4,7 +4,7 @@
 
 ## Module `box_mesh_generation.py`
 
-The package `__init__` re-exports `GeneratedMesh`, `generate_box_mesh`, `gmsh_available`, `periodic_vertex_pairs` and `write_gmsh`. Gmsh is imported only when a mesh is generated.
+The package `__init__` re-exports `GeneratedMesh`, `generate_box_mesh`, `gmsh_available` and `write_gmsh`; since stage R25e of the AIMMS 2 plan `periodic_vertex_pairs` is the periodic cell's (`aimms/geometry/representations/periodic_cell.py`). Gmsh is imported only when a mesh is generated.
 
 | Name | Inputs | Output |
 |---|---|---|

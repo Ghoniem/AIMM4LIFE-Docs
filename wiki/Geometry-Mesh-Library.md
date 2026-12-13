@@ -26,7 +26,7 @@ To load the mesh into the engine's units:
 ```python
 import numpy as np
 from aimms.discretization.registry import mesh_path
-from aimms.discretization.mesh import Mesh
+from aimms.geometry.representations.mesh import Mesh
 
 mesh = Mesh.read(mesh_path("zirconium/cube_200nm"))       # unit coordinates
 burgers_units = mesh.mapped(deformation_gradient=618.62047633776683 * np.eye(3))
