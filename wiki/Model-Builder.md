@@ -16,6 +16,29 @@ packaging, a window of its own over the GUI, came in Version 1.0.6.
 The design and implementation are written up in the model builder report,
 [`docs/Papers/model_builder/model_builder_report.pdf`](../media/docs/Papers/model_builder/model_builder_report.pdf).
 
+## Solid mechanics in a document
+
+For a ramp followed by a hold, define a ramp function `pull` with argument `t` in seconds and output in Pa.
+Set the traction component on the loaded face to `pull(t)`. Choose a time-dependent study, put the end
+time in `TIME.end_time` and set `LOAD.steps` to the number of equal increments. For example, a ramp to
+10 MPa over 2 s with a 5 s end time and five increments gives 5, 10, 10, 10 and 10 MPa. This is a
+quasi-static load history. The solver omits inertia.
+
+- For orthotropy, enter the three Young moduli along axes 1, 2 and 3 and the shear moduli and Poisson
+  ratios in the order 12, 13, 23. The three rows of `ELASTICITY.axes` give the material directions.
+  Uniform heating uses three directional expansion coefficients.
+- For power-law creep, enter one exponent and one log base 10 coefficient per term in Pa and seconds.
+  The yield strength corresponds to the specified offset strain. The results separate plastic and creep strain.
+- For the dislocation-density law, give the point parameters in `DISLOCATION.parameters`. Damage is
+  frozen by default. Enabling it requires the five damage constants and a choice of driving stress.
+- Generalized plane strain ties the two end faces normal to z. Choose strain or resultant separately
+  for axial extension and the two curvatures. Use the thermo-viscoplastic solver for this condition.
+- To use a pressure record, put the `aerothermal_surface_load/1` record in `LOAD.surface_load`.
+  Set the pressure condition's `station` to the zero-based index. Give only one pressure source per face.
+
+The fields file records solved times in seconds. For the thermo-viscoplastic solid, `accepted_times_s`
+also records increments introduced when the solver subdivides a step.
+
 ## A document
 
 ```yaml
