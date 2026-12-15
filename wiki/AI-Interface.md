@@ -146,13 +146,35 @@ The live COMSOL run is opt-in on the Windows machine (`AIMMS_COMSOL_LIVE=1`).
 
 ## The dialogue in the GUI
 
-Since Version 1.0.9 the orchestrator answers in the GUI too: *Ask AIMMS* (the ribbon's AI group)
-opens a box where a request and its follow-ups are answered with the same prompt, tools and gates as `aimms-ask`, the
-transcript showing each tool call as it runs (`ai_interface/dialogue`; the server's `ask`, `dialogue_status`,
-`cancel_dialogue`, `list_dialogues`). A follow-up is answered with the conversation before it; each request is a
-session with provenance.
+**Ask AIMM4LIFE** has one conversation for general questions, files, voice input, proposals,
+guided steps and the pilot. The GUI sends each turn to `ask_window` and reads its progress
+from `dialogue_status`. The configured language model can answer ordinary questions directly.
+A material property reported by AIMMS still comes from the material report, and a simulation
+result comes from a run. Use **Do it** for edits to an existing project. See the
+[model builder guide](Model-Builder.md#assistant-and-boundary-conditions) for the approval choices.
 
-![The dialogue with AIMMS](../media/docs/wiki/images/gui_dialogue.png)
+Open **Sources** to choose which references the assistant may consult. General chat starts
+with no references selected. The guide and pilot can also look up a manual section if helpful.
+They can proceed from the live screen and the model's declarations. Source access is read-only.
+
+| Reference | How the server reads it |
+|---|---|
+| User manual | Searches headings and reads selected sections of the local manual. |
+| AIMMS · local commit | Reads text in the current checkout's Git commit. Unsaved and uncommitted changes are excluded. |
+| GitHub · Ghoniem/AIMMS | Reads the main branch through the [GitHub API](https://docs.github.com/en/rest/repos/contents). Supply a token with repository contents read access as `AIMMS_GITHUB_TOKEN`, `GH_TOKEN` or `GITHUB_TOKEN`, or sign in with the GitHub CLI on the server. |
+| Overleaf | Uses [Overleaf Git integration](https://docs.overleaf.com/integrations-and-add-ons/git-integration-and-github-synchronization/git-integration) and the server's stored Git credentials. A sibling checkout named `*_overleaf` with an Overleaf origin appears automatically. Alternatively set `AIMMS_OVERLEAF_PROJECTS` to a comma-separated list of `Name=projectID` entries using 24-character hexadecimal project IDs. |
+
+Set credentials on the model server before launching it. Keep them out of chat and attached
+files. The assistant can search file names and read excerpts of up to 150 lines and 12,000
+characters at a time. Each source keeps a fixed revision for the turn. Ask for the path, revision
+and lines to check an answer. For example, select GitHub and ask “Which face conditions does
+heat transport declare? Cite the source file and revision.”
+
+The provider receives excerpts the assistant reads. Select only projects you can share with
+that provider. Unchecking a source prevents further reads. Earlier excerpts remain in the
+conversation until you start a new one. Each request has a server session with provenance.
+
+![Ask AIMM4LIFE beside a plate with heat transport and solid mechanics](../media/docs/wiki/images/gui_assistant_boundaries.png)
 
 Since Version 1.0.10 the orchestrator has the database's `plot`, `report` and `export` too
 (manifest version 4, 35 tools; since Version 1.0.64 manifest 6, 47 tools, with the models' recorded studies

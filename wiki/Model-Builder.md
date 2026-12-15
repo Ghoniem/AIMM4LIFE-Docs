@@ -16,6 +16,52 @@ packaging, a window of its own over the GUI, came in Version 1.0.6.
 The design and implementation are written up in the model builder report,
 [`docs/Papers/model_builder/model_builder_report.pdf`](../media/docs/Papers/model_builder/model_builder_report.pdf).
 
+## Assistant and boundary conditions
+
+### Ask AIMM4LIFE
+
+Choose **Ask AIMM4LIFE** on the ribbon. The **Assistant** menu and **Ask about This Node**
+open the same pane. You can hide it and reopen it without losing your place. **New dialogue**
+clears the conversation and its source selections. Switching projects also starts a new dialogue.
+
+- Press **Enter** to ask a question on any subject. Use **Shift+Enter** for a new line.
+  You can also speak or attach files. An open project supplies its name, path, revision,
+  component list and current selection. A general answer can use the model's own knowledge.
+- Open **Sources** to let the assistant read the manual, the AIMMS checkout, GitHub or a
+  configured Overleaf project. See [source access and credentials](AI-Interface.md#the-dialogue-in-the-gui).
+- Choose **Guide me** to highlight a command. Click the highlighted command for the next step.
+- To review a change before applying it, choose **Propose changes** and press **Do it**.
+  Review the changes in Settings and choose **Accept** or **Reject**. The other choices
+  let you approve each step, approve a plan or allow autonomous actions. **Stop** interrupts
+  the pilot and **Undo All** restores its document edits.
+
+### Apply a boundary condition to faces
+
+1. Expand the component in **Model Builder**. Select its physics, for example **Heat transport
+   in solids**. Open **Boundary conditions** in Settings, or right-click the physics and choose
+   a condition. The **+ boundary condition…** child opens the same list.
+2. Choose one or more faces or a boundary selection. For a drawn solid, use **Pick in Graphics**,
+   hold Shift to select more faces and choose **Use picked faces**. Check the names before
+   applying. One name can represent several faces. Click the × on a name to remove it.
+3. Enter the values in the displayed units or use a compatible function where supported.
+   Choose **Apply to faces**. The new condition appears under its physics. Select its
+   settings to edit it later. **Undo** removes the condition and any group the edit created.
+
+On a shared part you can prescribe **Temperature** of `400 K` on an end face under heat
+transport, then choose **Solid mechanics → Pressure** and apply `1000 Pa` to both ends.
+Each physics keeps its own conditions, even on the same faces. A volumetric heat source
+belongs to a domain and remains available through the component's condition editor.
+
+![The pressure editor on two end faces, with Ask AIMM4LIFE open](../media/docs/wiki/images/gui_assistant_boundaries.png)
+
+| Physics | Face conditions |
+|---|---|
+| Heat transport in solids | Temperature, heat flux, convection, radiation, surface energy balance |
+| Solid mechanics | Displacement, traction, pressure |
+| Layered shell and boundary elastostatics | Displacement, traction |
+| Species transport | Concentration, recombination, flux |
+| Laminar flow | Velocity component, periodic pair, free boundary |
+
 ## Physics examples in the GUI
 
 Open a new or existing project and choose **Physics → Add Physics Example…** from the menu
@@ -626,7 +672,7 @@ Since version 1.0.40 the window takes **voice commands**: *🎤 Command* in the 
 "cancel", "resume", "undo", "redo", "make results", "animate", "export as Python", "open the app", "open document
 *name*", "new project *name* [from example *x*]", "open/close the dialogue", "ask AIMMS *request*", "reset the
 layout", "show messages / march progress / run settings", "close the figures / the viewer", "studies", "run study
-*name*", "cancel study" and "what can I say". Words that are no command go into Ask AIMMS's box unsent; only "ask
+*name*", "cancel study" and "what can I say". Words that are no command go into Ask AIMM4LIFE's box unsent; only "ask
 AIMMS ..." or Send calls the language model. *Spoken replies* (off by default) say the outcome and the end of a job or
 a study with a voice of this machine only. The **Studies** group selects a material model first (a drop-down grouped by class, `/studies/<class>/<model>`;
 since 1.13.6) and lists its studies: those its contract declares and its **reference simulation** of the catalog
@@ -641,18 +687,16 @@ opens in the Graphics box as a table, 200 rows a page, with a plot of two of its
 grouping by a column of text optional). The AI group shows
 where the API key was found (masked), or "no API key: aimms-keys set", and whether voice works.
 
-Since Version 1.0.11 the *Messages* box has the tabs *March progress* (a live audit of each run's
-march) and *Run settings* (a run's provenance), and *Ask AIMMS* and the *Assistant* take a request by voice (*Speak*).
-
-Since Version 1.0.10 the dialogue draws the figures its tools wrote (the database's plots) and opens
-every file at a click; the *Assistant* hands a request that is not an edit of the document to the dialogue.
+The *Messages* box includes *March progress* for the live audit of each run and *Run settings*
+for its provenance. **Ask AIMM4LIFE** accepts speech through *Speak*, displays figures from tool
+calls and opens the files they produce.
 
 Since Version 1.0.9 every region is a box with a title bar: the splitters between docked boxes move by
 a drag, and the button on a title bar floats the box as a window (moved by its title bar, sized by its corner) or
-docks it again, after COMSOL's desktop; the layout is kept for the next visit. *Ask AIMMS* opens the dialogue with the
+docks it again, after COMSOL's desktop; the layout is kept for the next visit. *Ask AIMM4LIFE* opens the dialogue with the
 [AI interface](AI-Interface.md).
 
-**A model's predictions in Ask AIMMS** (since 1.19.14): a property asked of a material is answered from its report; a
+**A model's predictions in Ask AIMM4LIFE** (since 1.19.14): a property asked of a material is answered from its report; a
 request that names a model ("what does the mean-field model predict for the creep of EUROFER 97 at 550 C and 200
 MPa?") runs that model's study (for the mean-field model `mechanical_properties`: tension, creep, fatigue,
 creep-fatigue and their interaction, any or all) with the conditions asked, and the answer shows its figures and its
@@ -678,7 +722,7 @@ Since Version 1.0.5 (MB-5):
     outputs: [peak_stress, peak_stress_table, law_report]
   ```
 
-- **The assistant**, beside the messages, takes a request in plain words. A language model makes the change on a copy
+- **Ask AIMM4LIFE** takes a request in plain words. With **Propose changes**, a language model edits a copy
   of the document (it can read, edit and check only that copy), and the change opens in the settings pane as a diff
   with *Accept* and *Reject*. The document changes only on *Accept*, as one journaled edit at the revision the proposal was made
   against.
