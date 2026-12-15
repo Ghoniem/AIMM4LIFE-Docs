@@ -2,7 +2,7 @@
 
 `material_models/networks/brittle_fracture/`
 
-## Growth rules in 2.1.19
+## Growth rules in 2.1.21
 
 Crack growth now uses straight segments, distributes panels by length and evaluates each tip on the
 solved polyline. The direction corrector is on and the loading margin is 1%.
@@ -11,9 +11,18 @@ A closed tip kinks when the magnitude of its mode II stress intensity exceeds
 `MODEL["shear_kink_toughness"]` in Pa√m. The default threshold is zero. Either sign can cause growth,
 with the sign setting the kink direction. At zero onset the quasi-static program keeps the current load.
 
-Only tips that grew during the step snap to the rim within 5% of the disk diameter.
-A cut through both loaded arcs can split the disk into two pieces even when each touches both arcs.
-The separation stop now recognizes that split.
+A tip now snaps to the rim only when it grows outward and finishes within 1% of the disk diameter.
+For the 25.4 mm disk, that leaves a gap of at most 0.254 mm. The previous 5% band could pull a tip
+back to the rim even when the crack grew inward.
+
+The model counts a peripheral chip as a fragment. With snapping enabled, the disk separates when
+two or more pieces touch the rim and one connected crack network spans more than 90° of the rim.
+The separation stop and the recorded statistics use the same rule. Setting
+`MARCH["rim_snap_fraction"]` to `None` retains the earlier loaded-arc test.
+
+Three of the four single-crack references split into two fragments. In the fourth, the inclined
+quarter-radius crack, both tips stopped 0.683 mm from the rim at step 53. The next increment
+required 13.94 times the reference load, above the prescribed limit of 10. The disk remained intact.
 
 To vary opening toughness, set `MODEL["toughness_field"]` to a CSV grid with columns
 `x_m,y_m,K_c_Pa_sqrt_m`. The model interpolates bilinearly and uses the workbook value at zero-valued
