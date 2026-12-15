@@ -16,6 +16,45 @@ packaging, a window of its own over the GUI, came in Version 1.0.6.
 The design and implementation are written up in the model builder report,
 [`docs/Papers/model_builder/model_builder_report.pdf`](../media/docs/Papers/model_builder/model_builder_report.pdf).
 
+## Point studies in a document
+
+Use a `rate_system` component in version 3 or a `material_point` in version 2.
+Set the physics options under `INPUT`. Temperatures are in K and absolute pressures in Pa.
+All steps are stationary except the time-dependent reaction system. For example, this
+version 2 document solves for the potential at which the two partial currents cancel.
+
+```yaml
+aimms_document: 2
+name: free_surface
+components:
+  - id: surface
+    kind: material_point
+    physics:
+      - id: electrode
+        model: interface:kinetics/electrode_kinetics
+        options:
+          INPUT:
+            temperature: 298.15 K
+            area_fractions: [0.5, 0.25]
+            reactions:
+              - {kind: linear, reference_potential: 0.1, polarization_conductance: 2}
+              - {kind: linear, reference_potential: 0.5, polarization_conductance: 6}
+studies:
+  - id: equilibrium
+    steps: [{physics: [electrode], type: stationary}]
+```
+
+The potential is 0.34 V. Give `potential` to evaluate the current at an imposed voltage.
+
+| Interface | Inputs and outputs |
+| --- | --- |
+| `thermodynamics/phase_equilibrium` | Give the evaluator register in `description`, `moles` by element, `temperature` and `pressure`. Read phase amounts, site fractions and chemical potentials. |
+| `thermodynamics/equilibrium_maps` | Use the same register and amounts with `low`, `high` and `step` in K for a property diagram at 100000 Pa. The summary distinguishes the two sides of a transition. |
+| `thermodynamics/gas_equilibrium` | Give NASA CEA `reactants` and mass `weights` in the same order, `pressure` and either `temperature` or `enthalpy` in J/kg. |
+| `thermodynamics/aqueous_speciation` | Give `totals` by element in mol/kg of water, `temperature` and `pe`. Omit `ph` for charge balance. Uses LLNL through IPhreeqc. |
+| `kinetics/reaction_system` | Give `initial` densities by species, `volume` in cubic metres, `seed`, `trajectories`, `times` in seconds from zero and `channels` such as `[{reactants: [A], products: [B], rate: 1}]`. Read counts and densities by time, trajectory and species. |
+| `kinetics/surface_reactions` | Give a balanced global `mechanism` and gas `mass_fractions` by species. For `law: volatilization` supply a material with `vapor_pressure`, `molar_mass` in kg/mol and `vapor_partial_pressure` in Pa. |
+
 ## Surface mechanics in a document
 
 Use a stationary study on a meshed solid. In version 3 the component can also use
