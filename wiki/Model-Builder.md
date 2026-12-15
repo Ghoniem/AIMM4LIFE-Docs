@@ -16,6 +16,31 @@ packaging, a window of its own over the GUI, came in Version 1.0.6.
 The design and implementation are written up in the model builder report,
 [`docs/Papers/model_builder/model_builder_report.pdf`](../media/docs/Papers/model_builder/model_builder_report.pdf).
 
+## Physics examples in the GUI
+
+Open a new or existing project and choose **Physics → Add Physics Example…** from the menu
+or ribbon. Search by problem, input or output, or filter by component. Select an example to
+inspect its physics, inputs and outputs. **Add to project** adds a component, its simulation and
+a dataset in one edit. It also adds any materials, conditions, functions and plot the example uses.
+The simulation runs only when you choose **Compute simulation**.
+
+- For a point calculation, search for **Mixed electrode potential**. Choose **Add to project**,
+  set **Potential** to `0.4` V and choose **Save inputs**, then **Compute simulation**.
+  The electrode potential under **Latest results** should read 0.4 V.
+- For a time history, add **Heat in a receding wall**. In **Find an input**, enter
+  `recession`. Set **Recession rate** to `0.00002 m/s`, save and compute. The surface
+  position reaches 0.0000001 m at 0.005 s. The plot uses the positions from the saved run.
+
+Edit list entries and records in their fields, or choose **Edit JSON** to add or remove entries.
+**Discard changes** restores the saved inputs. **Undo** and **Redo** work on saved edits.
+A repeated example gets its own names and leaves the earlier simulation intact. To add just
+one interface to a component you already have, choose **Add Physics Interface…**.
+
+The 40 examples cover 32 physics interfaces. A missing provider is identified before you add
+the example. Computing requires the corresponding solver. Thirty-five examples include plots.
+All examples report numerical results with a **Run summary**. For long arrays, the display
+gives the shape and the first and last values.
+
 ## Grain networks, dislocations and cracks in a document
 
 A version 3 component selects the representation in the table. The version 2
