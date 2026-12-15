@@ -746,3 +746,8 @@ the application window and the sketch drawing area grows with it, keeping circle
 coordinates unchanged. Maximize also follows changes to the application window size. **Restore**
 returns to the previous floating size and position; **Dock** returns it to the main layout.
 The maximized state is remembered for the next visit.
+
+### Results rendering and attachments
+
+See Version 2.1.30 for the scientific field viewer, plot controls, embedded ParaView placement,
+assistant file attachments and the repaired hand-sketch reader.
