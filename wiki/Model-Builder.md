@@ -16,6 +16,42 @@ packaging, a window of its own over the GUI, came in Version 1.0.6.
 The design and implementation are written up in the model builder report,
 [`docs/Papers/model_builder/model_builder_report.pdf`](../media/docs/Papers/model_builder/model_builder_report.pdf).
 
+## Line studies in a document
+
+Use a `line` component in version 3 or a `depth_profile` in version 2. Use a
+time-dependent step for the four marches and a stationary step for a depth tally.
+The following version 2 physics node starts with a uniform temperature. Give
+`wall` a density, thermal conductivity and specific heat.
+
+```yaml
+id: column
+model: interface:heat_transport/layered_columns
+material: wall
+options:
+  INPUT:
+    temperature: 350 K
+    wall_temperature: 350 K
+    thickness: 0.001 m
+    cells: 16
+    time_step: 0.001 s
+    steps: 5
+    output_stride: 2
+    recession_rate: 0.00001 m/s
+```
+
+The last saved profile is at 0.005 s. The surface has receded 50 nm.
+For a cylindrical wall add `geometry: cylindrical` and a positive `inner_radius` in metres.
+
+| Interface | Inputs under `INPUT` |
+| --- | --- |
+| `microstructure_evolution/sharp_interface` | Give `phases` from oxide to substrate with names, oxygen ratios, diffusivities and the interface limits. Set `surface_total`, `depth`, `cells`, `seed_thickness`, `maximum_step` and `times`. |
+| `mass_transport/multicomponent_diffusion` | Give the independent fractions in `bulk`, `molar_volume`, `cells`, `first_step`, `times` and `exposures`. Each exposure has a duration, parent diffusion matrix and surface composition. The last component is dependent. |
+| `kinetics/scale_growth` | Give `temperature`, `times`, `maximum_step` and `law` with cubic and two linear Arrhenius records, transition gains and oxide conversion factors. A heat flux requires oxide conductivity. |
+| `radiation_transport/charged_particle_transport` | Assign the density in kg/m³. Give incident `energy` in MeV, `angle` in degrees, `thickness` in metres, `histories`, `seed`, `bins` and `medium`. The kernel uses excitation and threshold energies in MeV, scattering length in g/cm² and removal rate in inverse cm. |
+
+The runnable cases in `validation/tests/physics/test_document_lines.py` give the full
+nested records. Observation times are in seconds, in increasing order.
+
 ## Network studies in a document
 
 Use a stationary study with a `graph` component in version 3 or a `network` in version 2.
