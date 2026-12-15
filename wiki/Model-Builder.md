@@ -16,6 +16,47 @@ packaging, a window of its own over the GUI, came in Version 1.0.6.
 The design and implementation are written up in the model builder report,
 [`docs/Papers/model_builder/model_builder_report.pdf`](../media/docs/Papers/model_builder/model_builder_report.pdf).
 
+## Transport in a document
+
+For a dry wall, add `surface: dry`, `supply_flux` in kg/m^2 s, `liquid_heat_capacity` in J/kg K
+and `seepage_temperature` in K to a `surface_energy_balance` condition. The wall uses
+`film_emissivity`. Supply zero suppresses evaporation. For either surface, set
+`vapor_pressure_material` to the name of a document material with a vapor pressure fit.
+The boiling point still supplies a diagnostic. The summary gives the number of evaluations
+outside the record on each boundary.
+
+For a periodic channel, use a single condition on two translated selections with identical
+triangulations. Leave both ends free of additional conditions and drive the flow with a body force.
+
+```yaml
+- id: ends
+  type: periodic_pair
+  selection: slab.side_3
+  settings: {partner: slab.side_1}
+```
+
+A species document can set `TRAPPING.law` to `saturable` or `dilute`. Specify the density in
+mol/m^3, capture in m^3/mol s and release in 1/s. The `recombination` condition takes a
+`coefficient` in m^4/mol s. The reported amount includes mobile and trapped species.
+A coupled reactions node can generate its rate from event stoichiometry. This example
+produces two molecules per source event and removes two per binary event.
+
+```yaml
+RATE_LAW:
+  kernel: generated
+  channels:
+    - {reactants: 0, products: 2, coefficient: "0.1 mol/m^3 s"}
+    - {reactants: 2, products: 0, coefficient: "0.3 m^3/mol s"}
+```
+
+Trapping, surface recombination and binary loss use lumped mass and exclude advection.
+On tetrahedra, `INTERFACE.form: grand_potential` uses the double well and requires
+`SOLUTE.molar_volume`, `initial_composition` and a reference composition, curvature, energy and
+diffusivity for each phase. One-sided antitrapping requires zero solid diffusivity.
+Choose explicit or semi-implicit solute transport. The phase step is explicit in either case.
+The saved fields include composition and chemical potential. The summary reports the largest
+change in the closed system's solute inventory and how many nucleation sites fired.
+
 ## Solid mechanics in a document
 
 For a ramp followed by a hold, define a ramp function `pull` with argument `t` in seconds and output in Pa.
