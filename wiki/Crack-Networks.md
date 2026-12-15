@@ -1,6 +1,28 @@
 # Fracture: crack networks
 
-`material_models/fracture/`
+`material_models/networks/brittle_fracture/`
+
+## Growth rules in 2.1.19
+
+Crack growth now uses straight segments, distributes panels by length and evaluates each tip on the
+solved polyline. The direction corrector is on and the loading margin is 1%.
+
+A closed tip kinks when the magnitude of its mode II stress intensity exceeds
+`MODEL["shear_kink_toughness"]` in Pa√m. The default threshold is zero. Either sign can cause growth,
+with the sign setting the kink direction. At zero onset the quasi-static program keeps the current load.
+
+Only tips that grew during the step snap to the rim within 5% of the disk diameter.
+A cut through both loaded arcs can split the disk into two pieces even when each touches both arcs.
+The separation stop now recognizes that split.
+
+To vary opening toughness, set `MODEL["toughness_field"]` to a CSV grid with columns
+`x_m,y_m,K_c_Pa_sqrt_m`. The model interpolates bilinearly and uses the workbook value at zero-valued
+nodes and outside the grid. The run summary records the file's SHA-256 digest.
+
+Use the `inherited_tip_evaluation` preset to reproduce earlier marches. Start fresh designs for the
+corrected simulations. Earlier pilot checkpoints belong to the previous method.
+
+## Model
 
 The fracture class: cracks and, in the plan, voids, as networks that grow, join and reach the boundary. It has one built model and one planned:
 
