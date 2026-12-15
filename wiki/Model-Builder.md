@@ -16,6 +16,41 @@ packaging, a window of its own over the GUI, came in Version 1.0.6.
 The design and implementation are written up in the model builder report,
 [`docs/Papers/model_builder/model_builder_report.pdf`](../media/docs/Papers/model_builder/model_builder_report.pdf).
 
+## Network studies in a document
+
+Use a stationary study with a `graph` component in version 3 or a `network` in version 2.
+A block takes these five design table lengths in millimetres. The channel runs use a
+Kelvin block with cell walls. The default flow direction is from the low to the high
+x face. This example gives the physics node in version 2.
+
+```yaml
+id: pores
+model: interface:fluid_flow/channel_network
+material: water
+options:
+  INPUT:
+    design: {cell_size: 1, strut_diameter: 0.1, length_x: 1, length_y: 1, length_z: 1}
+    axis: x
+    inlet_pressure: 1 Pa
+    outlet_pressure: 0 Pa
+```
+
+Give `water` a density of `1000 kg/m^3` and a viscosity of `0.001 Pa s`.
+The flow is about 1.04808e-5 kg/s. Arrays `tail`, `head` and `mass_flow` give the
+orientation and signed rate of every channel. The summary identifies the reservoirs.
+
+| Interface | Additional inputs |
+| --- | --- |
+| `heat_transport/heat_transport_in_fluids` | Give the material a specific heat. Set `inlet_temperature`, `wall_temperature` and `conductance` in W/K per cell. |
+| `mass_transport/wall_mass_transfer` | Give `inlet_fraction` and `wall_fraction` by mass, and `conductance` in kg/s per cell. Both transfer studies can take `mass_flow` in channel order in place of the pressure settings. |
+| `heat_transport/conduction_network` | Set `hot` and `cold` in K, with thermal conductivity, density and specific heat on the material. Use a finite block. |
+| `solid_mechanics/beam_network` | Set `strain` and `increments`. Give the material an elastic modulus, Poisson ratio and yield strength. The elastic law and a fiber section are available. |
+| `damage_mechanics/member_failure` | Supply the beam properties and tensile strength, plus `weibull_modulus`, `reference_volume` in cubic metres and `seed`. Read the number broken and the avalanche count at each step. |
+
+For `solid_mechanics/particle_contact` use `particles` in version 3. Omit the design
+table and give `radii` in metres, `pairs` as zero-based particle indices and `overlaps`
+in metres in pair order. The default is Hertz contact with one elastic material.
+
 ## Point studies in a document
 
 Use a `rate_system` component in version 3 or a `material_point` in version 2.
