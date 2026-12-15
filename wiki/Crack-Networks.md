@@ -2,6 +2,19 @@
 
 `material_models/networks/brittle_fracture/`
 
+## Coupled compression in 2.1.22
+
+The new `pilot_lognormal_coupled_compression` case retains all 64 seed 1 flaws from the earlier
+compression movie. The 0.4 mm exclusion distance used to place flaws is independent of the smaller
+0.1984375 mm coalescence tolerance during growth.
+
+The disk and cracks now share one solve in this case. Linear boundary elements refine near cracks.
+A virtual extension closes the dislocation content at each mouth. Unilateral contact allows sliding
+and a closed tip can kink under nonzero shear. A first rim arrival alone allows the run to continue.
+The prescribed arcs stop at a spanning separation. Further crushing requires equilibrium and contact
+of the separate pieces. The study saves checkpoints every two steps and records the stress field for
+the movie. The earlier demonstration remains available for comparison.
+
 ## Growth rules in 2.1.21
 
 Crack growth now uses straight segments, distributes panels by length and evaluates each tip on the
