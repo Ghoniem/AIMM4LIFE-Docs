@@ -16,6 +16,36 @@ packaging, a window of its own over the GUI, came in Version 1.0.6.
 The design and implementation are written up in the model builder report,
 [`docs/Papers/model_builder/model_builder_report.pdf`](../media/docs/Papers/model_builder/model_builder_report.pdf).
 
+## Surface mechanics in a document
+
+Use a stationary study on a meshed solid. In version 3 the component can also use
+`boundary_surface` or `shell` with the solid geometry and its mesh sequence.
+The module is `solid_mechanics`. Read Young's modulus and Poisson ratio from a document
+material at `PROPERTIES.temperature` in K.
+
+- `elastostatics_boundary` uses all outward triangles. Apply `fixed_displacement` and
+  `traction` conditions on named faces. Specify `held` as the axes to hold, for example
+  `xy`. Unspecified tractions are zero. Set `SOLVER.solver` to `direct` or `iterative`
+  and `INTERIOR.points` to a list of interior coordinates in metres. The VTU shows the
+  averages on the triangles. The arrays retain each collocation value.
+- `layered_shell` uses the faces in `SECTION.selection` or the full exterior. A support
+  on an adjacent face holds the common edge. Use `held: xyz` and `rotations: xyz` for
+  a clamp. Traction in Pa acts on shell faces. The shell can use a single material
+  and thickness, or a stack of document materials from inside to outside.
+
+For example, the following options heat a two-layer patch by 50 K. Each material must
+supply its thermal expansion coefficient in 1/K.
+
+```yaml
+SECTION:
+  section: layered
+  selection: slab.top
+  layers:
+    - {material: backing, thickness: "0.0006 m"}
+    - {material: coating, thickness: "0.0004 m"}
+THERMAL_STRAIN: {source: uniform, temperature_change: "50 K"}
+```
+
 ## Transport in a document
 
 For a dry wall, add `surface: dry`, `supply_flux` in kg/m^2 s, `liquid_heat_capacity` in J/kg K
