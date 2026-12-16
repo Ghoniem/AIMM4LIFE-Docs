@@ -349,6 +349,24 @@ Choose explicit or semi-implicit solute transport. The phase step is explicit in
 The saved fields include composition and chemical potential. The summary reports the largest
 change in the closed system's solute inventory and how many nucleation sites fired.
 
+## Use ParaView on a Mac
+
+Install [ParaView](https://www.paraview.org/download/) in Applications. If you use Homebrew, run
+`brew install --cask paraview`. In the AIMM4LIFE desktop application, open **Results → ParaView**.
+Settings shows the application path. Select a completed run or an export, then a file. For example, choose
+`solid.vtu` for a solid result or `temperature.pvd` for a heat history. **Refresh results** updates this list.
+
+- **View in Graphics** reads the surface with ParaView and displays it inside AIMM4LIFE. The initial view uses
+  the last saved time. Select a field, a saved time and, for a vector, its magnitude or a signed component.
+  Click **View in Graphics** again to apply your choices. The menu distinguishes point values from cell values.
+  Use **View settings** to adjust the colour range, camera and edges or save a PNG.
+- **Open in ParaView** opens the selected file in a separate Mac window. Click **Apply** in ParaView if
+  prompted. Use the pipeline for slices, volume filters, animation, tables and export. The full application
+  also handles files that are too large for the in-app view or have no surface.
+
+Both actions use saved results. You can inspect an existing run without repeating the solve. If the installed
+application has no `pvpython`, use **Open in ParaView**. The Mac controls require the desktop app.
+
 ## Plot solid fields on the undeformed or deformed geometry
 
 Select **Solid mechanics** in Model Builder. Under **Surface plot**, choose the simulation
