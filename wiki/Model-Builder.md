@@ -349,6 +349,38 @@ Choose explicit or semi-implicit solute transport. The phase step is explicit in
 The saved fields include composition and chemical potential. The summary reports the largest
 change in the closed system's solute inventory and how many nucleation sites fired.
 
+## Plot solid fields on the undeformed or deformed geometry
+
+Select **Solid mechanics** in Model Builder. Under **Surface plot**, choose the simulation
+if several use this physics. Open **Field** to choose a quantity. The same controls appear
+under the physics options, at **Results → + plot** and when selecting a solid surface plot.
+
+| Field group | Quantities | Units |
+|---|---|---|
+| Stress | von Mises stress and xx, yy, zz, xy, yz, xz | Pa |
+| Total strain | Equivalent strain and xx, yy, zz, xy, yz, xz | Dimensionless |
+| Displacement | Magnitude and signed x, y, z components | m |
+| Material history | Equivalent plastic strain, equivalent creep strain, damage | Dimensionless |
+
+Select **Undeformed** for the reference geometry or **Deformed** to move the displayed
+nodes by the displacement at the selected state. A scale factor of 1 shows the computed
+motion. Choose a preset or type a nonnegative factor, for example 50 to magnify small
+motions. This leaves the scalar values and the solved mesh unchanged. **Saved state**
+defaults to the last state. Use **By index** to select another state, starting at zero.
+
+**Plot field** draws a preview from the saved simulation. **Add to Results** creates a plot
+and a dataset if needed. Use **Save plot** on an existing plot to update its settings.
+**View settings** opens the colour, camera and image controls in the VTK viewer.
+The plot title gives the displayed geometry and scale. Existing solid continuum runs with
+the mesh, stresses and displacements in `fields.npz` work without repeating the solve.
+
+The three off-diagonal strain choices are tensor shear components, half the engineering
+shear strains. Equivalent strain is the square root of two thirds of the squared norm of
+the deviatoric total small strain. It includes the total displacement response and differs
+from the accumulated equivalent plastic strain. Element stresses, strains and invariants
+are averaged to vertices using undeformed element volumes. A nodal colour legend can
+therefore show a lower peak than the maximum element stress in the run summary.
+
 ## Solid mechanics in a document
 
 For a ramp followed by a hold, define a ramp function `pull` with argument `t` in seconds and output in Pa.
