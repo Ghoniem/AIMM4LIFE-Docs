@@ -40,6 +40,52 @@ Since Version 2.1.36 the **Model Builder** works as COMSOL's does.
   stays closed on the next node that has it. The dialogs (a geometry feature, a mesh operation, the geometry
   panel, **Couple To…**, **Link Scales…**, **From a Hand Sketch**, a model's card) have the same strips.
 
+## Settings: units, expressions, parameters and functions
+
+Since Version 2.1.37 a field of Settings tells you what it takes while you fill it.
+
+- **Unit and range.** A field that holds a quantity shows its unit at the right of its box, and under it the range
+  its model declares. A bare number is in that unit; a quantity is written with it (`600 K`). Units are compared,
+  never converted.
+- **Expressions.** Write an expression of the document's parameters in any numeric field: `2*L`, `T0 + dT`,
+  `sqrt(a)*b`. Its value appears under the box as you type. A unit other than the field's, an unknown name or a
+  value outside the range is marked in red with its reason, before you press **Check**.
+- **A parameter or a function from the list.** Press the small `ƒ` beside the box. Choosing a parameter writes its
+  name where the cursor is. Where the setting accepts a function of time (the conditions of heat transport in solids
+  and of the solid continuum), the list also holds the document's functions: choosing one writes `name(t)`, so a
+  heat flux follows that function during the simulation. Define the function first under
+  **Definitions › Functions**.
+- **Changed fields.** A field that differs from its default carries a dot and a button `↺` that puts the default
+  back. A section's strip says how many of its fields are changed.
+- **Keys.** Enter saves the form. Esc puts back what the field held when the form opened. Tab takes the first name
+  offered while you type one. F2 puts the cursor in the first field of Settings. In the tree, the arrow keys move
+  between rows, Right opens a branch and Left closes it.
+- **One node, one pane.** Select a physics to see its boundary conditions, its options and, under **Node**, its
+  identifier, model and material. Select a condition to see its settings. The tree no longer has rows named
+  `options` and `settings`.
+- **Faces.** With a condition's **Boundary Selection** open and the component drawn, click a named face in the
+  Graphics window: it joins the selection. Hold Shift to add more.
+
+## Speak to the window
+
+Press **🎤 Command** (or Ctrl+Shift+Space; hold it to talk and release to act) and say:
+
+| Say | It does |
+|---|---|
+| a command's name: "add block", "build mesh", "couple to", "model diagram" | the command, as a click on its button; if it cannot be done now, you hear why |
+| "select heat flux", "go to results" | selects that node of the tree |
+| "expand geometry", "collapse all" | opens or closes branches |
+| "set flux to two thousand watts per square meter" | writes `2000 W/m^2` into that field of the open Settings, highlighted and not saved |
+| "set flux to function pulse" | writes `pulse(t)` |
+| "save" | saves the open Settings |
+| "the second one" | chooses among the candidates just listed by number |
+| "yes", "no", "stop", "undo all" | answers, stops or undoes the assistant |
+| anything else, with a document open | goes to the assistant as **Do it**, at the level of autonomy you chose |
+
+Numbers and units are read on your machine: "five hundred kelvin" is `500 K`, "ten to the minus three per second"
+is `1e-3 1/s`. The words heard and what they were read as stand beside the voice button. Say "what can I say" for the
+list.
+
 ## Share a view and approve a click
 
 Open **Ask AIMM4LIFE**. To work inside the model builder, describe a task, select
