@@ -153,6 +153,12 @@ A material property reported by AIMMS still comes from the material report, and 
 result comes from a run. Use **Do it** for edits to an existing project. See the
 [model builder guide](Model-Builder.md#assistant-and-boundary-conditions) for the approval choices.
 
+**Share view…** opens a local preview. **Attach to next request** lets the selected
+vision provider inspect one snapshot when you send the request. In **Do it**, the
+assistant can also ask to click a visible button. Only the macOS desktop app can post
+a reviewed click to another application. See [share a view and approve a click](Model-Builder.md#share-a-view-and-approve-a-click)
+for the available scopes, permissions and limits.
+
 Open **Sources** to choose which references the assistant may consult. General chat starts
 with no references selected. The guide and pilot can also look up a manual section if helpful.
 They can proceed from the live screen and the model's declarations. Source access is read-only.

@@ -16,6 +16,46 @@ packaging, a window of its own over the GUI, came in Version 1.0.6.
 The design and implementation are written up in the model builder report,
 [`docs/Papers/model_builder/model_builder_report.pdf`](../media/docs/Papers/model_builder/model_builder_report.pdf).
 
+## Share a view and approve a click
+
+Open **Ask AIMM4LIFE**. To work inside the model builder, describe a task, select
+**Ask before each step** or **Approve the plan** and press **Do it**. For example, ask
+“Open the temperature condition on my plate and show me its settings.” The pilot can
+read the active project and current selection, use the application's commands, edit the
+document and check the resulting state. It can also request a click on a visible button
+in Model Builder, Settings or Graphics. Review the button name and panel before you
+approve it. If a control disappears or changes, ask the pilot to read the window again.
+
+### Share one image
+
+1. Hide passwords, API keys and private documents. Choose **Share view…** in the assistant pane.
+2. On macOS or Windows, choose **AIMM4LIFE window** or **Main display**. A supported browser
+   offers **Choose a window or screen…** through its own picker. In the browser the video
+   track stops as soon as the frame is captured. Audio is off.
+3. Review the image and the provider name, then choose **Attach to next request** or **Discard**.
+   Use **Remove** to detach it. Send your question, choose **Guide me** or choose **Do it**.
+   The preview replaces the usual Graphics picture for this request. The provider must support images.
+
+The assistant receives one snapshot with the request. It can still read the application's
+updated controls as the pilot works. A follow-up needs a new snapshot to see new pixels.
+The local session records the image size and hash. Descriptions the model writes about the
+image can remain in the transcript. Desktop previews expire after five minutes.
+
+### Click in another application on macOS
+
+Keep the target visible beside AIMM4LIFE on the main display. Share **Main display** and
+enable **Allow Do it to propose one click in another app** in the preview. Choose a pilot
+level and **Do it**. Check the marked point and the proposed action. **Click once** posts
+one left click. **Refuse** rejects it and **Stop** ends the request. This decision is
+required even in **Autonomous** mode. The target is checked again locally before the click.
+The check can fail if the window moves, another window covers it or its contents change.
+The first click may only activate the other application. Verify the result before continuing.
+
+macOS may ask for **Screen & System Audio Recording** for capture and **Accessibility** for
+mouse control under **System Settings → Privacy & Security**. Grant only the access you want
+and reopen the app if prompted. External clicks are limited to the macOS desktop launcher.
+**Undo All** applies to journaled model changes. It cannot reverse actions in other applications.
+
 ## Assistant and boundary conditions
 
 ### Ask AIMM4LIFE

@@ -31,7 +31,7 @@ On Linux and macOS use `.venv/bin/python`. AIMMS needs Python 3.11 or later (`re
 | `dev` | pytest, pybind11, ninja | tests and compiled-kernel builds |
 | `test` | pytest | tests only |
 
-The base install imports and runs without PyVista and VTK; everything plots headless (`MPLBACKEND=Agg`, PyVista `off_screen=True`), and every use of the optional packages skips cleanly when they are missing. CMake is not a pip dependency: it is taken from the system `PATH`. Regenerating the validation reports also needs `pdflatex`.
+The base install imports and runs without PyVista and VTK. Everything plots headless (`MPLBACKEND=Agg`, PyVista `off_screen=True`), and every use of the optional packages skips cleanly when they are missing. Install CMake 3.20 or later separately for compiled solvers. Regenerating the validation reports also needs `pdflatex`.
 
 Since `pydantic` is listed only in `requirements.txt` and the `ai` extra, install one of them before using the model builder.
 
@@ -56,6 +56,8 @@ On the author's machines the folder is on Google Drive (`/Users/ghoni/My Drive/R
 ## C++ toolchain and compiled kernels
 
 The production solvers are C++17, built with CMake. On the development machine: MSVC 2022 on Windows (GCC or Clang elsewhere), CMake, and the libraries of `backend/libraries/manifest.yaml`.
+
+The solver checks `PATH` for CMake first. If a macOS application launched from the Dock cannot find it there, the solver also checks `/opt/homebrew/bin`, `/usr/local/bin` and `/Applications/CMake.app/Contents/bin` in that order. Run `python -m aimms.platform.compiled_solver_bridge status` to see the executable selected for the current environment in the `cmake` field.
 
 A model's kernel is built through the compiled-solver bridge on first use, from its notebook's Build cell, or from Python:
 
