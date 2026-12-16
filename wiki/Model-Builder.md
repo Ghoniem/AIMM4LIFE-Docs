@@ -58,8 +58,13 @@ Since Version 2.1.37 a field of Settings tells you what it takes while you fill 
 - **Changed fields.** A field that differs from its default carries a dot and a button `↺` that puts the default
   back. A section's strip says how many of its fields are changed.
 - **Keys.** Enter saves the form. Esc puts back what the field held when the form opened. Tab takes the first name
-  offered while you type one. F2 puts the cursor in the first field of Settings. In the tree, the arrow keys move
-  between rows, Right opens a branch and Left closes it.
+  offered while you type one. In the tree, the arrow keys move between rows, Right opens a branch and Left closes it.
+- **The menu of a node (2.1.38).** A right click on any node opens its full menu: the conditions or Add commands it
+  takes, then Move Up (Ctrl+Up), Move Down (Ctrl+Down), Duplicate (Ctrl+D), Delete (Del), Disable or Enable (F3),
+  Rename (F2), Settings and Help (F1). A command that cannot be done is gray with its reason. Rename writes the
+  node's label in its row and never changes its identifier; on a parameter, a material or a selection, which have
+  no label, F2 puts the cursor in the first field of Settings. A number written in a sum takes the other term's
+  unit (`T0 + 50`). The strip **Node** is open for a condition.
 - **One node, one pane.** Select a physics to see its boundary conditions, its options and, under **Node**, its
   identifier, model and material. Select a condition to see its settings. The tree no longer has rows named
   `options` and `settings`.
