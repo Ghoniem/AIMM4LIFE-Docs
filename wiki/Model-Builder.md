@@ -34,6 +34,10 @@ Since Version 2.1.36 the **Model Builder** works as COMSOL's does.
   the menus and on the ribbon: violet for definitions, blue for geometry and components, orange for materials, red
   for physics and conditions, teal for the mesh, green for simulations, magenta for results. A command that cannot be
   done is gray. Each level is set in by one equal step.
+- **View Mesh (2.1.40).** The mesh node's Settings start with **View Mesh**: the mesh in the Graphics window with
+  its elements' edges, colored by quality, and the Quality pane open. It is built first only if needed.
+- **Moving the drawing (2.1.40).** Press **Pan** on the view's toolbar to move the drawing with a left drag; the arrow
+  keys move it too. Each mouse preset also has its own pan (in COMSOL's, the default, drag with the right button).
 - **Filter.** Type a few letters in **Type filter text** to see only the nodes whose names contain them.
 - **Settings in sections.** In the Settings pane each group of settings stands under a tinted strip with its name
   and a small arrow. Click the strip to close or open the section. A closed section keeps what you typed in it and
@@ -84,7 +88,10 @@ Press **🎤 Command** (or Ctrl+Shift+Space; hold it to talk and release to act)
 | "set flux to function pulse" | writes `pulse(t)` |
 | "save" | saves the open Settings |
 | "the second one" | chooses among the candidates just listed by number |
-| "yes", "no", "stop", "undo all" | answers, stops or undoes the assistant |
+| "move up", "duplicate", "disable", "rename to inlet", "delete", "help on" (2.1.40) | the selected node's menu; name a node after the words to act on it ("disable hot"); delete asks first |
+| "add pressure" (2.1.40) | an item of the selected node's menu, such as a physics' condition |
+| "yes", "approve", "OK" / "no", "reject", "cancel" (2.1.40) | answers whatever the window asks: a proposal, the pilot's plan or step, a hand sketch, a snapshot, a dialog's OK or Cancel, a delete |
+| "stop", "undo all" | stops or undoes the assistant |
 | anything else, with a document open | goes to the assistant as **Do it**, at the level of autonomy you chose |
 
 Numbers and units are read on your machine: "five hundred kelvin" is `500 K`, "ten to the minus three per second"
@@ -159,12 +166,16 @@ clears the conversation and its source selections. Switching projects also start
 1. Expand the component in **Model Builder**. Select its physics, for example **Heat transport
    in solids**. Open **Boundary conditions** in Settings, or right-click the physics (or press the arrow at the right of its row) and choose
    a condition. **Boundary Conditions…** at the foot of that menu opens the same list.
-2. Choose one or more faces or a boundary selection. For a drawn solid, use **Pick in Graphics**,
-   hold Shift to select more faces and choose **Use picked faces**. Check the names before
-   applying. One name can represent several faces. Click the × on a name to remove it.
+2. Choose one or more faces or a boundary selection. For a drawn solid the part appears in the Graphics window as
+   soon as the boundary conditions open (2.1.40): the faces of the physics' conditions are colored, each named with its
+   color under **Conditions on the Part**. Click a face to add it; click it again to take it out. Faces can also be
+   chosen from the list. One name can represent several faces. Click the × on a name to remove it.
 3. Enter the values in the displayed units or use a compatible function where supported.
    Choose **Apply to faces**. The new condition appears under its physics. Select its
    settings to edit it later. **Undo** removes the condition and any group the edit created.
+
+To change the faces of a condition already made, select its node: its faces are blue among the other conditions'
+colors. Click faces to add or remove them and press **Save faces**.
 
 On a shared part you can prescribe **Temperature** of `400 K` on an end face under heat
 transport, then choose **Solid mechanics → Pressure** and apply `1000 Pa` to both ends.
