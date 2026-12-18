@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Material Model Descriptions">
+  <title>Material Model Descriptions</title>
+  <!-- an open book whose pages hold a small tree of material models: classes, then models -->
+  <rect x="4" y="4" width="88" height="88" rx="16" fill="#12355b"/>
+  <path d="M48 26 C40 20 26 19 16 22 V72 C26 69 40 70 48 76 Z" fill="#f4f7fb"/>
+  <path d="M48 26 C56 20 70 19 80 22 V72 C70 69 56 70 48 76 Z" fill="#dfe8f3"/>
+  <path d="M48 26 V76" stroke="#12355b" stroke-width="2"/>
+  <!-- the tree on the left page -->
+  <g stroke="#12355b" stroke-width="2.2" fill="none" stroke-linecap="round">
+    <path d="M24 33 V60"/>
+    <path d="M24 40 H31"/>
+    <path d="M24 50 H31"/>
+    <path d="M24 60 H31"/>
+  </g>
+  <circle cx="24" cy="31" r="3.6" fill="#b3202e"/>
+  <circle cx="34.5" cy="40" r="3.2" fill="#e08a1e"/>
+  <circle cx="34.5" cy="50" r="3.2" fill="#2a9d8f"/>
+  <circle cx="34.5" cy="60" r="3.2" fill="#3b7dd8"/>
+  <!-- lines of text on the right page -->
+  <g stroke="#12355b" stroke-width="2.4" stroke-linecap="round" opacity="0.75">
+    <path d="M56 33 H73"/>
+    <path d="M56 41 H73"/>
+    <path d="M56 49 H69"/>
+    <path d="M56 57 H73"/>
+    <path d="M56 65 H66"/>
+  </g>
+</svg>

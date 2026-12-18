@@ -3,6 +3,49 @@
 - [Home](Home.md)
 - [Documents](Documents.md)
 
+<details><summary><img src="https://raw.githubusercontent.com/Ghoniem/AIMM4LIFE-Docs/main/media/docs/wiki/images/material_model_descriptions.svg" width="22" align="middle" alt=""> <b>Material Model Descriptions</b></summary>
+
+- [All descriptions](Material-Model-Descriptions.md)
+- Networks
+  - [Printed lattices](Material-Model-Descriptions.md#printed-lattices)
+  - [Metal foams](Material-Model-Descriptions.md#metal-foams)
+  - [Woven composites](Material-Model-Descriptions.md#woven-composites)
+  - [Pebble and particle beds](Material-Model-Descriptions.md#pebble-and-particle-beds)
+  - [Bioresorbable stents](Material-Model-Descriptions.md#bioresorbable-stents)
+  - [Grain growth by boundary networks](Material-Model-Descriptions.md#grain-growth-by-boundary-networks)
+  - [Tungsten recrystallization](Material-Model-Descriptions.md#tungsten-recrystallization)
+  - [Fracture and fragmentation](Material-Model-Descriptions.md#fracture-and-fragmentation)
+- Continua
+  - [Liquid-metal cathode](Material-Model-Descriptions.md#liquid-metal-cathode)
+  - [Fusion blanket](Material-Model-Descriptions.md#fusion-blanket)
+  - [First-wall creep-fatigue life](Material-Model-Descriptions.md#first-wall-creep-fatigue-life)
+  - [Hypersonic leading edge](Material-Model-Descriptions.md#hypersonic-leading-edge)
+  - [Pitting corrosion of implants](Material-Model-Descriptions.md#pitting-corrosion-of-implants)
+  - [Grain growth by phase field](Material-Model-Descriptions.md#grain-growth-by-phase-field)
+  - [Grain growth by Monte Carlo](Material-Model-Descriptions.md#grain-growth-by-monte-carlo)
+  - [Solidification](Material-Model-Descriptions.md#solidification)
+  - [Crystal plasticity](Material-Model-Descriptions.md#crystal-plasticity)
+- Kinetics and Thermodynamics
+  - [Hot-gas corrosion](Material-Model-Descriptions.md#hot-gas-corrosion)
+  - [Liquid-metal corrosion](Material-Model-Descriptions.md#liquid-metal-corrosion)
+  - [Stress corrosion cracking](Material-Model-Descriptions.md#stress-corrosion-cracking)
+  - [Oxide scale growth](Material-Model-Descriptions.md#oxide-scale-growth)
+  - [Zinc transport in the artery wall](Material-Model-Descriptions.md#zinc-transport-in-the-artery-wall)
+  - [Recrystallization kinetics](Material-Model-Descriptions.md#recrystallization-kinetics)
+  - [Phase diagrams](Material-Model-Descriptions.md#phase-diagrams)
+- Microstructure
+  - [Radiation damage](Material-Model-Descriptions.md#radiation-damage)
+  - [Radiation damage in space](Material-Model-Descriptions.md#radiation-damage-in-space)
+  - [Mechanical properties](Material-Model-Descriptions.md#mechanical-properties)
+  - [Zirconium mechanical properties](Material-Model-Descriptions.md#zirconium-mechanical-properties)
+  - [Dislocation dynamics](Material-Model-Descriptions.md#dislocation-dynamics)
+  - [Properties from material reports](Material-Model-Descriptions.md#properties-from-material-reports)
+- Transport
+  - [Plasma heat flux](Material-Model-Descriptions.md#plasma-heat-flux)
+  - [Ion collisions in solids](Material-Model-Descriptions.md#ion-collisions-in-solids)
+
+</details>
+
 <details><summary><b>Animations</b></summary>
 
 - [All animations](Animations.md)
