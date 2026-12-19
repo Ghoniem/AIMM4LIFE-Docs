@@ -19,7 +19,9 @@ The stages R0 to R25 are built (the plan's capabilities as built, `sec:capabilit
 - **Geometry and discretization**: the sketcher, the row-driven features, named selections, the lattice branch, and the
   mesh sequence with the meshed component; Gmsh in a separate process by default; every model's meshing on the mesh
   sequences (the meshing plan's M1 to M5).
-- **Material models and Studies**: thirty-two material models in five model groups; each model with a simulation entry
+- **Material models and Studies**: thirty-two material models in five model groups, each of one of three kinds since
+  2.1.45 (six properties models, sixteen microstructure simulations and ten systems;
+  Version 2.1.45); each model with a simulation entry
   has its Study `reference_simulation` with a default case and a lock made on macOS arm64. The Windows x64, Linux x64
   and Colab GPU locks are not made.
 - **The multiscale-multiphysics procedure** and **the simulation layer**: couplings declared as nodes with the run mode
