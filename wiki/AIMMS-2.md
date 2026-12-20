@@ -18,7 +18,9 @@ The stages R0 to R25 are built (the plan's capabilities as built, `sec:capabilit
   store).
 - **Geometry and discretization**: the sketcher, the row-driven features, named selections, the lattice branch, and the
   mesh sequence with the meshed component; Gmsh in a separate process by default; every model's meshing on the mesh
-  sequences (the meshing plan's M1 to M5).
+  sequences (the meshing plan's M1 to M5). Since 2.1.55 a model document says a load as a function of position, a
+  material per region with factors on its records, and the form of a thermal expansion
+  (Version 2.1.55).
 - **Material models and Studies**: thirty-two material models in five model groups, each of one of three kinds since
   2.1.45 (six properties models, sixteen microstructure simulations and ten systems;
   Version 2.1.45); the first properties model, the mean-field cluster dynamics of EUROFER 97,
