@@ -22,7 +22,8 @@ The stages R0 to R25 are built (the plan's capabilities as built, `sec:capabilit
 - **Material models and Studies**: thirty-two material models in five model groups, each of one of three kinds since
   2.1.45 (six properties models, sixteen microstructure simulations and ten systems;
   Version 2.1.45); the first properties model, the mean-field cluster dynamics of EUROFER 97,
-  callable at a material point since 2.1.47 (Version 2.1.47); each model with a simulation entry
+  callable at a material point since 2.1.47 (Version 2.1.47), its loops read by the
+  dislocation-density law since 2.1.53 (Version 2.1.53); each model with a simulation entry
   has its Study `reference_simulation` with a default case and a lock made on macOS arm64. The Windows x64, Linux x64
   and Colab GPU locks are not made.
 - **The multiscale-multiphysics procedure** and **the simulation layer**: couplings declared as nodes with the run mode
