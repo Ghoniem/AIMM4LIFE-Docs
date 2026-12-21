@@ -20,7 +20,9 @@ The stages R0 to R25 are built (the plan's capabilities as built, `sec:capabilit
   mesh sequence with the meshed component; Gmsh in a separate process by default; every model's meshing on the mesh
   sequences (the meshing plan's M1 to M5). Since 2.1.55 a model document says a load as a function of position, a
   material per region with factors on its records, and the form of a thermal expansion
-  (Version 2.1.55).
+  (Version 2.1.55); since 2.1.58 a region's material carries its own law, the dislocation-density
+  point takes a set of the mean-field model by its name with its temperature laws, and the structure reads the heat
+  march's history (Version 2.1.58).
 - **Material models and Studies**: thirty-two material models in five model groups, each of one of three kinds since
   2.1.45 (six properties models, sixteen microstructure simulations and ten systems;
   Version 2.1.45); the first properties model, the mean-field cluster dynamics of EUROFER 97,
