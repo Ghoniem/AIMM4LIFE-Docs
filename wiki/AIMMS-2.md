@@ -29,7 +29,9 @@ The stages R0 to R25 are built (the plan's capabilities as built, `sec:capabilit
   callable at a material point since 2.1.47 (Version 2.1.47), its loops read by the
   dislocation-density law since 2.1.53, as an obstacle term of their own since 2.1.54
   (Version 2.1.54), stopped gracefully inside a step and the content leaving its size axis counted
-  since 2.1.57 (Version 2.1.57); each model with a simulation entry
+  since 2.1.57 (Version 2.1.57), its axis doubled as the content reaches its end, its narrow last bin
+  merged, the dense solver on the analytic Jacobian by default and its exported size distributions holding its content
+  since 2.1.59 (Version 2.1.59); each model with a simulation entry
   has its Study `reference_simulation` with a default case and a lock made on macOS arm64. The Windows x64, Linux x64
   and Colab GPU locks are not made.
 - **The multiscale-multiphysics procedure** and **the simulation layer**: couplings declared as nodes with the run mode
