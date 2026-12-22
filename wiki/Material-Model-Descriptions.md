@@ -541,9 +541,7 @@ The defects inside the material, and the mechanical properties they set.
 cavities with helium, and the swelling they cause, as averages over the material. The main study is EUROFER 97 steel
 under a fission or fusion neutron spectrum, on a network of half a million reactions solved by fast stiff solvers. At
 5 dpa the loop density and size fall inside the ranges measured on this steel, and swelling stays below the measured
-bound. Either study can be advanced step by step at one material point under a temperature and a dose rate, for
-another model to read its loops (zirconium: its a-loops and c-loops, with no declared range of validity and a fit
-not yet remade after its atomic volume was corrected).
+bound.
 
 **Where it applies.** Steels for fusion and fission reactors: the effect of dose, temperature, dose rate and helium;
 supplying irradiation obstacles to the hardening and dislocation models.
