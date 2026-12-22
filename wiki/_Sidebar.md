@@ -79,7 +79,6 @@
   - [Fragmentation of a compressed disk, second](https://drive.google.com/file/d/12u-5eS78tYpba2FdlKkKcsPEIG4IuL4c/view?usp=drive_link)
   - [Shattering of a compressed disk](https://drive.google.com/file/d/10jOCb1IhyPZpvqGb5MfTCppAMovr98Ac/view?usp=drive_link)
   - [A disk with many fragments](https://drive.google.com/file/d/10O7q0HYUxCwjB485M1_hmPa13y0xgYuA/view?usp=drive_link)
-  - [Splitting by a dominant crack](https://drive.google.com/file/d/1WtjzboSKAvZGz9CbkmuxxJ8Yx2tgqsAg/view?usp=drive_link)
   - [Splitting crack](https://drive.google.com/file/d/1IjFpKk8OQoo47Coru8cq3REXi5rBW89v/view?usp=drive_link)
   - [Thermal shock](https://drive.google.com/file/d/1CTvjXPeOb7uNZn8RAwjTEc3HmomUh1lM/view?usp=drive_link)
 - [Material science](Animations.md#material-science)
