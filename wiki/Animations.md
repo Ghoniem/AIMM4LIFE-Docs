@@ -44,9 +44,9 @@ the code; the version pages 1.7.3 to 1.7.7 describe the removed movies, which re
 |-------|---------------|
 | [Pebble-bed compaction](https://drive.google.com/file/d/1o22XvyF1Pyd5LsM9oDBqOiQEh3JhmJtJ/view?usp=drive_link) | 100 deformable Li4SiO4 pebbles pressed by a piston to 15 % axial strain, 23 of them breaking into 46 fragments, coloured by mean stress while the camera turns about 300 degrees around the die |
 | [Pebble-bed compaction](https://drive.google.com/file/d/1-DC4XgXc5ZdSzu4g8fPDRWazDGicNnWH/view?usp=drive_link) | 200 rigid pebbles pressed to 4.5 %, 18 breaking, turbo stress and the live curve |
-| [Pebble bed](https://drive.google.com/file/d/1i0GCwDuFnbSpGSxCK165X3AAxeMTVj87/view?usp=drive_link) | in the Drive folder only (`04_pebble_bed.mp4`, 27.6 MB) |
-| [Die compaction](https://drive.google.com/file/d/1zjkbBHAcmpYPKmmwLYsCuld4ecLn9Zye/view?usp=drive_link) | in the Drive folder only (`die_compaction.mp4`, 3.2 MB) |
-| [Heated bed](https://drive.google.com/file/d/1mIswlGGHzXCoI24do_SYWAudt3nwsGUg/view?usp=drive_link) | in the Drive folder only (`heated_bed.mp4`, 2.9 MB) |
+| [Pebble bed](https://drive.google.com/file/d/1i0GCwDuFnbSpGSxCK165X3AAxeMTVj87/view?usp=drive_link) | a packed bed of spheres in a glass die pressed to 3.8 % strain (13.6 MPa), the loaded pebbles glowing; rendered in Houdini (Karma) from the packed-particle network's run (in the Drive folder only) |
+| [Die compaction](https://drive.google.com/file/d/1zjkbBHAcmpYPKmmwLYsCuld4ecLn9Zye/view?usp=drive_link) | 300 Li4SiO4 spheres pressed by a piston in a die, half cut away, colored by each particle's mean stress as the bed locks up (in the Drive folder only) |
+| [Heated bed](https://drive.google.com/file/d/1mIswlGGHzXCoI24do_SYWAudt3nwsGUg/view?usp=drive_link) | a bed of spheres heated from below at 800 K, an octant cut away, the temperature rising up through the bed over about 20 s (in the Drive folder only) |
 
 The run recorded 31 states and the frames between them are interpolated; the scripts that made it sit
 beside it in `visualization/animations/`.
@@ -58,8 +58,8 @@ beside it in `visualization/animations/`.
 | [Plain weave, 0/90 layup, in tension](https://drive.google.com/file/d/1r7eBwKsnNtDZj9GfghYQNoXK4p2_UE2u/view?usp=drive_link) | the same in two plies at 0 and 90 degrees, the second shedding load as the first breaks |
 | [Layer-to-layer interlock, with its conduction](https://drive.google.com/file/d/1MOZc4Ax3QjLhpCVctSdHDd2Tgfsw6Yp3/view?usp=drive_link) | an interlock coupon inside a drawn matrix, with the thermal conductivity and the electrical resistance along the load traced beside it as the load rises and sheds |
 | [A woven coupon to failure](https://drive.google.com/file/d/1AzjTTCBUvKKFNSIZ-45vZtxJEch6GUlb/view?usp=drive_link) | a one-ply plain weave pulled until it fails, damage colors, turning |
-| [Composites](https://drive.google.com/file/d/1NesKMXN7mcicQfMyPU7QiYZf0FQEDpGC/view?usp=drive_link) | in the Drive folder only (`composites.mp4`, 7.9 MB) |
-| [Woven coupon damage](https://drive.google.com/file/d/1vUUzi1lhemKcBxCcArBVhhGsw6R4DW3A/view?usp=drive_link) | in the Drive folder only (`05_woven_coupon_damage.mp4`, 12.4 MB) |
+| [Composites](https://drive.google.com/file/d/1NesKMXN7mcicQfMyPU7QiYZf0FQEDpGC/view?usp=drive_link) | a woven composite pulled to 5.4 % strain (displacements magnified ten times): broken yarn cores in red, folded pieces drawn as tubes, and the conduction along the load falling beside it as 38 beams break (in the Drive folder only) |
+| [Woven coupon damage](https://drive.google.com/file/d/1vUUzi1lhemKcBxCcArBVhhGsw6R4DW3A/view?usp=drive_link) | the woven carbon composite pulled to 3.8 % strain, its yarns separating and the broken beams marked red; rendered in Houdini (Karma) (in the Drive folder only) |
 
 The model is [Woven composite damage network](Woven-Composite-Damage-Network.md). Yarns are
 colored by damage state: intact gray, core broken red.
@@ -95,13 +95,13 @@ cell translucent.
 |-------|---------------|
 | [Crack growth](https://drive.google.com/file/d/1ovyGzSyg-_tWPz9PWpV0zZHaLVbpah2n/view?usp=drive_link) | brittle fracture's reference: the crack network opened over sigma_yy |
 | [Pin-loaded crack growth](https://drive.google.com/file/d/1G6BLBHdrYgdSHc2fMSGSk8GUX2OtcnM9/view?usp=drive_link) | the pin-loaded test of delayed hydride cracking at 250 °C (518 states): the specimen with the growing crack, the hydrogen and the temperature through the cycle, the stress intensity |
-| [Fragmentation of a compressed disk](https://drive.google.com/file/d/1xioWLCx18j7NEbIMqqlmt6DumN7i8PP_/view?usp=drive_link) | in the Drive folder only (`fragmentation_of_compressed disk.mp4`, 2.1 MB) |
-| [Fragmentation of a compressed disk, second](https://drive.google.com/file/d/12u-5eS78tYpba2FdlKkKcsPEIG4IuL4c/view?usp=drive_link) | in the Drive folder only (`fragmentation_of_compressed disk_2.mp4`, 2.7 MB) |
-| [Shattering of a compressed disk](https://drive.google.com/file/d/10jOCb1IhyPZpvqGb5MfTCppAMovr98Ac/view?usp=drive_link) | in the Drive folder only (`shattering_of_compressed_disk.mp4`, 1.8 MB) |
-| [A disk with many fragments](https://drive.google.com/file/d/10O7q0HYUxCwjB485M1_hmPa13y0xgYuA/view?usp=drive_link) | in the Drive folder only (`disk_w_many_fragments.mp4`, 2.3 MB) |
-| [Splitting by a dominant crack](https://drive.google.com/file/d/1WtjzboSKAvZGz9CbkmuxxJ8Yx2tgqsAg/view?usp=drive_link) | in the Drive folder only (`dominant_crack_splitting.mp4`, 2.1 MB) |
-| [Splitting crack](https://drive.google.com/file/d/1IjFpKk8OQoo47Coru8cq3REXi5rBW89v/view?usp=drive_link) | in the Drive folder only (`splitting_crack.mp4`, 2.1 MB) |
-| [Thermal shock](https://drive.google.com/file/d/1CTvjXPeOb7uNZn8RAwjTEc3HmomUh1lM/view?usp=drive_link) | in the Drive folder only (`thermal_shock_1.mp4`, 2.3 MB) |
+| [Fragmentation of a compressed disk](https://drive.google.com/file/d/1xioWLCx18j7NEbIMqqlmt6DumN7i8PP_/view?usp=drive_link) | a compressed disk with a dominant crack at its center among random flaws: the cracks grow (red) and join into a splitting path as the load rises to 25 kN, over sigma_xx on an arcsinh scale, with the fastest tip's speed as a fraction of the Rayleigh speed (in the Drive folder only) |
+| [Fragmentation of a compressed disk, second](https://drive.google.com/file/d/12u-5eS78tYpba2FdlKkKcsPEIG4IuL4c/view?usp=drive_link) | a compressed disk with random flaws under a rising load (6.3 to 15.3 kN): the grown cracks (red) link into splitting paths along the load and branch toward the rim; the source of the Home page's loop (in the Drive folder only) |
+| [Shattering of a compressed disk](https://drive.google.com/file/d/10jOCb1IhyPZpvqGb5MfTCppAMovr98Ac/view?usp=drive_link) | a compressed disk held at 18.7 kN, well above its onset: nearly every flaw grows at once and the network fills the disk within 28 growth steps (in the Drive folder only) |
+| [A disk with many fragments](https://drive.google.com/file/d/10O7q0HYUxCwjB485M1_hmPa13y0xgYuA/view?usp=drive_link) | a disk held at 11.1 kN with the tips moving by their kinetic law at 0.8 to 0.99 of the Rayleigh speed: the network cuts out many fragments (gray) within 5 microseconds (in the Drive folder only) |
+| [Splitting by a dominant crack](https://drive.google.com/file/d/1WtjzboSKAvZGz9CbkmuxxJ8Yx2tgqsAg/view?usp=drive_link) | the same run and frames as *Fragmentation of a compressed disk* above, encoded again (in the Drive folder only) |
+| [Splitting crack](https://drive.google.com/file/d/1IjFpKk8OQoo47Coru8cq3REXi5rBW89v/view?usp=drive_link) | a single central crack in a compressed disk growing along the load axis to both platens and splitting the disk; the frames between growth steps are interpolated (in the Drive folder only) |
+| [Thermal shock](https://drive.google.com/file/d/1CTvjXPeOb7uNZn8RAwjTEc3HmomUh1lM/view?usp=drive_link) | a quenched disk with random flaws: the rim in tension, cracks start at the rim and grow inward and branch over 268 growth steps; sigma_xx on an arcsinh scale (in the Drive folder only) |
 
 The pin-loaded test is the reference example of stress corrosion cracking (see Corrosion and oxidation under Material science).
 
@@ -120,7 +120,7 @@ each with its record (the file's SHA-256, the run's commit and files, the state 
 | [Nozzle throat firing](https://drive.google.com/file/d/1bQokJGN1-uAPmMTEiNrbghCSXNbGGweP/view?usp=drive_link) | the reference firing of the carbon/carbon (G-90 graphite) nozzle throat, 4.0 s at 8.27 MPa and 3000 K (400 states): the insert's half-section with every cell colored by its temperature, the recession and the wall temperature |
 | [Sodium loop wall](https://drive.google.com/file/d/1Ii-9QEz3C4bI6wR1kVeIMQzg5ake9s3R/view?usp=drive_link) | type 316 steel (alloy 3) in the sodium loop STCL-1 through its five exposures to 8000 h (441 states at equal times): the loop's loss and deposition cell by cell, and the depleted layer of the wall |
 | [Cladding oxide and hydrides](https://drive.google.com/file/d/13EEc9UylGVblBxsvIAF8tkTl3tTHQhHX/view?usp=drive_link) | Zircaloy-4 cladding in water for 1461 d and through a shutdown (525 states): the oxide, the hydrogen in solution and in hydrides through the wall with the two solvi, the temperature |
-| [Tungsten polycrystal oxidation](https://drive.google.com/file/d/17cDuBOlFlWeH_0Z1kj3P6OWptZZ8d05u/view?usp=drive_link) | in the Drive folder only (`tungsten_polycrystal_oxidation.mp4`, 5.1 MB) |
+| [Tungsten polycrystal oxidation](https://drive.google.com/file/d/17cDuBOlFlWeH_0Z1kj3P6OWptZZ8d05u/view?usp=drive_link) | the oxidation of a tungsten polycrystal (32 grains in a 0.96 um box, a quarter cut away) in three acts: WO2.72 over WO2 growing from the surface, then WO2 penetrating along the grain boundaries; synthetic inputs, a visualization, not a prediction (in the Drive folder only) |
 
 ### Radiation damage
 
@@ -138,8 +138,8 @@ each with its record (the file's SHA-256, the run's commit and files, the state 
 | [Zn-1Cu solidification (movie C)](https://drive.google.com/file/d/1RUmCfNjaC2q_QsY4dhBz-iJaHGRhV9ox/view?usp=drive_link) | illustrative 2D solidification and copper segregation; 30 s, 30 fps; ends at 99.865% solid, with the full-freezing and original copper-inventory misses retained |
 | [A dendrite growing in three dimensions](https://drive.google.com/file/d/1-X12coz60YXfftucrT_khRnCAXOSi3va/view?usp=drive_link) | stage PE7f of the grand-potential phase field (release 1.2.25, synthetic units): a seed grows into a needle with four fins along the cube axes (k = 0.5, Omega = 0.55, fourfold anisotropy 0.05, the double well); its surface in shiny brass by the interface's composition, turning about the growth axis, beside the tip's speed (steady from t = 1400) and Ivantsov's ratio (1.43, the tip no paraboloid at this coarse width); 121 recorded states with the frames between them interpolated for display (the author's request, 2026-11-18), 60 s; see [Phase equilibria](Phase-Equilibria.md) |
 | [A dendrite growing into a supersaturated liquid](https://drive.google.com/file/d/1uZlj3OhlpLzXaEmXuuF9PDH1foOovi0G/view?usp=drive_link) | benchmark S6 of the grand-potential phase field (release 1.2.23, synthetic units): a seed of a dilute binary alloy (k = 0.5, Omega = 0.55, fourfold anisotropy 0.02) grows into a dendrite with side branches, the solute piling up ahead of the tip; the composition in the laboratory frame with the march's moving window outlined, beside the tip's speed and Ivantsov's ratio, which approaches 1 (1.019 at t = 20000); 601 recorded states, 30 s; see [Phase equilibria](Phase-Equilibria.md) |
-| [Equiaxed solidification](https://drive.google.com/file/d/1XdMLo1haXO84fMwFq7g70K25mg4h0zC4/view?usp=drive_link) | in the Drive folder only (`equiaxed_solidification.mp4`, 11.6 MB) |
-| [Spinodal decomposition](https://drive.google.com/file/d/1zHOcQ977nL_EQZe90e1UaP0ipvWxQMTW/view?usp=drive_link) | in the Drive folder only (`spinodal_decomposition.mp4`, 5.0 MB) |
+| [Equiaxed solidification](https://drive.google.com/file/d/1XdMLo1haXO84fMwFq7g70K25mg4h0zC4/view?usp=drive_link) | equiaxed solidification in synthetic units: nuclei firing in a cooling melt in two (256^2) and three (64^3) dimensions, the grains growing and impinging, the solute rejected into the liquid, and the solid fraction against the lever rule and Scheil-Gulliver (in the Drive folder only) |
+| [Spinodal decomposition](https://drive.google.com/file/d/1zHOcQ977nL_EQZe90e1UaP0ipvWxQMTW/view?usp=drive_link) | spinodal decomposition and coarsening (the Cahn-Hilliard equation, synthetic units) in two and three dimensions at c0 = 0.5 and 0.35, with the structure's mean length against time on a logarithmic clock (in the Drive folder only) |
 
 ### Grain growth and recrystallization
 
@@ -150,8 +150,8 @@ each with its record (the file's SHA-256, the run's commit and files, the state 
 | [Vertex reference](https://drive.google.com/file/d/1s3sCl-qza5oBbrvJ4i-SijXUq_ro-ttB/view?usp=drive_link) | the reference run of the two-dimensional boundary network, 4 s (a short clip copied from its record, made before the view was set to turn) |
 | [Grain growth in three dimensions](https://drive.google.com/file/d/1vuue-5m-09EWnnF7CykkVNvN5coNHJhi/view?usp=drive_link) | a 96<sup>3</sup> lattice with the far octant cut away so the interior grains show, turning through one revolution while the structure coarsens |
 | [Recrystallization in three dimensions](https://drive.google.com/file/d/1qmxGNScL_XHHEpKyfP6zs3lbc2WKBgTg/view?usp=drive_link) | new grains with no stored energy growing into a deformed matrix of 350 grains, to full recrystallization |
-| [Grain growth, 2D](https://drive.google.com/file/d/1YRS0YM_C72Y-6TP9lVdq0gTJhr0e-YhB/view?usp=drive_link) | in the Drive folder only (`2d-grain_growth.mp4`, 4.0 MB) |
-| [Grain growth, 3D (Houdini)](https://drive.google.com/file/d/1xbWOjRiYdDiCWe8tQ8z_58vjRMat9hIQ/view?usp=drive_link) | in the Drive folder only (`3d_grain_growth_houdini.mp4`, 45.8 MB) |
+| [Grain growth, 2D](https://drive.google.com/file/d/1YRS0YM_C72Y-6TP9lVdq0gTJhr0e-YhB/view?usp=drive_link) | a two-dimensional grain network coarsening from 330 to 88 grains as the small grains shrink and vanish (in the Drive folder only) |
+| [Grain growth, 3D (Houdini)](https://drive.google.com/file/d/1xbWOjRiYdDiCWe8tQ8z_58vjRMat9hIQ/view?usp=drive_link) | grain growth in a cube of 96^3 sites by the stochastic lattice model, lattice time 100 to 900, the grains coarsening; rendered in Houdini (Karma) (in the Drive folder only) |
 
 The models are [Polycrystal grain dynamics](Polycrystal-Grain-Dynamics.md): the vertex model of the boundary
 network in two dimensions, and the stochastic lattice in three.
@@ -177,8 +177,8 @@ Black markers are particles; blue markers are boundary coordinates. These local 
 | [Zinc stent break-up under pitting](https://drive.google.com/file/d/12JzB6jtsRcgO4zuuVcDyX90Uu1ZebA-9/view?usp=drive_link) | seed 1 carried past the stop to 36 months with the corrosion state alone (geometry frozen), broken elements not drawn; the same path |
 | [Zinc stent deployment](https://drive.google.com/file/d/1ODPPHNQ7K0xbQo54WXKgKipbSi5MNBrl/view?usp=drive_link) | crimp, insertion, expansion against the artery and recoil (450 increments), 20 s, turning |
 | [Stent design gallery](https://drive.google.com/file/d/1_3CWLXGBnE1gjhKzX8gkseQyfeqy4i2z/view?usp=drive_link) | the gallery's stent designs one after another with their names, patterns and sizes |
-| [Zinc stent corrosion life](https://drive.google.com/file/d/1JbTt--3MWrPPE7fOsfUnUzYKINXVgfsc/view?usp=drive_link) | in the Drive folder only (`02_zinc_stent_corrosion_life.mp4`, 91.7 MB) |
-| [Zinc stent break-up under pitting, shorter cut](https://drive.google.com/file/d/1aU0aXQL1WvJPxnq_8f9TbfwsvvKIwzzS/view?usp=drive_link) | in the Drive folder only (`03_zinc_stent_pitting_breakup.mp4`, 3.0 MB) |
+| [Zinc stent corrosion life](https://drive.google.com/file/d/1JbTt--3MWrPPE7fOsfUnUzYKINXVgfsc/view?usp=drive_link) | the zinc stent in a cut-open artery wall over its corrosion life to month 33, the struts thinning (29 % of the metal left at month 18); rendered in Houdini (Karma), the frames between computed states interpolated for display (in the Drive folder only) |
+| [Zinc stent break-up under pitting, shorter cut](https://drive.google.com/file/d/1aU0aXQL1WvJPxnq_8f9TbfwsvvKIwzzS/view?usp=drive_link) | the zinc stent under pitting corrosion from month 6 to 33, the struts fading as the metal is lost (3.5 % left) and 142 of 236 segments breaking (in the Drive folder only) |
 
 **Make your own (1.0.12).** Any run whose model declares an animation can be made into a movie: *Animate* in the GUI,
 or ask AIMMS ("make a movie of 3D grain growth"); a printed lattice can be previewed without loading, turning and
@@ -198,10 +198,10 @@ flown through (*Lattice preview*). See Version 1.0.12.
 | [Kelvin lattice crushed, with contact](https://drive.google.com/file/d/10Z5CYC01pckoC_G78G3RTglW2ACMPbrI/view?usp=drive_link) | the same lattice with strut contact, to the same axes: a higher peak and more broken struts, stopping at 10.75 % when a perturbed fracture avalanche defeats the solver |
 | [A sandwich-graded lattice, turned and flown through](https://drive.google.com/file/d/15-g_Kt0TdpfOSy6LI897P7SadpumnWpz/view?usp=drive_link) | a 5x5x5 Kelvin lattice, no loading: one revolution, then a flythrough between the struts |
 | [A grain-edge foam compressed](https://drive.google.com/file/d/1vvZ48WwO4vYbVzfoTMbGvPnpuY6xKYSW/view?usp=drive_link) | a 16-grain Kelvin foam of 316L compressed to 10 %, its solid colored by damage state, turning |
-| [Printed lattice deformation](https://drive.google.com/file/d/1hWIJNYz00pX_WuEKTbr7OgDcFOUJd51u/view?usp=drive_link) | in the Drive folder only (`07_printed_lattice_deformation.mp4`, 30.0 MB) |
-| [Lattice impact, patch strike](https://drive.google.com/file/d/1oYKpdoCSBjLE52_-3kmM9Y4aRu4dsTGb/view?usp=drive_link) | in the Drive folder only (`06_lattice_impact_patch_strike.mp4`, 15.6 MB) |
-| [Foam deformation](https://drive.google.com/file/d/1fOL8ywEISQ5syXAPvVztK0EYqdHXYSur/view?usp=drive_link) | in the Drive folder only (`08_foam_deformation.mp4`, 19.5 MB) |
-| [Deformation](https://drive.google.com/file/d/1Wnps8DUPwqrzmmjoNEdHlxrwNCJnjbxH/view?usp=drive_link) | in the Drive folder only (`deformation.mp4`, 27.3 MB) |
+| [Printed lattice deformation](https://drive.google.com/file/d/1hWIJNYz00pX_WuEKTbr7OgDcFOUJd51u/view?usp=drive_link) | a printed Kelvin lattice pulled to 1.35 % strain, the yielded struts glowing as 64 of them break; rendered in Houdini (Karma) (in the Drive folder only) |
+| [Lattice impact, patch strike](https://drive.google.com/file/d/1oYKpdoCSBjLE52_-3kmM9Y4aRu4dsTGb/view?usp=drive_link) | a printed tungsten lattice (16 x 8 x 8 mm) struck on a 4 mm patch of its top face: the stress wave through the struts (compression orange, tension blue) over 5 microseconds, with the energy in the lattice and the force on the clamped base (in the Drive folder only) |
+| [Foam deformation](https://drive.google.com/file/d/1fOL8ywEISQ5syXAPvVztK0EYqdHXYSur/view?usp=drive_link) | the grain-edge foam compressed to 9 % strain, its yielded ligaments glowing, none broken; rendered in Houdini (Karma) (in the Drive folder only) |
+| [Deformation](https://drive.google.com/file/d/1Wnps8DUPwqrzmmjoNEdHlxrwNCJnjbxH/view?usp=drive_link) | a diamond lattice of 5 x 5 x 5 cells pulled to 4.5 % strain, its struts turning from intact to yielded, the stress-strain curve beside it reaching a plateau near 4.6 MPa (in the Drive folder only) |
 
 The model is [Printed lattices](Printed-Lattices.md). Struts are colored by
 damage state -- intact gray, yielded yellow -- and a broken strut is drawn as an empty gap. Its failure
@@ -227,7 +227,7 @@ compression holds a 17.5 MPa peak and then collapses by yielding with a fifth as
 | [A train of Century pulses, flowing lithium](https://drive.google.com/file/d/1UVNSAwZJWFA030kL0TBM8mLSelwhfoMV/view?usp=drive_link) | stage C6's coupled train (release 1.6.7) with the lithium flowing: the leading pulses resolved, the warm-up under the pulses' mean flux, the pulses at the periodic state and the cooling, each frame the nearest recorded state; 30 s; see [Cathode model](Cathode-Model.md) |
 | [A train of Century pulses, stopped flow](https://drive.google.com/file/d/1ULEjZC-_F5V8pxYQRc60YdQ9_ccTNuAG/view?usp=drive_link) | the same flat view of the stopped-flow train of R16 (b) (173 of the run's 211 recorded states shown); 30 s; see [Cathode model](Cathode-Model.md) |
 | [The stopped-flow train in three dimensions](https://drive.google.com/file/d/1pF_uUbi5fQVMFijbJbZwdDfVDWMvOY22/view?usp=drive_link) | 90 s in four acts on the train's phases, in the full-story movie's heat style on a quarter cutaway, colored by the rise above the state before the train on one log scale (0.001 to 1000 K), with a side panel of the named points and the periodic measure per pulse: the leading pulses resolved (23 s); the warm-up under the pulses' mean flux (25 s, a smooth heating, not resolved pulses); the pulses at the periodic state (25 s); the cooling (17 s). Nothing is interpolated; the structural results are not shown; see [Cathode model](Cathode-Model.md) |
-| [The cathode in five acts, the Drive's cut](https://drive.google.com/file/d/19r99vWp9bMjyAopvRRljM9HKfsNlYu1-/view?usp=drive_link) | in the Drive folder only (`cathode_full_story.mp4`, 57.1 MB); the repository's file of the same name is 26.8 MB |
+| [The cathode in five acts, the Drive's cut](https://drive.google.com/file/d/19r99vWp9bMjyAopvRRljM9HKfsNlYu1-/view?usp=drive_link) | the liquid-lithium cathode in four acts over 150 s, from the assembly of its five pieces through the nose's lithium film under the FuZE pulse to the heat of the pulse through the assembly (in the Drive folder only); the repository's file of the same name is 26.8 MB |
 
 ### The fusion blanket
 
@@ -242,7 +242,7 @@ compression holds a 17.5 MPa peak and then collapses by yielding with a fifth as
 |-------|---------------|
 | [The hypersonic leading edge, option B, Mach 5](https://drive.google.com/file/d/1ScIJk16ujJYl0i__dse_ur9YhKHqdteY/view?usp=drive_link) and [Mach 10](https://drive.google.com/file/d/1xv4AhmTo6Sbo96tTYnxsZQXdHwJ25lDj/view?usp=drive_link) | 210 s in five acts (1.12.10): the coarse vehicle and option B's printed tungsten cartridge assembled; the lithium filling the cartridge's own liquid regions by stage H6's fill march; the aerodynamic load and the lithium's evaporation on the nose; the heat of the 130 s exposure, cooled against dry to 40 s, the lithium colored by its recorded temperatures; the structural response of stage H7 (von Mises stress, the displacement magnified 20 times, the yield ratio, the struts' forces); the central span section |
 | [The hypersonic leading edge, option A, Mach 5](https://drive.google.com/file/d/1SnsNd69nyrNs7cTJ1KBn30EbLTlpobtH/view?usp=drive_link) and [Mach 10](https://drive.google.com/file/d/1Z6ea53lD1-Xl-FGsCgQAjiM2D0eRVMeO/view?usp=drive_link) | 144 s in three acts (1.12.10): the coarse vehicle assembled, its coated carbon-carbon nose leading edge cut; stage H5's heat over the 130 s exposure; stage H7's structural response (the stress index, the coating's strain over its limit, the displacement magnified 40 times, the spanwise stress) |
-| [Hypersonic nose, Mach 10](https://drive.google.com/file/d/1EHE8nwCGZsHmkk_SmrvctkFpkFUZzWjd/view?usp=drive_link) | in the Drive folder only (`01_hypersonic_nose_mach_10_smoke.mp4`, 4.7 MB) |
+| [Hypersonic nose, Mach 10](https://drive.google.com/file/d/1EHE8nwCGZsHmkk_SmrvctkFpkFUZzWjd/view?usp=drive_link) | the printed tungsten leading edge at Mach 10 (33.8 km, 3,061 m/s), the metal heating to about 1430 K over 120 s, with a synthetic schlieren of the gas; the gas, the lithium vapor and the glow are estimated for display (in the Drive folder only) |
 
 ## How they are made
 
