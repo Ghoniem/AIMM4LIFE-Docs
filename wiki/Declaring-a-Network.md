@@ -301,7 +301,7 @@ Each material model that runs on the engine keeps its declaration in its own `mo
 | mean-field grain growth | `material_models/networks/polycrystal_boundary_network_vertex_dynamics/model/mean_field_grain_growth.py` |
 | crack networks | `material_models/networks/brittle_fracture/model/network_declaration.py` |
 | woven composite (fiber bundle, heat conduction) | `material_models/networks/woven_carbon_composite_damage_network/model/network_declaration.py` |
-| Z-pinch heat flux | `material_models/transport/z_pinch_heat_flux_model/model/network_declaration.py` |
+| Z-pinch heat flux | `systems/z_pinch_heat_flux_model/model/network_declaration.py` |
 
 To add one, see [Adding a material model](Adding-a-Material-Model.md).
 

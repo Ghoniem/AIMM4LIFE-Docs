@@ -1,6 +1,6 @@
 # Hypersonic leading edge
 
-`material_models/continua/hypersonic_leading_edge/` · class [Aerospace structures](Aerospace-Structures.md) ·
+`systems/hypersonic_leading_edge/` · class [Aerospace structures](Aerospace-Structures.md) ·
 plan: the Overleaf project `6afb38b746562e5a870e5f54` (copy in `docs/development_plans/hypersonic_leading_edge/source/`)
 
 Thermal and structural simulations of the nose leading edge of a vehicle based on the X-43A, at Mach 5, 8 and 10 at the
@@ -99,4 +99,4 @@ constant dynamic pressure of 1000 lb/ft^2, each a step load held 130 s:
 H0 = 1.12.0 the skeleton and inputs (built); H1 = 1.12.1 the coarse vehicle and option A's cartridge (built); H2 = 1.12.2 the answers H-D35 to H-D40, the ballast and option B's cartridge (built);
 H3 = 1.12.3 the alternating loop (H-D44), the sections, meshes and networks (built); H-D45 = 1.12.4 the perforated skin over the lattice (built); H4 = 1.12.5 the aerothermal loads (built); H5 = 1.12.6 option A's thermal march (built: 1031, 1724 and 2185 K at Mach 5, 8 and 10, Version 1.12.6); H6 = 1.12.7 option B's lithium loop and its coupled march (built: the loop sized and filled, the stagnation band
 dry 1133, 2039 and 2642 K at 40 s and cooled 679, 1035 and 1334 K at 2 s, Version 1.12.7); H-D53 = 1.12.8 the coupled Newton march of the solid and the lithium (built: the cooled marches to 130 s, the band 1048, 1328 and 1432 K at Mach 5, 8 and 10, Version 1.12.8); H7 = 1.12.9 the structural response (built: H7 = 1.12.9 the structural response (Version 1.12.9: option B's largest von Mises 148, 305 and 332 MPa at Mach 5, 8 and 10, yield ratio up to 0.89, its struts yielding in bending in the linear model; option A's index up to 0.33, its coating beyond its strain limit in compression), Version 1.12.9); H8 = 1.12.10 the failure assessment, the comparison, the card and each option's
-full-story movie by the cathode's script and act sequence (H-D29); the movies built (Version 1.12.10: option B in five acts and option A in three at Mach 5 and 10, in `visualization/animations/continua/hypersonic_leading_edge/`), the rest open.
+full-story movie by the cathode's script and act sequence (H-D29); the movies built (Version 1.12.10: option B in five acts and option A in three at Mach 5 and 10, in `visualization/animations/systems/hypersonic_leading_edge/`), the rest open.

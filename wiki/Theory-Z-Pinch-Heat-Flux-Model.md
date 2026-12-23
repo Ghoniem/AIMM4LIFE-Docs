@@ -1,6 +1,6 @@
 # Z-pinch heat flux model: theory
 
-The model describes a circuit-driven Z-pinch plasma column and the heat flux and erosion it delivers to the cathode. The discharge circuit drives a radially compressing plasma column, and the computed plasma state supplies a Bohm-sheath heat flux and a material-dependent erosion estimate. There are two model families. The **lumped compression model** has one radius, line densities and two temperatures. The **axial finite-volume model** resolves cells between the anode and the cathode around a common current. The model page is [Z-pinch heat flux model](Z-Pinch-Heat-Flux-Model.md); the code is `material_models/transport/z_pinch_heat_flux_model/`. The equations are those of the frozen source, ZapRepo `HeatFluxModel/` at `8352c90`. This page follows the technical documentation `docs/Papers/z_pinch_heat_flux_model/z_pinch_heat_flux_model.tex`, which states that its equations describe the physical terms only: the source's floors, bounds, derivative guards and conditional branches are kept in the executable specification (`model/compression_solver.py`, `model/axial_solver.py`) and are not written out here.
+The model describes a circuit-driven Z-pinch plasma column and the heat flux and erosion it delivers to the cathode. The discharge circuit drives a radially compressing plasma column, and the computed plasma state supplies a Bohm-sheath heat flux and a material-dependent erosion estimate. There are two model families. The **lumped compression model** has one radius, line densities and two temperatures. The **axial finite-volume model** resolves cells between the anode and the cathode around a common current. The model page is [Z-pinch heat flux model](Z-Pinch-Heat-Flux-Model.md); the code is `systems/z_pinch_heat_flux_model/`. The equations are those of the frozen source, ZapRepo `HeatFluxModel/` at `8352c90`. This page follows the technical documentation `docs/Papers/z_pinch_heat_flux_model/z_pinch_heat_flux_model.tex`, which states that its equations describe the physical terms only: the source's floors, bounds, derivative guards and conditional branches are kept in the executable specification (`model/compression_solver.py`, `model/axial_solver.py`) and are not written out here.
 
 ## State and variables
 
@@ -198,7 +198,7 @@ The Century axial lock uses the frozen workbook defaults on 50 cells. The values
 
 ## Verification
 
-Tests are in `validation/tests/transport/z_pinch_heat_flux_model/`, and references in its `reference/`.
+Tests are in `validation/tests/systems/z_pinch_heat_flux_model/`, and references in its `reference/`.
 
 | Test | What it checks | Reference, tolerance |
 |---|---|---|

@@ -211,7 +211,7 @@ Reports: `docs/Papers/polycrystal_boundary_network_vertex_dynamics/` (stages 1 a
 
 ## Z-pinch heat flux model
 
-`transport/z_pinch_heat_flux_model`; frozen source at `8352c90`. See
+`systems/z_pinch_heat_flux_model`; frozen source at `8352c90`. See
 [Z-pinch heat flux model](Z-Pinch-Heat-Flux-Model.md).
 
 | Case | Reference | Result |

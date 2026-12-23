@@ -161,14 +161,6 @@ The papers, technical reports, simulation reports, manual, case studies and pres
 
 - [Zinc stent life](../media/simulations/reports/bio_implants/zinc_stent_life/zinc_stent_life.pdf)
 
-### Continua / Cathode design
-
-- [Cathode design](../media/simulations/reports/continua/cathode_design/cathode_design.pdf)
-
-### Continua / Fusion blanket
-
-- [Fusion blanket](../media/simulations/reports/continua/fusion_blanket/fusion_blanket.pdf)
-
 ### Continua / Polycrystal phase field dynamics
 
 - [Polycrystal phase field dynamics](../media/simulations/reports/continua/polycrystal_phase_field_dynamics/polycrystal_phase_field_dynamics.pdf)
@@ -189,14 +181,6 @@ The papers, technical reports, simulation reports, manual, case studies and pres
 
 - [Computed phase diagrams](../media/simulations/reports/kinetics_and_thermodynamics/computed_phase_diagrams/computed_phase_diagrams.pdf)
 
-### Kinetics and thermodynamics / Gas phase corrosion
-
-- [Gas phase corrosion](../media/simulations/reports/kinetics_and_thermodynamics/gas_phase_corrosion/gas_phase_corrosion.pdf)
-
-### Kinetics and thermodynamics / Liquid metal corrosion
-
-- [Liquid metal corrosion](../media/simulations/reports/kinetics_and_thermodynamics/liquid_metal_corrosion/liquid_metal_corrosion.pdf)
-
 ### Kinetics and thermodynamics / Oxide scale growth
 
 - [Oxide scale growth](../media/simulations/reports/kinetics_and_thermodynamics/oxide_scale_growth/oxide_scale_growth.pdf)
@@ -204,10 +188,6 @@ The papers, technical reports, simulation reports, manual, case studies and pres
 ### Kinetics and thermodynamics / Recrystallization kinetics network
 
 - [Recrystallization kinetics network](../media/simulations/reports/kinetics_and_thermodynamics/recrystallization_kinetics_network/recrystallization_kinetics_network.pdf)
-
-### Kinetics and thermodynamics / Stress corrosion cracking
-
-- [Stress corrosion cracking](../media/simulations/reports/kinetics_and_thermodynamics/stress_corrosion_cracking/stress_corrosion_cracking.pdf)
 
 ### Microstructure / Discrete DD
 
@@ -253,17 +233,37 @@ The papers, technical reports, simulation reports, manual, case studies and pres
 
 - [Woven carbon composite damage network](../media/simulations/reports/networks/woven_carbon_composite_damage_network/woven_carbon_composite_damage_network.pdf)
 
-### Networks / Zinc stent network
+### Systems / Cathode design
 
-- [Zinc stent network](../media/simulations/reports/networks/zinc_stent_network/zinc_stent_network.pdf)
+- [Cathode design](../media/simulations/reports/systems/cathode_design/cathode_design.pdf)
+
+### Systems / Fusion blanket
+
+- [Fusion blanket](../media/simulations/reports/systems/fusion_blanket/fusion_blanket.pdf)
+
+### Systems / Gas phase corrosion
+
+- [Gas phase corrosion](../media/simulations/reports/systems/gas_phase_corrosion/gas_phase_corrosion.pdf)
+
+### Systems / Liquid metal corrosion
+
+- [Liquid metal corrosion](../media/simulations/reports/systems/liquid_metal_corrosion/liquid_metal_corrosion.pdf)
+
+### Systems / Stress corrosion cracking
+
+- [Stress corrosion cracking](../media/simulations/reports/systems/stress_corrosion_cracking/stress_corrosion_cracking.pdf)
+
+### Systems / Z pinch heat flux model
+
+- [Z pinch heat flux model](../media/simulations/reports/systems/z_pinch_heat_flux_model/z_pinch_heat_flux_model.pdf)
+
+### Systems / Zinc stent network
+
+- [Zinc stent network](../media/simulations/reports/systems/zinc_stent_network/zinc_stent_network.pdf)
 
 ### Transport / Binary collision cascades
 
 - [Binary collision cascades](../media/simulations/reports/transport/binary_collision_cascades/binary_collision_cascades.pdf)
-
-### Transport / Z pinch heat flux model
-
-- [Z pinch heat flux model](../media/simulations/reports/transport/z_pinch_heat_flux_model/z_pinch_heat_flux_model.pdf)
 
 ## User manual
 

@@ -79,7 +79,7 @@ It configures CMake once, builds incrementally, and starts each executable once 
 | `networks/brittle_fracture` | Eigen, pybind11, OpenMP |
 | `networks/polycrystal_boundary_network_vertex_dynamics` | pybind11 |
 | `continua/polycrystal_stochastic_lattice_dynamics` | pybind11, OpenMP |
-| `transport/z_pinch_heat_flux_model` | SUNDIALS, OpenMP |
+| `systems/z_pinch_heat_flux_model` | SUNDIALS, OpenMP |
 
 The solver library's own C++ (the CVODE driver, MFEM finite elements, boundary elements, compiled Gillespie and tau-leaping) is built the same way. The top-level `CMakeLists.txt` has one option per component: `AIMMS_BUILD_CVODE`, `AIMMS_BUILD_MFEM`, `AIMMS_BUILD_GEOMETRY`, `AIMMS_BUILD_BEM`, `AIMMS_BUILD_STOCHASTIC`, `AIMMS_BUILD_DD`, `AIMMS_BUILD_CABI`, `AIMMS_BUILD_VERTEX_DYNAMICS`, `AIMMS_BUILD_STOCHASTIC_LATTICE`, `AIMMS_BUILD_TESTS`, and `AIMMS_ENABLE_KOKKOS` (off by default). CI configures and builds it with every component OFF.
 

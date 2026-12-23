@@ -123,7 +123,7 @@ Models import `solvers.*` (and `geometry.*`), never the engine shims; `validatio
 | `microstructure/mean_field_dislocation_density` | its own C++ CVODE solvers (`creep_solver.cpp`, `viscoplasticity_solver.cpp`); `StiffOdeIntegration` for the declared network |
 | `networks/polycrystal_boundary_network_vertex_dynamics` | `deterministic/event_driven/vertex_march` (C++ compiled into `vertex_dynamics_kernels`) |
 | `continua/polycrystal_stochastic_lattice_dynamics` | `stochastic/monte_carlo/lattice_march` (C++ compiled into `lattice_dynamics_kernels`) |
-| `transport/z_pinch_heat_flux_model` | its own C++ SUNDIALS solvers (`zpinch_solver`, `zpinch1d_solver`) |
+| `systems/z_pinch_heat_flux_model` | its own C++ SUNDIALS solvers (`zpinch_solver`, `zpinch1d_solver`) |
 
 The zirconium, z-pinch and material-point CVODE drivers are to move onto the shared driver later; their locks are bit for bit. `stochastic.hybrid`, `ode.rosenbrock` and `map_iteration` have no model user beyond the engine's own formulations and tests.
 

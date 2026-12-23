@@ -1,7 +1,7 @@
 # Fusion blanket
 
-`material_models/continua/fusion_blanket/`
-(package `material_models.continua.fusion_blanket`)
+`systems/fusion_blanket/`
+(package `systems.fusion_blanket`)
 
 Class: [Fusion structures](Fusion-Structures.md). Status: since 1.8.0 the plan (stages B0 to B5) and the
 inboard mid-plane section as a parametric solid model in two designs; since 1.8.4 **the plan is
@@ -102,7 +102,7 @@ Volumes in liters, solids in parentheses:
 | box (mm) | 2693.236 to 3500, +-676.092, +-3500 | 2546.119 to 3500, +-676.092, +-3500 |
 
 ```python
-from material_models.continua.fusion_blanket.model import inboard_segment_solid_model
+from systems.fusion_blanket.model import inboard_segment_solid_model
 from material_models.classes.fusion_structures import section_parameters
 
 built = inboard_segment_solid_model.build_segment(section_parameters.load_design("reference_design"))
@@ -112,7 +112,7 @@ inboard_segment_solid_model.write_step_files(built, "step")
 ```
 
 **The assembly movie** (`studies/inboard_assembly_movie.py`, 61.6 s, 1920 x 1080;
-[the movie](../media/visualization/animations/continua/fusion_blanket/inboard_segment_assembly.mp4);
+[the movie](../media/visualization/animations/systems/fusion_blanket/inboard_segment_assembly.mp4);
 [Animations](Animations.md)): on a shortened display segment the inserts, the stagnant and the breeding lead-lithium, the
 channel zone, the manifolds, the side and the top closure arrive in nine steps, each along the machine's axis and
 seating where the built model has it; an exploded view closes; the view pulls back to the full 7 m and ends on the cut at
@@ -159,7 +159,7 @@ Volumes in liters, solids in parentheses:
 | breeding channels, first and second blanket (cm) | 7.7 and 30.1 | 13.7 and 24.1 |
 
 ```python
-from material_models.continua.fusion_blanket.model import outboard_segment_solid_model
+from systems.fusion_blanket.model import outboard_segment_solid_model
 from material_models.classes.fusion_structures import section_parameters
 
 built = outboard_segment_solid_model.build_outboard_segment(section_parameters.load_design("reference_design"))
@@ -185,7 +185,7 @@ at twice the size). The model's document shows them, with the pictures of stage 
 its rows.
 
 **The assembly movie of the outboard segment** (`studies/outboard_assembly_movie.py`, 60.4 s, 1920 x 1080;
-[the movie](../media/visualization/animations/continua/fusion_blanket/outboard_segment_assembly.mp4);
+[the movie](../media/visualization/animations/systems/fusion_blanket/outboard_segment_assembly.mp4);
 [Animations](Animations.md)): driven by the sequence's data of stage B3. The second blanket's steel stands and what it
 holds rises in place; the zone of its helium manifolds seats from behind, and the tungsten shells, the first blanket's
 manifold zone and the first blanket arrive from the plasma's side, each along the radial line of the sector's middle
@@ -225,7 +225,7 @@ the inboard segment's parts carry the prefix `inboard_`).
 
 ```python
 from material_models.classes.fusion_structures import section_parameters
-from material_models.continua.fusion_blanket.model import sector_assembly_solid_model
+from systems.fusion_blanket.model import sector_assembly_solid_model
 built = sector_assembly_solid_model.build_sector(section_parameters.load_design("reference_design"))
 built.common_volumes()                       # 300 pairs: the boxes apart, or intersected in the build's state: all 0.0
 built.outside_volume("structural_ring")      # the part outside the sector's wedge: 0.0
@@ -260,7 +260,7 @@ within 2e-3 of its solid's, the faces two regions share exactly the interface gr
 boundary's areas within 2e-3, no inverted element. In the four meshes of run `20261116_163959_86e58e55_defeatured_meshes` (25 minutes, macOS arm64) every region's volume is its solid's within 6.8e-4 (the section's steel; the segments within 3.6e-4), the faces two regions share are exactly their interface's triangles in every mesh, the interfaces' areas agree within 2.6e-4 and the boundary's within 4.9e-4, and no element is inverted; the thermal meshes have 1.68 and 2.07 million nodes (the sections of the reference and the Ground Rules design) and 1.73 and 2.30 million (the segments).
 
 ```python
-from material_models.continua.fusion_blanket.model import defeatured_meshes
+from systems.fusion_blanket.model import defeatured_meshes
 from material_models.classes.fusion_structures import section_parameters
 built = defeatured_meshes.build_defeatured_solid(section_parameters.load_design("reference_design"), "section")
 thermal = defeatured_meshes.thermal_mesh(built)               # a region per part, named faces, interfaces
@@ -292,7 +292,7 @@ assumption.
 
 ## Tests
 
-`validation/tests/continua/fusion_blanket/test_section_solid_model.py`: the tables and the document's copies,
+`validation/tests/systems/fusion_blanket/test_section_solid_model.py`: the tables and the document's copies,
 the plan's closed forms, the radial builds against the sources, no sharp edge, the solids against their closed forms and
 the locked reference (made on Windows x64), the STEP files read back, a small variant with every pair of parts checked.
 The whole study runs with `AIMMS_FUSION_BLANKET_FULL=1`. `test_defeatured_meshes.py` holds the meshes: the controls, the document's tables, B-B15 in the four full meshes as locked, and the study on the reduced solids (stopped and resumed, the meshes read back and checked again); the full study opt-in. `test_sector_assembly.py` holds the sector: its rows and what is refused, the loops, the radial builds, the volumes; the shells built alone, a stopped study resumed, the reduced sector against the locks of stages B2 and B3 and its own, the STEP files; the full designs opt-in. `test_inboard_segment.py` holds the segment: its rows, its closed forms,

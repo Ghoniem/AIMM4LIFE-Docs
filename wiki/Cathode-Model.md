@@ -1,7 +1,7 @@
 # Cathode model
 
-`material_models/continua/cathode_model/`
-(package `material_models.continua.cathode_model`)
+`systems/cathode_model/`
+(package `systems.cathode_model`)
 
 Class: [Plasma–material interaction](Plasma-Material-Interaction.md). **Complete** (the author's decision of 2026-11-16, the
 document's `sec:status-closed`): the plan closed at stage C6, release 1.6.7; stages C5b, C7 and C8 are not built, and
@@ -40,7 +40,7 @@ dimension written in the code. Version 2's table has 45 rows: 8 written on the s
 with their reasons.
 
 ```python
-from material_models.continua.cathode_model.model.cathode_model import build
+from systems.cathode_model.model.cathode_model import build
 
 model = build(design="version_2")                                # the table of version 2
 model = build(design="version_2", overrides={"return_gap": 3.0}) # one entry changed
@@ -58,7 +58,7 @@ Version 2 as built (`tab:version-2-parts`, `tab:version-2-insert`, `tab:results-
 | graded insert | 81,412 nodes, 152,484 struts, one connected network; four struts at each of 73,956 interior nodes; 35 pores per inch at the apex, 10 at the bottom on the axis; relative density 0.1178 |
 | assembly | 7 steps as data, each joint made alone; the largest penetration along the paths 6.4e-15 mm |
 
-The assembly's movie is [in the animations](Animations.md) (`visualization/animations/continua/cathode_model/cathode_version_2_assembly.mp4`).
+The assembly's movie is [in the animations](Animations.md) (`visualization/animations/systems/cathode_model/cathode_version_2_assembly.mp4`).
 
 ## Meshes and networks (1.6.2)
 
@@ -114,7 +114,7 @@ assumed loss coefficients (one velocity head; -60 to +75 % on the seepage over t
 law. B-C09's resolved flow gives a regular cell 22 % more permeable than the default window law; the fitted constant
 (2.01 in place of 3) is recorded, not adopted. The viscous adjustment times are 172 to 7,800 times the pulses, so the
 pre-pulse flow is used during the pulse. The tracer movie is [in the animations](Animations.md)
-(`visualization/animations/continua/cathode_model/cathode_lithium_tracer.mp4`). See Version 1.6.3.
+(`visualization/animations/systems/cathode_model/cathode_lithium_tracer.mp4`). See Version 1.6.3.
 
 ## The heat-flux port and the nose's energy balance (1.6.4)
 
@@ -174,7 +174,7 @@ changes the named points by at most 0.63 mK: nothing seeps at the nominal inlet 
 No node dries and no pulse rewets (nothing seeps); the warm-up omits 12 % of the film's thinning (W47). Level 2 (route A,
 a verification on W18 and W19) converges at f_inj = 1e-5 (the fluence lowered by 1.10 to 1.25 %); at 1e-3 to 1 the Python
 axial solver does not finish the pulse. B-C34 to B-C37 and B-C46 met, B-C48 met as tested; **B-C47 short**. Movie:
-`visualization/animations/continua/cathode_model/cathode_pulse_train_century_flowing.mp4`; the stopped
+`visualization/animations/systems/cathode_model/cathode_pulse_train_century_flowing.mp4`; the stopped
 train's, added after the release: `cathode_pulse_train_century_stopped.mp4` (the same flat view) and
 `cathode_pulse_train_story_century_stopped.mp4` (90 s in three dimensions, four acts on the train's phases). See
 
@@ -201,7 +201,7 @@ tied to a wall over a disk (`distributed`, K7 decided by B-C31 (iii)) with the n
 
 Plasticity is not needed; both pulses call for inertia (C5b, elastodynamics, the next patch). B-C32 (coarse level only),
 B-C51 (structural) and B-C52's second part are short. Movie:
-`visualization/animations/continua/cathode_model/cathode_structural_response.mp4`. See
+`visualization/animations/systems/cathode_model/cathode_structural_response.mp4`. See
 
 ## Transient heat transfer (1.6.5)
 
@@ -221,7 +221,7 @@ sweeps. Footprint `total_power` (R15), ten runs at the coarse level:
 The exchange coefficients are labeled estimates (W29); B-C24's calibrated Nu_b (1.342) is recorded and not adopted, and
 B-C24 (b) is short; B-C25 is short on tau_r over the steps (about 11 %) and on the mesh family beyond 2 ms. The states of
 `temperature_field/1` in each run are the hand-on to stage C5. Movie:
-`visualization/animations/continua/cathode_model/cathode_heat_transfer.mp4`. See
+`visualization/animations/systems/cathode_model/cathode_heat_transfer.mp4`. See
 
 ## The plan
 

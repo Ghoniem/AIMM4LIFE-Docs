@@ -1,7 +1,7 @@
 # Z-pinch heat flux model
 
-`material_models/transport/z_pinch_heat_flux_model/`
-(package `material_models.transport.z_pinch_heat_flux_model`)
+`systems/z_pinch_heat_flux_model/`
+(package `systems.z_pinch_heat_flux_model`)
 
 Class: [Plasma–material interaction](Plasma-Material-Interaction.md). Status: ported in 0.2.0 from ENNDS
 `application_fields/plasma_material_interaction/z_pinch_heat_flux_model` (tag `aimms-freeze`) without a change of
@@ -114,14 +114,14 @@ directory. Observables (`physics.yaml`): `peak_current`, `peak_heat_flux`, `flue
 From the model document (`examples/smoke.aimms`; `examples/reference.aimms`):
 
 ```bash
-aimms new-project zpinch_smoke --from transport/z_pinch_heat_flux_model/examples/smoke.aimms
+aimms new-project zpinch_smoke --from systems/z_pinch_heat_flux_model/examples/smoke.aimms
 aimms run ~/AIMMS_projects/zpinch_smoke/zpinch_smoke.aimms
 ```
 
 With the driver alone (what `simulations/run_simulation.ipynb` calls):
 
 ```python
-from material_models.transport.z_pinch_heat_flux_model.model import (
+from systems.z_pinch_heat_flux_model.model import (
     simulation_driver as driver)
 
 executables = driver.build()            # zpinch_solver and zpinch1d_solver; needed for century_axial only
@@ -149,7 +149,7 @@ experimental validation, and the complete sweeps of the seven studies have not b
 
 ## Validation results
 
-Tests: `validation/tests/transport/z_pinch_heat_flux_model/` (`test_migration.py`,
+Tests: `validation/tests/systems/z_pinch_heat_flux_model/` (`test_migration.py`,
 `test_network_declaration.py`; locked references `reference/fuze.npz`, `century_axial.npz`, `contact_study.npz`, with
 JSON companions that record solver success, command, run time and workbook SHA-256, and `source_manifest.json`).
 After the move in 0.2.0 the suite passes at its baseline counts: 33 passed, 4 skipped because the independent ZapRepo

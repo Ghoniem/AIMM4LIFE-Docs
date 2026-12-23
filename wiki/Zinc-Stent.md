@@ -7,7 +7,7 @@ fiber by fiber, calibrated by a resolved phase-field model of a crown and closed
 - **Plan:** on Overleaf (project `6aefa1b75d4ccedd238f6586`), the source of truth (decision Z5); its `.tex` and `.py`
   files are copied into `docs/development_plans/zinc_stent/source/`; the state of each step is in
   `docs/development_plans/zinc_stent/PLAN.md`.
-- **Decisions Z1-Z8:** the class `material_models/bio_implants/` (revised 2026-11-08; first model `networks/zinc_stent_network/`); pure Zn, then Zn-2Cu-0.5Mn; the network model
+- **Decisions Z1-Z8:** the class `material_models/bio_implants/` (revised 2026-11-08; first model `systems/zinc_stent_network/`); pure Zn, then Zn-2Cu-0.5Mn; the network model
   first with the phase-field crown as its calibration; a zinc parameter sheet of the dislocation-density material point;
   the plan as source of truth; no host finite-element code; curved beam segments with fiber sections in the printed
   lattice's architecture; a stent geometry generator with a vessel and lesion generator.
@@ -51,8 +51,8 @@ Revision 2 below is built and stays the base.
 ### Step 0 (release 1.10.0)
 
 ZanoMed's seven requirements are gates fixed before any run (`tab:pediatric-gates`; data in
-`material_models/networks/zinc_stent_network/requirements/`, code in
-`material_models/networks/zinc_stent_network/model/pediatric_scaffold_requirements.py`): a gate with no record, a gap among its inputs or an
+`systems/zinc_stent_network/requirements/`, code in
+`systems/zinc_stent_network/model/pediatric_scaffold_requirements.py`): a gate with no record, a gap among its inputs or an
 unresolved criterion is "cannot certify" (`eq:pediatric-certify-rule`), so all seven are "cannot certify" until the later
 steps run. Every requirement is traced to a step and a benchmark by a test that reads the plan's tables. The register of
 ZanoMed's inputs (P01 to P27: 7 supplied, 13 awaited, 2 held out, 5 open) names what each gate rests on; the partner's data
@@ -155,7 +155,7 @@ Three of ten clips are complete; the seven M4--M8 clips remain unproduced. The e
 |---|---|---|---|
 | 0 | 1.1.0 | The data set `biodegradable_metals` of the materials database, and the plan corrected from its sources | done |
 | 1 | 1.1.1 | Stent geometry generator; vessel and lesion generator (B-Z01, B-Z02) | done |
-| 2 | 1.1.2 | Curved beam kernel (B-Z03, B-Z04), the `networks/zinc_stent_network` model under inflation pressure and its report | done |
+| 2 | 1.1.2 | Curved beam kernel (B-Z03, B-Z04), the `systems/zinc_stent_network` model under inflation pressure and its report | done |
 | 3 | 1.3.0 | Viscoplastic fiber laws on straight and curved segments and the zinc parameter sheet (B-Z05; B-Z14, B-Z15 skipped: papers not in the project) | done |
 | 4 | 1.3.1 | Crimping, expansion and recoil with contact cylinders and the artery law; graded crown meshes (check ii met); B-Z08 met, B-Z09 short | done |
 | 5 | 1.3.2 | The fiber corrosion state and Grogan's law, its ports; B-Z07 short (order 1.000, the central disk), B-Z06 (A1), (B1) met, (A2) short, (B2) partly short; B-Z10 moved to step 6 | done |
@@ -211,10 +211,10 @@ failure, the thermal state.
 
 ## The stent network under inflation pressure (step 2b)
 
-`material_models/networks/zinc_stent_network/` (plan `sec:inflation`):
+`systems/zinc_stent_network/` (plan `sec:inflation`):
 
 ```python
-from material_models.networks.zinc_stent_network.model import simulation_driver as d
+from systems.zinc_stent_network.model import simulation_driver as d
 cfg = d.configure("reference", STENT={"design": "u_bend_closed_cell"}, SECTION={"profile": "rectangle"})
 out = d.create_output(cfg); result = d.run(cfg, out); out.finish(d.gather(cfg, result, out))
 ```
@@ -257,8 +257,8 @@ gap with no default. B-Z05 met; B-Z14 and B-Z15 skip until Zhu et al. 2019 and M
   recoil; the outer diameter, acute recoil, foreshortening, dogboning and the largest plastic strain at every increment.
 
 ```python
-from material_models.networks.zinc_stent_network.studies import deployment_cases as dc
-from material_models.networks.zinc_stent_network.model import artery_law as al, deployment as dp
+from systems.zinc_stent_network.studies import deployment_cases as dc
+from systems.zinc_stent_network.model import artery_law as al, deployment as dp
 stent, sn, supports = dc.zinc_network()
 artery = al.artery_slices(al.artery_table(), -1.0, stent.length + 1.0, 29, "none")
 result = dp.deploy(sn, artery_slices=artery, supports=supports, target_radius=1.4)
@@ -344,7 +344,7 @@ equal ring centerline length, not a computed deformation.
 
 ![The 20 designs](../media/docs/wiki/images/stent_gallery_contact_sheet.png)
 
-- **Run**: `PYTHONPATH=. python -m material_models.networks.zinc_stent_network.studies.stent_solid_gallery`
+- **Run**: `PYTHONPATH=. python -m systems.zinc_stent_network.studies.stent_solid_gallery`
   (about 36 minutes; `--designs <names>` builds some). It writes
   `<projects>/stent_solid_model_gallery/results/<UTC time>_<commit>[-dirty]_stent_gallery/` (pictures, STEP files,
   `gallery.md`, provenance), never into the repository.
@@ -357,7 +357,7 @@ equal ring centerline length, not a computed deformation.
 ## The designs' parametric design tables (release 1.4.9)
 
 Since Version 1.4.9 every dimension of a stent solid is a row of a parametric design table, one CSV
-file per design in `material_models/networks/zinc_stent_network/parametric_design_tables/` (no step of the stent
+file per design in `systems/zinc_stent_network/parametric_design_tables/` (no step of the stent
 plan, and no physics): `designs/<family>.csv` for the six designs of the model (`stent_designs` reads its defaults
 from them, with the values it held before), `reduced/<family>.csv` for the smaller patterns of the STEP example
 (variants holding only the rows that differ) and `gallery/<design>.csv` for the 20 designs of the gallery.
@@ -375,7 +375,7 @@ from them, with the values it held before), `reduced/<family>.csv` for the small
 
 ## Zn2+ in the arterial wall (step 9)
 
-`material_models/kinetics_and_thermodynamics/arterial_zinc_transport/`: the zinc released by the stent's faces diffuses through the
+`systems/arterial_zinc_transport/`: the zinc released by the stent's faces diffuses through the
 intima, media and adventitia on a radial chain (`solvers/linear_algebra/graph_diffusion_reaction`), binds reversibly
 (McNabb-Foster families), forms products, leaves through the lumen (a Robin boundary in series with the neointima) and is
 cleared in the adventitia; the ledger closes to round-off. The wall volume above each cell threshold (50 and 80 uM) is
@@ -396,7 +396,7 @@ Blender renders judged overkill with poor results for these movies); the scene e
 
 ## The movies (the original way)
 
-The movies in `visualization/animations/networks/zinc_stent_network/` are the ones of the zinc stent life report, made
+The movies in `visualization/animations/systems/zinc_stent_network/` are the ones of the zinc stent life report, made
 again from the run records of the project `zinc_stent_life` by the report's own scripts (`zinc_stent_life_movies.py` there):
 `zinc_stent_uniform_life.mp4`, `zinc_stent_pitting_life.mp4` and `zinc_stent_pitting_breakup.mp4` (PyVista off screen, 60 s
 at 30 frames a second, on the author's camera path: one 360 degree turn about the stent's axis at 0.4 degrees a frame, a

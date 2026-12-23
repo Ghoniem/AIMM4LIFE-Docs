@@ -1,7 +1,7 @@
 # First wall creep-fatigue
 
-`material_models/continua/first_wall_creep_fatigue/` (package
-`material_models.continua.first_wall_creep_fatigue`), a model of the class [Fusion structures](Fusion-Structures.md).
+`systems/first_wall_creep_fatigue/` (package
+`systems.first_wall_creep_fatigue`), a model of the class [Fusion structures](Fusion-Structures.md).
 
 **Status:** stopped after stage F4 (1.9.4; the author's decision F-D36 of 2026-11-16), to be taken up again later for major improvements; the next study is the irradiated first wall (F-D37, below). Before it: stage F3 (1.9.3), on stages F2 (1.9.2) and F1
 (1.9.1): the inputs (stage F0, 1.9.0), the damage law on the material point and Aktaa
@@ -76,7 +76,7 @@ zero dwell and the same ramps (F-D19). An operating year of 365 days ends with i
 whole pulses fill the other 335 days.
 
 ```python
-from material_models.continua.first_wall_creep_fatigue.model import pulse_scenarios
+from systems.first_wall_creep_fatigue.model import pulse_scenarios
 
 times = pulse_scenarios.expand("one_day", 0.85)       # ramps of 100 s
 times.dwell, times.period                             # 15047 s, 101647 s
@@ -277,5 +277,5 @@ blanket model's section functions.
 
 ## Tests
 
-`validation/tests/continua/first_wall_creep_fatigue/`: 131 cases in eight files (since the creep law of 2026-11-14 also `test_creep_law.py` and `test_creep_law_calibration.py`, since stage F3 `test_thermal_model.py`; 115 pass, 11 are strict expected failures, 5 skip without the opt-in full runs, as run on Windows on 2026-11-14). The material point's tests need the C ABI
+`validation/tests/systems/first_wall_creep_fatigue/`: 131 cases in eight files (since the creep law of 2026-11-14 also `test_creep_law.py` and `test_creep_law_calibration.py`, since stage F3 `test_thermal_model.py`; 115 pass, 11 are strict expected failures, 5 skip without the opt-in full runs, as run on Windows on 2026-11-14). The material point's tests need the C ABI
 built; the lives are read from locked records and recomputed with `AIMMS_CREEP_FATIGUE_FULL=1`.

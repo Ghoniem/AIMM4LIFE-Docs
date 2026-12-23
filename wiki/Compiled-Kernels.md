@@ -29,7 +29,7 @@ executables = simulation_driver.build()          # {name: path of the executable
 | `networks/brittle_fracture` | the Python module `compiled_kernels` | pybind11, Eigen, OpenMP | `deterministic/pde/boundary_elements/plane`, `linear_algebra/null_space` |
 | `networks/polycrystal_boundary_network_vertex_dynamics` | the Python module `vertex_dynamics_kernels` | pybind11 | `deterministic/event_driven/vertex_march` |
 | `continua/polycrystal_stochastic_lattice_dynamics` | the Python module `lattice_dynamics_kernels` | pybind11, OpenMP optional | `stochastic/monte_carlo/lattice_march` |
-| `transport/z_pinch_heat_flux_model` | `zpinch_solver`, `zpinch1d_solver` | SUNDIALS, OpenMP | none |
+| `systems/z_pinch_heat_flux_model` | `zpinch_solver`, `zpinch1d_solver` | SUNDIALS, OpenMP | none |
 
 The solver library's own compiled parts build the same way, on first use: `solvers.deterministic.pde.finite_elements.build()` (MFEM, module `finite_element_kernels`), `solvers.deterministic.pde.boundary_elements.build()` (module `boundary_element_kernels`), `CompiledGillespieSolver.module()` and `CompiledTauLeapingSolver.module()` (into `~/.aimms/builds/solvers_stochastic_*`), and `solvers.deterministic.ode.cvode.build_runner()` (the shared `aimms_cvode_runner`).
 

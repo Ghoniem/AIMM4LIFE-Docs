@@ -152,7 +152,7 @@ except NotImplementedError as error:
 | [Dislocation-density viscoplasticity](Dislocation-Density-Viscoplasticity.md) | subgrain radius, creep strain; in the viscoplastic network also the viscoplastic and accumulated strains and the backstress, beside the dislocation populations | `material_models/microstructure/mean_field_dislocation_density/model/network_declaration.py` |
 | [Crystal plasticity](Crystal-Plasticity.md) | the accumulated shear (or strain), and in one network the subgrain radius and a five-component deviatoric backstress | `material_models/continua/polycrystal_plasticity/model/network_declaration.py` |
 | [Polycrystal grain dynamics](Polycrystal-Grain-Dynamics.md) | the mean grain radius of the Burke–Turnbull and Zener networks | `material_models/networks/polycrystal_boundary_network_vertex_dynamics/model/mean_field_grain_growth.py` |
-| [Z-pinch heat flux model](Z-Pinch-Heat-Flux-Model.md) | `physical_auxiliaries`: the native mixed-unit physical variables and energy integrals, read by its rate laws | `material_models/transport/z_pinch_heat_flux_model/model/network_declaration.py` |
+| [Z-pinch heat flux model](Z-Pinch-Heat-Flux-Model.md) | `physical_auxiliaries`: the native mixed-unit physical variables and energy integrals, read by its rate laws | `systems/z_pinch_heat_flux_model/model/network_declaration.py` |
 
 ## Read more
 
