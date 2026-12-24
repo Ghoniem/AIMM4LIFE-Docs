@@ -147,7 +147,7 @@ open the same pane. You can hide it and reopen it without losing your place. **N
 clears the conversation and its source selections. Switching projects also starts a new dialogue.
 
 - **Two ways in (2.1.39).** Type a request and press **Enter** (**Shift+Enter** is a new line), or press **Speak**,
-  say it and pause for five seconds. Either way a choice opens: **Guide me** or **Do it for me**; nothing is sent
+  say it and pause for three seconds. Either way a choice opens: **Guide me** or **Do it for me**; nothing is sent
   until you choose (click, **G** or **D**, or **Enter** again for Guide me; **Esc** goes back). After speaking you
   can say the choice too. There is no Send button. Under **Guide me** a plain question is answered in words and a
   thing to do is shown step by step.
