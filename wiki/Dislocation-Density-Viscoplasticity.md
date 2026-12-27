@@ -285,42 +285,6 @@ The author adopted J4 on 2026-11-25 ("adopt J4, update the overleaf paper, add t
 
 The mappings fitted on J4 are named beside the driver's (`parameter_workbook.relaxing_set_alloy_mappings`): the T91 plate and HT9's glide-only mapping lose B-MP41 on J4, as on J2. The paper (`mean_field_plasticity.tex`) is written again on J4, with a subsection on tensile flow: at 300 and 400 °C the model is within 1.5 % of the database's Granta record to 10 % strain, the hardening saturating at the lath pile-up's bound; at 500 °C it is 4 to 9 % above the record, held out; at 600 °C 33 to 90 % above, where the bound's relaxation by self-diffusion lets the hardening resume. J2, J3, G12r and H3 stay named sets; the crystal model starts from J2 by name until its stage S9.
 
-## The steels: choose one, and its parameters are filled in (release 2.1.140)
-
-The law of the mean-field paper's version 5 is in the model: the glide memory, the cavities' strain rate and the upper limit
-of the precipitates' strengths, each off unless asked for. **EUROFER 97 is the default steel; every other steel is EUROFER
-97's parameters with its own values over them.** The lists are in the model's `STEELS.md`:
-
-| Steel | Names | Calibrated for |
-| --- | --- | --- |
-| EUROFER 97 | `eurofer97` | tension, cycles, holds, tubes; creep at 450 to 650 °C |
-| F82H | `f82h_tamura_plate`, `f82h_iea_heat`, `f82h_iae` | creep, 550 to 750 °C |
-| T91 and Grade 91 | `t91_plate`, `grade91_nims_tubes`, `grade91_nims_plates`, `grade91_ornl_heats`, `t91_plate_minimum_rates` | creep, 450 to 704 °C |
-| Grade 92 | `optimized_grade92` | creep, 550 to 700 °C |
-| HT9 | `ht9_sandvik`, `ht9_tubes`, `ht9_tubes_minimum_rates` | creep, 500 to 600 °C |
-
-In the window, open *Material Models*, choose this model and one of two studies:
-
-1. **A steel of the mean-field paper: all of its calculated figures** (`paper_figures`). Choose the steel from the list. Its
-   parameters fill the table below, in groups; a value you change is marked and *default* puts it back. *Run as a study* makes
-   every calculated figure of the paper for that steel (EUROFER 97 about 10 minutes, the other steels seconds).
-2. **A property of a steel at your conditions** (`requested_property`): one of 16 properties in tension, creep, cycling, holds
-   and tension-torsion, for example stress and strain of EUROFER 97 at 300 K. The plot opens in Graphics. Under *Use this result* are the files (CSV; `*ELASTIC` with `*PLASTIC` or
-   `*CREEP` for ABAQUS; an interpolation table and parameters for COMSOL) and *Use in the open model*, which puts the result
-   into the open document as a material and lets its solid mechanics read it.
-
-A model document takes a steel too: the option `MATERIAL.steel` fills the same table, and the run adds the paper's figures.
-What is handed to the solid mechanics is a closed form of the curve at one temperature (linear hardening for a tensile curve,
-a power law of the minimum rate with power hardening for creep); its largest departure from the curve is written beside it.
-The steels other than EUROFER 97 are calibrated in creep only, so a tensile or cyclic property of them is refused.
-
-**Or ask for it in words.** Ask AIMM4LIFE gives any property of any of these steels, for example "the minimum creep rate of F82H
-at 650 °C and 100 MPa". It runs this study for what the model calculates and reads the steel's material report for the rest (physical,
-irradiated and other reported properties), and says which each number is. Where neither has the property it names what is missing;
-it never gives one steel's value as another's.
-
-![The result of a requested property: its files, its material and its plot](../media/docs/wiki/images/steel_requested_property.png)
-
 ## The mechanical properties from the model builder (release 1.15.27)
 
 Stage MF8 (`sec:mp-mf8-proposal`): six studies of the model, declared in its `physics.yaml` and listed by the model
